@@ -12,6 +12,8 @@ import {
   mockWarehouses,
 } from './warehouses.mocks'
 
+import type { StockItem } from '../types'
+
 const openMadrid = async () => {
   await mockWarehouse(madrid)
   await mockStock(madridStock)
@@ -37,7 +39,8 @@ const fillQuantity = async (quantity: string) => {
   await userEvent.type(input, quantity)
 }
 
-const mockTransferWrites = async () => {
+/** The transfer, and taking the units out of `source`, the stock row it leaves from. */
+const mockTransferWrites = async (source: StockItem, quantity: number) => {
   await twd.mockRequest('createTransfer', {
     method: 'POST',
     url: '/api/transfers',
@@ -46,8 +49,8 @@ const mockTransferWrites = async () => {
   })
   await twd.mockRequest('decreaseSource', {
     method: 'PATCH',
-    url: '/api/stock/1',
-    response: { ...madridStock[1], quantity: 1195 },
+    url: `/api/stock/${source.id}`,
+    response: { ...source, quantity: source.quantity - quantity },
   })
 }
 
@@ -119,7 +122,7 @@ describe('Warehouses', () => {
       const dialog = await openTransfer()
       twd.should(dialog, 'contain.text', 'Move units from Madrid Central to another warehouse.')
 
-      await mockTransferWrites()
+      await mockTransferWrites(madridStock[1]!, 5)
       await twd.mockRequest('findDestinationStock', {
         method: 'GET',
         url: '/api/stock?warehouseId=2&productId=5',
@@ -172,7 +175,7 @@ describe('Warehouses', () => {
       await openMadrid()
       await openTransfer()
 
-      await mockTransferWrites()
+      await mockTransferWrites(madridStock[0]!, 10)
       await twd.mockRequest('findDestinationStock', {
         method: 'GET',
         url: '/api/stock?warehouseId=3&productId=1',
@@ -191,7 +194,10 @@ describe('Warehouses', () => {
       await fillQuantity('10')
       await userEvent.click(await screenDomGlobal.findByRole('button', { name: 'Transfer' }))
 
-      await twd.waitForRequests(['createTransfer', 'findDestinationStock'])
+      await twd.waitForRequest('createTransfer')
+      const source = await twd.waitForRequest('decreaseSource')
+      expect(source.request).to.deep.equal({ quantity: 24 })
+      await twd.waitForRequest('findDestinationStock')
       const created = await twd.waitForRequest('createDestination')
       expect(created.request).to.deep.equal({
         warehouseId: 3,
@@ -207,7 +213,7 @@ describe('Warehouses', () => {
     it('should not send anything while the transfer is invalid', async () => {
       await openMadrid()
       await openTransfer()
-      await mockTransferWrites()
+      await mockTransferWrites(madridStock[0]!, 35)
 
       await fillQuantity('0')
       await userEvent.click(await screenDomGlobal.findByRole('button', { name: 'Transfer' }))

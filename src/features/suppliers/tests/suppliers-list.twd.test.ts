@@ -154,7 +154,7 @@ describe('Suppliers', () => {
         country: 'Morocco',
         active: true,
       })
-      await twd.waitForRequest('getSupplier')
+      await twd.waitForRequests(['getSupplier', 'getSupplierProducts'])
       twd.should(await screenDom.findByText('Atlas Office Supply added'), 'be.visible')
       await twd.url().should('contain.url', '/suppliers/7')
       twd.should(

@@ -147,7 +147,7 @@ describe('Invoices', () => {
       await openList()
 
       await userEvent.click(await screenDom.findByRole('link', { name: 'INV-2026-001' }))
-      await twd.waitForRequest('getInvoice')
+      await twd.waitForRequests(['getInvoice', 'getInvoicePayments'])
 
       twd.should(
         await screenDom.findByRole('heading', { name: /INV-2026-001/, level: 1 }),

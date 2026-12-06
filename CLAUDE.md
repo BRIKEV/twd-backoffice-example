@@ -25,6 +25,9 @@ on a large, plainly built product. See README.md for structure and commands.
 - `twd.visit(url)` only remounts the page when the URL is identical to the current one. A page
   whose request runs once on mount needs `twd.visit(url, true)` when the previous test may have
   left the browser on the same path with other search params.
+- Run the TWD suite without json-server (`vp run api`) running, as CI does: a request the test did
+  not mock then fails through the proxy. With json-server up it reaches the real API, the test
+  passes by accident, and the write lands in db.json.
 - Sonner toasts outlive a test (~4 s vs ~0.3 s per test): use toast texts unique to each test.
 - Radix portals (select options, dialogs) need
   `screenDomGlobal`, not `screenDom`.

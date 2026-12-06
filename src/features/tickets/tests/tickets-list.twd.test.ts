@@ -167,7 +167,7 @@ describe('Tickets', () => {
       await userEvent.click(
         await screenDom.findByRole('link', { name: 'Invoice shows the wrong address' }),
       )
-      await twd.waitForRequest('getTicket')
+      await twd.waitForRequests(['getTicket', 'getMessages'])
 
       twd.should(
         await screenDom.findByRole('heading', {

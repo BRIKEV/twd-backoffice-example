@@ -162,7 +162,7 @@ describe('Orders list', () => {
     await twd.waitForRequest('getOrders')
 
     await userEvent.click(await screenDom.findByRole('link', { name: 'ORD-1001' }))
-    await twd.waitForRequest('getOrder')
+    await twd.waitForRequests(['getOrder', 'getNotes'])
 
     twd.should(await screenDom.findByRole('heading', { name: /ORD-1001/, level: 1 }), 'be.visible')
     await twd.url().should('contain.url', '/orders/1001')

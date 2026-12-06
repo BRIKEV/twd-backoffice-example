@@ -71,6 +71,7 @@ describe('Order form', () => {
       expect(rule.request.lines).to.deep.equal(created.lines)
       twd.should(await screenDom.findByText('ORD-1033 created'), 'be.visible')
       await twd.url().should('contain.url', '/orders/1033')
+      await twd.waitForRequests(['getOrder', 'getNotes'])
       twd.should(
         await screenDom.findByRole('heading', { name: /ORD-1033/, level: 1 }),
         'be.visible',
@@ -177,6 +178,7 @@ describe('Order form', () => {
       })
       twd.should(await screenDom.findByText('ORD-1001 saved'), 'be.visible')
       await twd.url().should('contain.url', '/orders/1001')
+      await twd.waitForRequest('getNotes')
       const total = await screenDom.findByRole('row', { name: /Total/ })
       twd.should(total, 'contain.text', '€1,566.00')
     })
