@@ -49,8 +49,10 @@ export default defineConfig({
     twd({
       testFilePattern: '/**/*.twd.test.{ts,tsx}',
       open: true,
-      position: 'left',
+      // On the left it covers the app's own sidebar drawer.
+      position: 'right',
       search: true,
+      pace: true,
     }),
     twdRemote(),
     // `vp run dev:ci` sets CI and serves instrumented code; twd-cli collects the coverage.
