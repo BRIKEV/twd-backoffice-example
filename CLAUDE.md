@@ -1,0 +1,60 @@
+# twd-backoffice-example
+
+Back-office demo app (React + shadcn + Tailwind on Vite+) that grows feature by feature to show TWD
+on a large, plainly built product. See README.md for structure and commands.
+
+## Conventions
+
+- Feature-sliced and flat: `src/features/<name>/{api,types,*-rules}.ts`, `components/`,
+  `pages/`, `routes.tsx`, `tests/`. No layers, barrels, DI containers or per-feature aliases.
+- The API is json-server 0.17 conventions (`_page`, `_limit`, `_sort`, `q`, `X-Total-Count`),
+  served by `db.json` locally and mocked with `twd.mockRequest` in tests.
+- No data library: axios (`src/lib/http.ts`) plus `useRequest` (`src/lib/use-request.ts`) for
+  reads; writes are plain async handlers. There is no cache, so after a write that navigates, the
+  next page fetches again: a test mocks the updated response before the write.
+- Coverage comes from `coverage-plugin.ts` (istanbul on the source, before oxc), not
+  `vite-plugin-istanbul`, whose source-map remapping drops JSX-only components.
+- `useRequest(request, deps, { keepPrevious })`: list pages pass `keepPrevious: true` so the
+  table stays while the next page loads; detail pages must not, or they show the previous record.
+- Shared building blocks live in `src/components` (PageHeader, QueryError, EmptyState, NotFound,
+  ListPagination, SearchForm, ConfirmAction) and `src/lib` (http, useRequest, listQuery, format).
+- `retryCount` is 1 in twd.config.json: a test passes on its first attempt or it fails.
+- TWD mock URLs match as a prefix up to `?`, `&`, `#` or the end, and the first matching rule wins:
+  `/api/stock` also answers `/api/stock?warehouseId=1`. Register the more specific mock first, or
+  use a more specific URL.
+- `twd.visit(url)` only remounts the page when the URL is identical to the current one. A page
+  whose request runs once on mount needs `twd.visit(url, true)` when the previous test may have
+  left the browser on the same path with other search params.
+- Sonner toasts outlive a test (~4 s vs ~0.3 s per test): use toast texts unique to each test.
+- Radix portals (select options, dialogs) need
+  `screenDomGlobal`, not `screenDom`.
+- Dates are formatted in UTC and money in EUR/en-US so tests are deterministic.
+- `twd-js` and `twd-cli` are pinned exactly (see `minimumReleaseAgeExclude` in pnpm-workspace.yaml).
+
+<!--VITE PLUS START-->
+
+# Using Vite+, the Unified Toolchain for the Web
+
+This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
+
+Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
+
+## Built-in Commands vs Scripts
+
+`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot overwrite built-ins, so `vp dev` and `vp run dev` may do different things. Check `package.json` and `vite.config.ts` first, and run `vp run <name>` when the project defines a script or task with that name.
+
+## Tool Versions
+
+Run `vp toolchain` to show versions and relationships in the active Vite+
+release. Add a tool name to select part of the graph. For example, run
+`vp toolchain vite`. Use `--global` to ignore the local `vite-plus` package. Use
+`vp why <package>` to show the package-manager dependency graph.
+
+## Review Checklist
+
+- [ ] Run `vp install` after pulling remote changes and before getting started.
+- [ ] Run `vp check` and `vp test` to format, lint, type check and test changes.
+- [ ] Check if there are `vite.config.ts` tasks or `package.json` scripts necessary for validation, run via `vp run <script>`.
+- [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
+
+<!--VITE PLUS END-->

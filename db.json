@@ -1,0 +1,2667 @@
+{
+  "customers": [
+    {
+      "id": 1,
+      "name": "Ada Lovelace",
+      "email": "ada.lovelace@example.com",
+      "company": "Analytical Engines Ltd",
+      "phone": "+34 600 100 200",
+      "city": "Madrid",
+      "country": "Spain",
+      "status": "active",
+      "createdAt": "2025-01-05T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Grace Hopper",
+      "email": "grace.hopper@example.com",
+      "company": "Cobol Systems",
+      "phone": "+34 600 107 213",
+      "city": "Barcelona",
+      "country": "Spain",
+      "status": "active",
+      "createdAt": "2025-02-06T10:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Alan Turing",
+      "email": "alan.turing@example.com",
+      "company": "Bletchley Labs",
+      "phone": "+34 600 114 226",
+      "city": "Lisbon",
+      "country": "Portugal",
+      "status": "active",
+      "createdAt": "2025-03-07T10:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "Katherine Johnson",
+      "email": "katherine.johnson@example.com",
+      "company": "NASA Langley",
+      "phone": "+34 600 121 239",
+      "city": "Paris",
+      "country": "France",
+      "status": "active",
+      "createdAt": "2025-04-08T10:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "Linus Torvalds",
+      "email": "linus.torvalds@example.com",
+      "company": "Kernel Works",
+      "phone": "+34 600 128 252",
+      "city": "Berlin",
+      "country": "Germany",
+      "status": "inactive",
+      "createdAt": "2025-05-09T10:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "name": "Margaret Hamilton",
+      "email": "margaret.hamilton@example.com",
+      "company": "Apollo Guidance",
+      "phone": "+34 600 135 265",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "status": "active",
+      "createdAt": "2025-06-10T10:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "name": "Tim Berners-Lee",
+      "email": "tim.bernerslee@example.com",
+      "company": "CERN Web",
+      "phone": "+34 600 142 278",
+      "city": "London",
+      "country": "United Kingdom",
+      "status": "active",
+      "createdAt": "2025-07-11T10:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "name": "Barbara Liskov",
+      "email": "barbara.liskov@example.com",
+      "company": "CLU Research",
+      "phone": "+34 600 149 291",
+      "city": "Milan",
+      "country": "Italy",
+      "status": "active",
+      "createdAt": "2025-08-12T10:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "name": "Donald Knuth",
+      "email": "donald.knuth@example.com",
+      "company": "TeX Press",
+      "phone": "+34 600 156 304",
+      "city": "Dublin",
+      "country": "Ireland",
+      "status": "inactive",
+      "createdAt": "2025-09-13T10:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "name": "Radia Perlman",
+      "email": "radia.perlman@example.com",
+      "company": "Spanning Tree Inc",
+      "phone": "+34 600 163 317",
+      "city": "Vienna",
+      "country": "Austria",
+      "status": "active",
+      "createdAt": "2025-10-14T10:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1001,
+      "customerId": 6,
+      "customerName": "Margaret Hamilton",
+      "status": "paid",
+      "createdAt": "2026-01-27T13:00:00.000Z",
+      "lines": [
+        {
+          "product": "Noise-cancelling headphones",
+          "quantity": 1,
+          "unitPrice": 249
+        },
+        {
+          "product": "Cable organiser",
+          "quantity": 1,
+          "unitPrice": 12.5
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "pending",
+      "createdAt": "2026-01-03T16:45:00.000Z",
+      "lines": [
+        {
+          "product": "Standing desk",
+          "quantity": 4,
+          "unitPrice": 489
+        },
+        {
+          "product": "Ergonomic chair",
+          "quantity": 4,
+          "unitPrice": 329
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "customerId": 1,
+      "customerName": "Ada Lovelace",
+      "status": "shipped",
+      "createdAt": "2026-01-02T14:00:00.000Z",
+      "lines": [
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 5,
+          "unitPrice": 119
+        }
+      ]
+    },
+    {
+      "id": 1004,
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "status": "paid",
+      "createdAt": "2026-02-10T16:00:00.000Z",
+      "lines": [
+        {
+          "product": "Desk lamp",
+          "quantity": 2,
+          "unitPrice": 59.9
+        }
+      ]
+    },
+    {
+      "id": 1005,
+      "customerId": 10,
+      "customerName": "Radia Perlman",
+      "status": "pending",
+      "createdAt": "2026-02-21T09:00:00.000Z",
+      "lines": [
+        {
+          "product": "Desk lamp",
+          "quantity": 1,
+          "unitPrice": 59.9
+        },
+        {
+          "product": "Cable organiser",
+          "quantity": 5,
+          "unitPrice": 12.5
+        },
+        {
+          "product": "27\" monitor",
+          "quantity": 5,
+          "unitPrice": 279.9
+        }
+      ]
+    },
+    {
+      "id": 1006,
+      "customerId": 10,
+      "customerName": "Radia Perlman",
+      "status": "shipped",
+      "createdAt": "2026-02-16T14:30:00.000Z",
+      "lines": [
+        {
+          "product": "Laptop stand",
+          "quantity": 2,
+          "unitPrice": 45
+        }
+      ]
+    },
+    {
+      "id": 1007,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "paid",
+      "createdAt": "2026-03-17T13:45:00.000Z",
+      "lines": [
+        {
+          "product": "USB-C dock",
+          "quantity": 2,
+          "unitPrice": 189
+        },
+        {
+          "product": "Wireless mouse",
+          "quantity": 1,
+          "unitPrice": 49.5
+        },
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 5,
+          "unitPrice": 119
+        },
+        {
+          "product": "27\" monitor",
+          "quantity": 3,
+          "unitPrice": 279.9
+        }
+      ]
+    },
+    {
+      "id": 1008,
+      "customerId": 5,
+      "customerName": "Linus Torvalds",
+      "status": "pending",
+      "createdAt": "2026-03-14T13:15:00.000Z",
+      "lines": [
+        {
+          "product": "Ergonomic chair",
+          "quantity": 5,
+          "unitPrice": 329
+        }
+      ]
+    },
+    {
+      "id": 1009,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "paid",
+      "createdAt": "2026-03-20T15:00:00.000Z",
+      "lines": [
+        {
+          "product": "Standing desk",
+          "quantity": 5,
+          "unitPrice": 489
+        },
+        {
+          "product": "Cable organiser",
+          "quantity": 3,
+          "unitPrice": 12.5
+        },
+        {
+          "product": "Ergonomic chair",
+          "quantity": 3,
+          "unitPrice": 329
+        },
+        {
+          "product": "Desk lamp",
+          "quantity": 3,
+          "unitPrice": 59.9
+        }
+      ]
+    },
+    {
+      "id": 1010,
+      "customerId": 2,
+      "customerName": "Grace Hopper",
+      "status": "shipped",
+      "createdAt": "2026-04-22T12:45:00.000Z",
+      "lines": [
+        {
+          "product": "Webcam 4K",
+          "quantity": 1,
+          "unitPrice": 139
+        },
+        {
+          "product": "Cable organiser",
+          "quantity": 3,
+          "unitPrice": 12.5
+        },
+        {
+          "product": "Ergonomic chair",
+          "quantity": 5,
+          "unitPrice": 329
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "customerId": 6,
+      "customerName": "Margaret Hamilton",
+      "status": "shipped",
+      "createdAt": "2026-04-06T15:00:00.000Z",
+      "lines": [
+        {
+          "product": "Webcam 4K",
+          "quantity": 3,
+          "unitPrice": 139
+        }
+      ]
+    },
+    {
+      "id": 1012,
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "status": "paid",
+      "createdAt": "2026-04-06T16:30:00.000Z",
+      "lines": [
+        {
+          "product": "27\" monitor",
+          "quantity": 4,
+          "unitPrice": 279.9
+        },
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 4,
+          "unitPrice": 119
+        },
+        {
+          "product": "Noise-cancelling headphones",
+          "quantity": 1,
+          "unitPrice": 249
+        }
+      ]
+    },
+    {
+      "id": 1013,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "pending",
+      "createdAt": "2026-05-06T18:15:00.000Z",
+      "lines": [
+        {
+          "product": "Desk lamp",
+          "quantity": 4,
+          "unitPrice": 59.9
+        },
+        {
+          "product": "Wireless mouse",
+          "quantity": 2,
+          "unitPrice": 49.5
+        },
+        {
+          "product": "Noise-cancelling headphones",
+          "quantity": 2,
+          "unitPrice": 249
+        },
+        {
+          "product": "USB-C dock",
+          "quantity": 1,
+          "unitPrice": 189
+        }
+      ]
+    },
+    {
+      "id": 1014,
+      "customerId": 1,
+      "customerName": "Ada Lovelace",
+      "status": "shipped",
+      "createdAt": "2026-05-12T13:15:00.000Z",
+      "lines": [
+        {
+          "product": "Laptop stand",
+          "quantity": 1,
+          "unitPrice": 45
+        },
+        {
+          "product": "27\" monitor",
+          "quantity": 2,
+          "unitPrice": 279.9
+        },
+        {
+          "product": "Wireless mouse",
+          "quantity": 4,
+          "unitPrice": 49.5
+        },
+        {
+          "product": "Whiteboard",
+          "quantity": 5,
+          "unitPrice": 89
+        }
+      ]
+    },
+    {
+      "id": 1015,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "paid",
+      "createdAt": "2026-05-13T14:00:00.000Z",
+      "lines": [
+        {
+          "product": "Webcam 4K",
+          "quantity": 5,
+          "unitPrice": 139
+        }
+      ]
+    },
+    {
+      "id": 1016,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "draft",
+      "createdAt": "2026-06-20T08:15:00.000Z",
+      "lines": [
+        {
+          "product": "Standing desk",
+          "quantity": 4,
+          "unitPrice": 489
+        },
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 2,
+          "unitPrice": 119
+        },
+        {
+          "product": "Ergonomic chair",
+          "quantity": 1,
+          "unitPrice": 329
+        },
+        {
+          "product": "Cable organiser",
+          "quantity": 3,
+          "unitPrice": 12.5
+        }
+      ]
+    },
+    {
+      "id": 1017,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "draft",
+      "createdAt": "2026-06-01T11:45:00.000Z",
+      "lines": [
+        {
+          "product": "USB-C dock",
+          "quantity": 5,
+          "unitPrice": 189
+        }
+      ]
+    },
+    {
+      "id": 1018,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "paid",
+      "createdAt": "2026-06-28T15:45:00.000Z",
+      "lines": [
+        {
+          "product": "USB-C dock",
+          "quantity": 4,
+          "unitPrice": 189
+        },
+        {
+          "product": "Laptop stand",
+          "quantity": 1,
+          "unitPrice": 45
+        },
+        {
+          "product": "Whiteboard",
+          "quantity": 1,
+          "unitPrice": 89
+        }
+      ]
+    },
+    {
+      "id": 1019,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "shipped",
+      "createdAt": "2026-07-27T16:00:00.000Z",
+      "lines": [
+        {
+          "product": "Ergonomic chair",
+          "quantity": 3,
+          "unitPrice": 329
+        },
+        {
+          "product": "27\" monitor",
+          "quantity": 3,
+          "unitPrice": 279.9
+        },
+        {
+          "product": "Whiteboard",
+          "quantity": 4,
+          "unitPrice": 89
+        }
+      ]
+    },
+    {
+      "id": 1020,
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "status": "shipped",
+      "createdAt": "2026-07-23T16:30:00.000Z",
+      "lines": [
+        {
+          "product": "27\" monitor",
+          "quantity": 5,
+          "unitPrice": 279.9
+        },
+        {
+          "product": "Desk lamp",
+          "quantity": 3,
+          "unitPrice": 59.9
+        },
+        {
+          "product": "Standing desk",
+          "quantity": 1,
+          "unitPrice": 489
+        }
+      ]
+    },
+    {
+      "id": 1021,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "shipped",
+      "createdAt": "2026-07-20T11:15:00.000Z",
+      "lines": [
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 5,
+          "unitPrice": 119
+        },
+        {
+          "product": "Desk lamp",
+          "quantity": 3,
+          "unitPrice": 59.9
+        },
+        {
+          "product": "Cable organiser",
+          "quantity": 2,
+          "unitPrice": 12.5
+        }
+      ]
+    },
+    {
+      "id": 1022,
+      "customerId": 7,
+      "customerName": "Tim Berners-Lee",
+      "status": "draft",
+      "createdAt": "2026-08-24T08:30:00.000Z",
+      "lines": [
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 4,
+          "unitPrice": 119
+        },
+        {
+          "product": "Desk lamp",
+          "quantity": 3,
+          "unitPrice": 59.9
+        }
+      ]
+    },
+    {
+      "id": 1023,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "pending",
+      "createdAt": "2026-08-03T11:45:00.000Z",
+      "lines": [
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 4,
+          "unitPrice": 119
+        },
+        {
+          "product": "Laptop stand",
+          "quantity": 3,
+          "unitPrice": 45
+        },
+        {
+          "product": "USB-C dock",
+          "quantity": 3,
+          "unitPrice": 189
+        }
+      ]
+    },
+    {
+      "id": 1024,
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "status": "paid",
+      "createdAt": "2026-08-21T18:00:00.000Z",
+      "lines": [
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 5,
+          "unitPrice": 119
+        },
+        {
+          "product": "Webcam 4K",
+          "quantity": 1,
+          "unitPrice": 139
+        },
+        {
+          "product": "Laptop stand",
+          "quantity": 4,
+          "unitPrice": 45
+        }
+      ]
+    },
+    {
+      "id": 1025,
+      "customerId": 2,
+      "customerName": "Grace Hopper",
+      "status": "paid",
+      "createdAt": "2026-09-15T09:15:00.000Z",
+      "lines": [
+        {
+          "product": "Whiteboard",
+          "quantity": 4,
+          "unitPrice": 89
+        },
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 3,
+          "unitPrice": 119
+        },
+        {
+          "product": "Webcam 4K",
+          "quantity": 1,
+          "unitPrice": 139
+        },
+        {
+          "product": "27\" monitor",
+          "quantity": 4,
+          "unitPrice": 279.9
+        }
+      ]
+    },
+    {
+      "id": 1026,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "shipped",
+      "createdAt": "2026-09-26T17:45:00.000Z",
+      "lines": [
+        {
+          "product": "Standing desk",
+          "quantity": 5,
+          "unitPrice": 489
+        },
+        {
+          "product": "27\" monitor",
+          "quantity": 4,
+          "unitPrice": 279.9
+        }
+      ]
+    },
+    {
+      "id": 1027,
+      "customerId": 6,
+      "customerName": "Margaret Hamilton",
+      "status": "shipped",
+      "createdAt": "2026-09-01T18:00:00.000Z",
+      "lines": [
+        {
+          "product": "Desk lamp",
+          "quantity": 2,
+          "unitPrice": 59.9
+        },
+        {
+          "product": "Whiteboard",
+          "quantity": 1,
+          "unitPrice": 89
+        }
+      ]
+    },
+    {
+      "id": 1028,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "pending",
+      "createdAt": "2026-10-09T16:15:00.000Z",
+      "lines": [
+        {
+          "product": "Noise-cancelling headphones",
+          "quantity": 2,
+          "unitPrice": 249
+        },
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 1,
+          "unitPrice": 119
+        }
+      ]
+    },
+    {
+      "id": 1029,
+      "customerId": 10,
+      "customerName": "Radia Perlman",
+      "status": "shipped",
+      "createdAt": "2026-10-15T16:45:00.000Z",
+      "lines": [
+        {
+          "product": "Wireless mouse",
+          "quantity": 2,
+          "unitPrice": 49.5
+        },
+        {
+          "product": "Desk lamp",
+          "quantity": 1,
+          "unitPrice": 59.9
+        },
+        {
+          "product": "Noise-cancelling headphones",
+          "quantity": 3,
+          "unitPrice": 249
+        }
+      ]
+    },
+    {
+      "id": 1030,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "shipped",
+      "createdAt": "2026-10-01T10:00:00.000Z",
+      "lines": [
+        {
+          "product": "Desk lamp",
+          "quantity": 5,
+          "unitPrice": 59.9
+        },
+        {
+          "product": "27\" monitor",
+          "quantity": 5,
+          "unitPrice": 279.9
+        }
+      ]
+    },
+    {
+      "id": 1031,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "draft",
+      "createdAt": "2026-11-18T18:45:00.000Z",
+      "lines": [
+        {
+          "product": "27\" monitor",
+          "quantity": 5,
+          "unitPrice": 279.9
+        },
+        {
+          "product": "Webcam 4K",
+          "quantity": 1,
+          "unitPrice": 139
+        }
+      ]
+    },
+    {
+      "id": 1032,
+      "customerId": 2,
+      "customerName": "Grace Hopper",
+      "status": "draft",
+      "createdAt": "2026-11-09T09:45:00.000Z",
+      "lines": [
+        {
+          "product": "Mechanical keyboard",
+          "quantity": 2,
+          "unitPrice": 119
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "orderId": 1021,
+      "author": "Marco",
+      "body": "Customer asked for delivery before Friday.",
+      "createdAt": "2026-07-20T11:15:00.000Z"
+    },
+    {
+      "id": 2,
+      "orderId": 1021,
+      "author": "Marco",
+      "body": "Courier picked up the parcel.",
+      "createdAt": "2026-07-20T11:15:00.000Z"
+    },
+    {
+      "id": 3,
+      "orderId": 1022,
+      "author": "Lena",
+      "body": "Payment received by bank transfer.",
+      "createdAt": "2026-08-24T08:30:00.000Z"
+    },
+    {
+      "id": 4,
+      "orderId": 1022,
+      "author": "Sofia",
+      "body": "Courier picked up the parcel.",
+      "createdAt": "2026-08-24T08:30:00.000Z"
+    },
+    {
+      "id": 5,
+      "orderId": 1023,
+      "author": "Lena",
+      "body": "Called the customer to confirm the address.",
+      "createdAt": "2026-08-03T11:45:00.000Z"
+    },
+    {
+      "id": 6,
+      "orderId": 1023,
+      "author": "Lena",
+      "body": "Gift wrap requested.",
+      "createdAt": "2026-08-03T11:45:00.000Z"
+    },
+    {
+      "id": 7,
+      "orderId": 1024,
+      "author": "Sofia",
+      "body": "Payment received by bank transfer.",
+      "createdAt": "2026-08-21T18:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "orderId": 1025,
+      "author": "Lena",
+      "body": "Payment received by bank transfer.",
+      "createdAt": "2026-09-15T09:15:00.000Z"
+    },
+    {
+      "id": 9,
+      "orderId": 1025,
+      "author": "Sofia",
+      "body": "Called the customer to confirm the address.",
+      "createdAt": "2026-09-15T09:15:00.000Z"
+    },
+    {
+      "id": 10,
+      "orderId": 1026,
+      "author": "Marco",
+      "body": "Invoice sent by email.",
+      "createdAt": "2026-09-26T17:45:00.000Z"
+    },
+    {
+      "id": 11,
+      "orderId": 1028,
+      "author": "Marco",
+      "body": "Gift wrap requested.",
+      "createdAt": "2026-10-09T16:15:00.000Z"
+    },
+    {
+      "id": 12,
+      "orderId": 1030,
+      "author": "Sofia",
+      "body": "Invoice sent by email.",
+      "createdAt": "2026-10-01T10:00:00.000Z"
+    },
+    {
+      "id": 13,
+      "orderId": 1030,
+      "author": "Sofia",
+      "body": "Gift wrap requested.",
+      "createdAt": "2026-10-01T10:00:00.000Z"
+    },
+    {
+      "id": 14,
+      "orderId": 1031,
+      "author": "Sofia",
+      "body": "Called the customer to confirm the address.",
+      "createdAt": "2026-11-18T18:45:00.000Z"
+    },
+    {
+      "id": 15,
+      "orderId": 1031,
+      "author": "Lena",
+      "body": "Customer asked for delivery before Friday.",
+      "createdAt": "2026-11-18T18:45:00.000Z"
+    },
+    {
+      "id": 16,
+      "orderId": 1032,
+      "author": "Sofia",
+      "body": "Courier picked up the parcel.",
+      "createdAt": "2026-11-09T09:45:00.000Z"
+    },
+    {
+      "id": 17,
+      "orderId": 1032,
+      "author": "Marco",
+      "body": "Called the customer to confirm the address.",
+      "createdAt": "2026-11-09T09:45:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "sku": "SKU-100",
+      "name": "Standing desk",
+      "category": "furniture",
+      "price": 489,
+      "stock": 42,
+      "supplierId": 1,
+      "active": true
+    },
+    {
+      "id": 2,
+      "sku": "SKU-101",
+      "name": "Ergonomic chair",
+      "category": "furniture",
+      "price": 329,
+      "stock": 8,
+      "supplierId": 1,
+      "active": true
+    },
+    {
+      "id": 3,
+      "sku": "SKU-102",
+      "name": "27\" monitor",
+      "category": "electronics",
+      "price": 279.9,
+      "stock": 23,
+      "supplierId": 2,
+      "active": true
+    },
+    {
+      "id": 4,
+      "sku": "SKU-103",
+      "name": "Mechanical keyboard",
+      "category": "electronics",
+      "price": 119,
+      "stock": 0,
+      "supplierId": 5,
+      "active": true
+    },
+    {
+      "id": 5,
+      "sku": "SKU-104",
+      "name": "Wireless mouse",
+      "category": "accessories",
+      "price": 49.5,
+      "stock": 120,
+      "supplierId": 5,
+      "active": true
+    },
+    {
+      "id": 6,
+      "sku": "SKU-105",
+      "name": "USB-C dock",
+      "category": "electronics",
+      "price": 189,
+      "stock": 15,
+      "supplierId": 2,
+      "active": true
+    },
+    {
+      "id": 7,
+      "sku": "SKU-106",
+      "name": "Noise-cancelling headphones",
+      "category": "electronics",
+      "price": 249,
+      "stock": 4,
+      "supplierId": 2,
+      "active": true
+    },
+    {
+      "id": 8,
+      "sku": "SKU-107",
+      "name": "Webcam 4K",
+      "category": "electronics",
+      "price": 139,
+      "stock": 31,
+      "supplierId": 5,
+      "active": true
+    },
+    {
+      "id": 9,
+      "sku": "SKU-108",
+      "name": "Desk lamp",
+      "category": "furniture",
+      "price": 59.9,
+      "stock": 57,
+      "supplierId": 3,
+      "active": true
+    },
+    {
+      "id": 10,
+      "sku": "SKU-109",
+      "name": "Laptop stand",
+      "category": "accessories",
+      "price": 45,
+      "stock": 64,
+      "supplierId": 3,
+      "active": true
+    },
+    {
+      "id": 11,
+      "sku": "SKU-110",
+      "name": "Cable organiser",
+      "category": "accessories",
+      "price": 12.5,
+      "stock": 300,
+      "supplierId": 4,
+      "active": true
+    },
+    {
+      "id": 12,
+      "sku": "SKU-111",
+      "name": "Whiteboard",
+      "category": "office",
+      "price": 89,
+      "stock": 6,
+      "supplierId": 3,
+      "active": true
+    },
+    {
+      "id": 13,
+      "sku": "SKU-112",
+      "name": "Notebook pack",
+      "category": "office",
+      "price": 18,
+      "stock": 180,
+      "supplierId": 6,
+      "active": false
+    },
+    {
+      "id": 14,
+      "sku": "SKU-113",
+      "name": "Monitor arm",
+      "category": "accessories",
+      "price": 99,
+      "stock": 0,
+      "supplierId": 1,
+      "active": true
+    },
+    {
+      "id": 15,
+      "sku": "SKU-114",
+      "name": "Filing cabinet",
+      "category": "furniture",
+      "price": 159,
+      "stock": 11,
+      "supplierId": 1,
+      "active": true
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Nordic Furniture AB",
+      "contactName": "Astrid Lindqvist",
+      "email": "astrid@nordic.example.com",
+      "phone": "+00 555 1000",
+      "country": "Sweden",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Shenzhen Electronics Co",
+      "contactName": "Wei Zhang",
+      "email": "wei@shenzhen.example.com",
+      "phone": "+00 555 1111",
+      "country": "China",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Officeline GmbH",
+      "contactName": "Jonas Becker",
+      "email": "jonas@officeline.example.com",
+      "phone": "+00 555 1222",
+      "country": "Germany",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "Iberia Supplies SL",
+      "contactName": "Lucía Romero",
+      "email": "lucía@iberia.example.com",
+      "phone": "+00 555 1333",
+      "country": "Spain",
+      "active": true
+    },
+    {
+      "id": 5,
+      "name": "Pacific Peripherals",
+      "contactName": "Hana Sato",
+      "email": "hana@pacific.example.com",
+      "phone": "+00 555 1444",
+      "country": "Japan",
+      "active": true
+    },
+    {
+      "id": 6,
+      "name": "Atlantic Paper Co",
+      "contactName": "Liam Walsh",
+      "email": "liam@atlantic.example.com",
+      "phone": "+00 555 1555",
+      "country": "Ireland",
+      "active": false
+    }
+  ],
+  "invoices": [
+    {
+      "id": 1,
+      "number": "INV-2026-001",
+      "orderId": 1001,
+      "customerId": 6,
+      "customerName": "Margaret Hamilton",
+      "status": "paid",
+      "issueDate": "2026-01-27",
+      "dueDate": "2026-02-27",
+      "amount": 261.5
+    },
+    {
+      "id": 2,
+      "number": "INV-2026-002",
+      "orderId": 1002,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "overdue",
+      "issueDate": "2026-01-03",
+      "dueDate": "2026-02-03",
+      "amount": 3272
+    },
+    {
+      "id": 3,
+      "number": "INV-2026-003",
+      "orderId": 1003,
+      "customerId": 1,
+      "customerName": "Ada Lovelace",
+      "status": "paid",
+      "issueDate": "2026-01-02",
+      "dueDate": "2026-02-02",
+      "amount": 595
+    },
+    {
+      "id": 4,
+      "number": "INV-2026-004",
+      "orderId": 1004,
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "status": "paid",
+      "issueDate": "2026-02-10",
+      "dueDate": "2026-03-10",
+      "amount": 119.8
+    },
+    {
+      "id": 5,
+      "number": "INV-2026-005",
+      "orderId": 1005,
+      "customerId": 10,
+      "customerName": "Radia Perlman",
+      "status": "overdue",
+      "issueDate": "2026-02-21",
+      "dueDate": "2026-03-21",
+      "amount": 1521.9
+    },
+    {
+      "id": 6,
+      "number": "INV-2026-006",
+      "orderId": 1006,
+      "customerId": 10,
+      "customerName": "Radia Perlman",
+      "status": "paid",
+      "issueDate": "2026-02-16",
+      "dueDate": "2026-03-16",
+      "amount": 90
+    },
+    {
+      "id": 7,
+      "number": "INV-2026-007",
+      "orderId": 1007,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "paid",
+      "issueDate": "2026-03-17",
+      "dueDate": "2026-04-17",
+      "amount": 1862.2
+    },
+    {
+      "id": 8,
+      "number": "INV-2026-008",
+      "orderId": 1008,
+      "customerId": 5,
+      "customerName": "Linus Torvalds",
+      "status": "sent",
+      "issueDate": "2026-03-14",
+      "dueDate": "2026-04-14",
+      "amount": 1645
+    },
+    {
+      "id": 9,
+      "number": "INV-2026-009",
+      "orderId": 1009,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "paid",
+      "issueDate": "2026-03-20",
+      "dueDate": "2026-04-20",
+      "amount": 3649.2
+    },
+    {
+      "id": 10,
+      "number": "INV-2026-010",
+      "orderId": 1010,
+      "customerId": 2,
+      "customerName": "Grace Hopper",
+      "status": "paid",
+      "issueDate": "2026-04-22",
+      "dueDate": "2026-05-22",
+      "amount": 1821.5
+    },
+    {
+      "id": 11,
+      "number": "INV-2026-011",
+      "orderId": 1011,
+      "customerId": 6,
+      "customerName": "Margaret Hamilton",
+      "status": "paid",
+      "issueDate": "2026-04-06",
+      "dueDate": "2026-05-06",
+      "amount": 417
+    },
+    {
+      "id": 12,
+      "number": "INV-2026-012",
+      "orderId": 1012,
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "status": "paid",
+      "issueDate": "2026-04-06",
+      "dueDate": "2026-05-06",
+      "amount": 1844.6
+    },
+    {
+      "id": 13,
+      "number": "INV-2026-013",
+      "orderId": 1013,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "sent",
+      "issueDate": "2026-05-06",
+      "dueDate": "2026-06-06",
+      "amount": 1025.6
+    },
+    {
+      "id": 14,
+      "number": "INV-2026-014",
+      "orderId": 1014,
+      "customerId": 1,
+      "customerName": "Ada Lovelace",
+      "status": "paid",
+      "issueDate": "2026-05-12",
+      "dueDate": "2026-06-12",
+      "amount": 1247.8
+    },
+    {
+      "id": 15,
+      "number": "INV-2026-015",
+      "orderId": 1015,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "paid",
+      "issueDate": "2026-05-13",
+      "dueDate": "2026-06-13",
+      "amount": 695
+    },
+    {
+      "id": 16,
+      "number": "INV-2026-016",
+      "orderId": 1018,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "paid",
+      "issueDate": "2026-06-28",
+      "dueDate": "2026-07-28",
+      "amount": 890
+    },
+    {
+      "id": 17,
+      "number": "INV-2026-017",
+      "orderId": 1019,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "paid",
+      "issueDate": "2026-07-27",
+      "dueDate": "2026-08-27",
+      "amount": 2182.7
+    },
+    {
+      "id": 18,
+      "number": "INV-2026-018",
+      "orderId": 1020,
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "status": "paid",
+      "issueDate": "2026-07-23",
+      "dueDate": "2026-08-23",
+      "amount": 2068.2
+    },
+    {
+      "id": 19,
+      "number": "INV-2026-019",
+      "orderId": 1021,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "paid",
+      "issueDate": "2026-07-20",
+      "dueDate": "2026-08-20",
+      "amount": 799.7
+    },
+    {
+      "id": 20,
+      "number": "INV-2026-020",
+      "orderId": 1023,
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "status": "sent",
+      "issueDate": "2026-08-03",
+      "dueDate": "2026-09-03",
+      "amount": 1178
+    },
+    {
+      "id": 21,
+      "number": "INV-2026-021",
+      "orderId": 1024,
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "status": "paid",
+      "issueDate": "2026-08-21",
+      "dueDate": "2026-09-21",
+      "amount": 914
+    },
+    {
+      "id": 22,
+      "number": "INV-2026-022",
+      "orderId": 1025,
+      "customerId": 2,
+      "customerName": "Grace Hopper",
+      "status": "paid",
+      "issueDate": "2026-09-15",
+      "dueDate": "2026-10-15",
+      "amount": 1971.6
+    },
+    {
+      "id": 23,
+      "number": "INV-2026-023",
+      "orderId": 1026,
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "status": "paid",
+      "issueDate": "2026-09-26",
+      "dueDate": "2026-10-26",
+      "amount": 3564.6
+    },
+    {
+      "id": 24,
+      "number": "INV-2026-024",
+      "orderId": 1027,
+      "customerId": 6,
+      "customerName": "Margaret Hamilton",
+      "status": "paid",
+      "issueDate": "2026-09-01",
+      "dueDate": "2026-10-01",
+      "amount": 208.8
+    },
+    {
+      "id": 25,
+      "number": "INV-2026-025",
+      "orderId": 1028,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "sent",
+      "issueDate": "2026-10-09",
+      "dueDate": "2026-11-09",
+      "amount": 617
+    },
+    {
+      "id": 26,
+      "number": "INV-2026-026",
+      "orderId": 1029,
+      "customerId": 10,
+      "customerName": "Radia Perlman",
+      "status": "paid",
+      "issueDate": "2026-10-15",
+      "dueDate": "2026-11-15",
+      "amount": 905.9
+    },
+    {
+      "id": 27,
+      "number": "INV-2026-027",
+      "orderId": 1030,
+      "customerId": 9,
+      "customerName": "Donald Knuth",
+      "status": "paid",
+      "issueDate": "2026-10-01",
+      "dueDate": "2026-11-01",
+      "amount": 1699
+    }
+  ],
+  "payments": [
+    {
+      "id": 1,
+      "invoiceId": 1,
+      "invoiceNumber": "INV-2026-001",
+      "customerName": "Margaret Hamilton",
+      "amount": 261.5,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-01-27T15:00:00.000Z",
+      "reference": "PAY-70037"
+    },
+    {
+      "id": 2,
+      "invoiceId": 3,
+      "invoiceNumber": "INV-2026-003",
+      "customerName": "Ada Lovelace",
+      "amount": 595,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-01-02T15:00:00.000Z",
+      "reference": "PAY-70111"
+    },
+    {
+      "id": 3,
+      "invoiceId": 4,
+      "invoiceNumber": "INV-2026-004",
+      "customerName": "Katherine Johnson",
+      "amount": 119.8,
+      "method": "card",
+      "status": "completed",
+      "paidAt": "2026-02-10T15:00:00.000Z",
+      "reference": "PAY-70148"
+    },
+    {
+      "id": 4,
+      "invoiceId": 6,
+      "invoiceNumber": "INV-2026-006",
+      "customerName": "Radia Perlman",
+      "amount": 90,
+      "method": "card",
+      "status": "completed",
+      "paidAt": "2026-02-16T15:00:00.000Z",
+      "reference": "PAY-70222"
+    },
+    {
+      "id": 5,
+      "invoiceId": 7,
+      "invoiceNumber": "INV-2026-007",
+      "customerName": "Barbara Liskov",
+      "amount": 1862.2,
+      "method": "bank_transfer",
+      "status": "completed",
+      "paidAt": "2026-03-17T15:00:00.000Z",
+      "reference": "PAY-70259"
+    },
+    {
+      "id": 6,
+      "invoiceId": 9,
+      "invoiceNumber": "INV-2026-009",
+      "customerName": "Barbara Liskov",
+      "amount": 3649.2,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-03-20T15:00:00.000Z",
+      "reference": "PAY-70333"
+    },
+    {
+      "id": 7,
+      "invoiceId": 10,
+      "invoiceNumber": "INV-2026-010",
+      "customerName": "Grace Hopper",
+      "amount": 1821.5,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-04-22T15:00:00.000Z",
+      "reference": "PAY-70370"
+    },
+    {
+      "id": 8,
+      "invoiceId": 11,
+      "invoiceNumber": "INV-2026-011",
+      "customerName": "Margaret Hamilton",
+      "amount": 417,
+      "method": "bank_transfer",
+      "status": "completed",
+      "paidAt": "2026-04-06T15:00:00.000Z",
+      "reference": "PAY-70407"
+    },
+    {
+      "id": 9,
+      "invoiceId": 12,
+      "invoiceNumber": "INV-2026-012",
+      "customerName": "Katherine Johnson",
+      "amount": 1844.6,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-04-06T15:00:00.000Z",
+      "reference": "PAY-70444"
+    },
+    {
+      "id": 10,
+      "invoiceId": 14,
+      "invoiceNumber": "INV-2026-014",
+      "customerName": "Ada Lovelace",
+      "amount": 1247.8,
+      "method": "card",
+      "status": "completed",
+      "paidAt": "2026-05-12T15:00:00.000Z",
+      "reference": "PAY-70518"
+    },
+    {
+      "id": 11,
+      "invoiceId": 15,
+      "invoiceNumber": "INV-2026-015",
+      "customerName": "Donald Knuth",
+      "amount": 695,
+      "method": "card",
+      "status": "completed",
+      "paidAt": "2026-05-13T15:00:00.000Z",
+      "reference": "PAY-70555"
+    },
+    {
+      "id": 12,
+      "invoiceId": 16,
+      "invoiceNumber": "INV-2026-016",
+      "customerName": "Alan Turing",
+      "amount": 890,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-06-28T15:00:00.000Z",
+      "reference": "PAY-70592"
+    },
+    {
+      "id": 13,
+      "invoiceId": 17,
+      "invoiceNumber": "INV-2026-017",
+      "customerName": "Barbara Liskov",
+      "amount": 2182.7,
+      "method": "bank_transfer",
+      "status": "completed",
+      "paidAt": "2026-07-27T15:00:00.000Z",
+      "reference": "PAY-70629"
+    },
+    {
+      "id": 14,
+      "invoiceId": 18,
+      "invoiceNumber": "INV-2026-018",
+      "customerName": "Katherine Johnson",
+      "amount": 2068.2,
+      "method": "bank_transfer",
+      "status": "completed",
+      "paidAt": "2026-07-23T15:00:00.000Z",
+      "reference": "PAY-70666"
+    },
+    {
+      "id": 15,
+      "invoiceId": 19,
+      "invoiceNumber": "INV-2026-019",
+      "customerName": "Alan Turing",
+      "amount": 799.7,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-07-20T15:00:00.000Z",
+      "reference": "PAY-70703"
+    },
+    {
+      "id": 16,
+      "invoiceId": 21,
+      "invoiceNumber": "INV-2026-021",
+      "customerName": "Katherine Johnson",
+      "amount": 914,
+      "method": "bank_transfer",
+      "status": "completed",
+      "paidAt": "2026-08-21T15:00:00.000Z",
+      "reference": "PAY-70777"
+    },
+    {
+      "id": 17,
+      "invoiceId": 22,
+      "invoiceNumber": "INV-2026-022",
+      "customerName": "Grace Hopper",
+      "amount": 1971.6,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-09-15T15:00:00.000Z",
+      "reference": "PAY-70814"
+    },
+    {
+      "id": 18,
+      "invoiceId": 23,
+      "invoiceNumber": "INV-2026-023",
+      "customerName": "Alan Turing",
+      "amount": 3564.6,
+      "method": "bank_transfer",
+      "status": "completed",
+      "paidAt": "2026-09-26T15:00:00.000Z",
+      "reference": "PAY-70851"
+    },
+    {
+      "id": 19,
+      "invoiceId": 24,
+      "invoiceNumber": "INV-2026-024",
+      "customerName": "Margaret Hamilton",
+      "amount": 208.8,
+      "method": "bank_transfer",
+      "status": "completed",
+      "paidAt": "2026-09-01T15:00:00.000Z",
+      "reference": "PAY-70888"
+    },
+    {
+      "id": 20,
+      "invoiceId": 26,
+      "invoiceNumber": "INV-2026-026",
+      "customerName": "Radia Perlman",
+      "amount": 905.9,
+      "method": "bank_transfer",
+      "status": "completed",
+      "paidAt": "2026-10-15T15:00:00.000Z",
+      "reference": "PAY-70962"
+    },
+    {
+      "id": 21,
+      "invoiceId": 27,
+      "invoiceNumber": "INV-2026-027",
+      "customerName": "Donald Knuth",
+      "amount": 1699,
+      "method": "paypal",
+      "status": "completed",
+      "paidAt": "2026-10-01T15:00:00.000Z",
+      "reference": "PAY-70999"
+    },
+    {
+      "id": 22,
+      "invoiceId": 2,
+      "invoiceNumber": "INV-2026-002",
+      "customerName": "Donald Knuth",
+      "amount": 3272,
+      "method": "card",
+      "status": "failed",
+      "paidAt": "2026-01-03T12:00:00.000Z",
+      "reference": "PAY-90000"
+    },
+    {
+      "id": 23,
+      "invoiceId": 5,
+      "invoiceNumber": "INV-2026-005",
+      "customerName": "Radia Perlman",
+      "amount": 1521.9,
+      "method": "card",
+      "status": "failed",
+      "paidAt": "2026-02-21T12:00:00.000Z",
+      "reference": "PAY-90001"
+    }
+  ],
+  "refunds": [
+    {
+      "id": 1,
+      "orderId": 1001,
+      "customerName": "Margaret Hamilton",
+      "amount": 249,
+      "reason": "Item arrived damaged",
+      "status": "requested",
+      "requestedAt": "2026-01-27T18:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "orderId": 1003,
+      "customerName": "Ada Lovelace",
+      "amount": 119,
+      "reason": "Wrong size ordered",
+      "status": "requested",
+      "requestedAt": "2026-01-02T18:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "orderId": 1004,
+      "customerName": "Katherine Johnson",
+      "amount": 59.9,
+      "reason": "Late delivery",
+      "status": "approved",
+      "requestedAt": "2026-02-10T18:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "orderId": 1006,
+      "customerName": "Radia Perlman",
+      "amount": 45,
+      "reason": "Duplicate charge",
+      "status": "rejected",
+      "requestedAt": "2026-02-16T18:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "orderId": 1007,
+      "customerName": "Barbara Liskov",
+      "amount": 189,
+      "reason": "Changed mind",
+      "status": "refunded",
+      "requestedAt": "2026-03-17T18:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "orderId": 1009,
+      "customerName": "Barbara Liskov",
+      "amount": 489,
+      "reason": "Item arrived damaged",
+      "status": "requested",
+      "requestedAt": "2026-03-20T18:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "orderId": 1010,
+      "customerName": "Grace Hopper",
+      "amount": 139,
+      "reason": "Wrong size ordered",
+      "status": "refunded",
+      "requestedAt": "2026-04-22T18:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "orderId": 1011,
+      "customerName": "Margaret Hamilton",
+      "amount": 139,
+      "reason": "Late delivery",
+      "status": "approved",
+      "requestedAt": "2026-04-06T18:00:00.000Z"
+    }
+  ],
+  "shipments": [
+    {
+      "id": 1,
+      "orderId": 1001,
+      "customerName": "Margaret Hamilton",
+      "carrier": "DHL",
+      "trackingNumber": "DHL8800000",
+      "status": "label_created",
+      "shippedAt": "2026-01-27T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-01-27T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "orderId": 1003,
+      "customerName": "Ada Lovelace",
+      "carrier": "UPS",
+      "trackingNumber": "UPS8800913",
+      "status": "delivered",
+      "shippedAt": "2026-01-02T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-01-02T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-01-02T20:00:00.000Z"
+        },
+        {
+          "status": "delivered",
+          "location": "Customer address",
+          "at": "2026-01-02T23:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "orderId": 1004,
+      "customerName": "Katherine Johnson",
+      "carrier": "SEUR",
+      "trackingNumber": "SEU8801826",
+      "status": "label_created",
+      "shippedAt": "2026-02-10T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-02-10T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "orderId": 1006,
+      "customerName": "Radia Perlman",
+      "carrier": "Correos",
+      "trackingNumber": "COR8802739",
+      "status": "in_transit",
+      "shippedAt": "2026-02-16T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-02-16T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-02-16T20:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "orderId": 1007,
+      "customerName": "Barbara Liskov",
+      "carrier": "DHL",
+      "trackingNumber": "DHL8803652",
+      "status": "returned",
+      "shippedAt": "2026-03-17T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-03-17T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-03-17T20:00:00.000Z"
+        },
+        {
+          "status": "returned",
+          "location": "Madrid warehouse",
+          "at": "2026-03-17T23:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "orderId": 1009,
+      "customerName": "Barbara Liskov",
+      "carrier": "UPS",
+      "trackingNumber": "UPS8804565",
+      "status": "label_created",
+      "shippedAt": "2026-03-20T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-03-20T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "orderId": 1010,
+      "customerName": "Grace Hopper",
+      "carrier": "SEUR",
+      "trackingNumber": "SEU8805478",
+      "status": "in_transit",
+      "shippedAt": "2026-04-22T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-04-22T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-04-22T20:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "orderId": 1011,
+      "customerName": "Margaret Hamilton",
+      "carrier": "Correos",
+      "trackingNumber": "COR8806391",
+      "status": "delivered",
+      "shippedAt": "2026-04-06T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-04-06T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-04-06T20:00:00.000Z"
+        },
+        {
+          "status": "delivered",
+          "location": "Customer address",
+          "at": "2026-04-06T23:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "orderId": 1012,
+      "customerName": "Katherine Johnson",
+      "carrier": "DHL",
+      "trackingNumber": "DHL8807304",
+      "status": "label_created",
+      "shippedAt": "2026-04-06T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-04-06T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "orderId": 1014,
+      "customerName": "Ada Lovelace",
+      "carrier": "UPS",
+      "trackingNumber": "UPS8808217",
+      "status": "in_transit",
+      "shippedAt": "2026-05-12T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-05-12T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-05-12T20:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "orderId": 1015,
+      "customerName": "Donald Knuth",
+      "carrier": "SEUR",
+      "trackingNumber": "SEU8809130",
+      "status": "label_created",
+      "shippedAt": "2026-05-13T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-05-13T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "orderId": 1018,
+      "customerName": "Alan Turing",
+      "carrier": "Correos",
+      "trackingNumber": "COR8810043",
+      "status": "label_created",
+      "shippedAt": "2026-06-28T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-06-28T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "orderId": 1019,
+      "customerName": "Barbara Liskov",
+      "carrier": "DHL",
+      "trackingNumber": "DHL8810956",
+      "status": "in_transit",
+      "shippedAt": "2026-07-27T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-07-27T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-07-27T20:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "orderId": 1020,
+      "customerName": "Katherine Johnson",
+      "carrier": "UPS",
+      "trackingNumber": "UPS8811869",
+      "status": "delivered",
+      "shippedAt": "2026-07-23T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-07-23T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-07-23T20:00:00.000Z"
+        },
+        {
+          "status": "delivered",
+          "location": "Customer address",
+          "at": "2026-07-23T23:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "orderId": 1021,
+      "customerName": "Alan Turing",
+      "carrier": "SEUR",
+      "trackingNumber": "SEU8812782",
+      "status": "delivered",
+      "shippedAt": "2026-07-20T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-07-20T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-07-20T20:00:00.000Z"
+        },
+        {
+          "status": "delivered",
+          "location": "Customer address",
+          "at": "2026-07-20T23:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "orderId": 1024,
+      "customerName": "Katherine Johnson",
+      "carrier": "Correos",
+      "trackingNumber": "COR8813695",
+      "status": "label_created",
+      "shippedAt": "2026-08-21T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-08-21T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "orderId": 1025,
+      "customerName": "Grace Hopper",
+      "carrier": "DHL",
+      "trackingNumber": "DHL8814608",
+      "status": "label_created",
+      "shippedAt": "2026-09-15T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-09-15T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "orderId": 1026,
+      "customerName": "Alan Turing",
+      "carrier": "UPS",
+      "trackingNumber": "UPS8815521",
+      "status": "delivered",
+      "shippedAt": "2026-09-26T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-09-26T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-09-26T20:00:00.000Z"
+        },
+        {
+          "status": "delivered",
+          "location": "Customer address",
+          "at": "2026-09-26T23:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "orderId": 1027,
+      "customerName": "Margaret Hamilton",
+      "carrier": "SEUR",
+      "trackingNumber": "SEU8816434",
+      "status": "in_transit",
+      "shippedAt": "2026-09-01T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-09-01T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-09-01T20:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "orderId": 1029,
+      "customerName": "Radia Perlman",
+      "carrier": "Correos",
+      "trackingNumber": "COR8817347",
+      "status": "delivered",
+      "shippedAt": "2026-10-15T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-10-15T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-10-15T20:00:00.000Z"
+        },
+        {
+          "status": "delivered",
+          "location": "Customer address",
+          "at": "2026-10-15T23:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "orderId": 1030,
+      "customerName": "Donald Knuth",
+      "carrier": "DHL",
+      "trackingNumber": "DHL8818260",
+      "status": "delivered",
+      "shippedAt": "2026-10-01T09:00:00.000Z",
+      "events": [
+        {
+          "status": "label_created",
+          "location": "Madrid warehouse",
+          "at": "2026-10-01T09:00:00.000Z"
+        },
+        {
+          "status": "in_transit",
+          "location": "Zaragoza hub",
+          "at": "2026-10-01T20:00:00.000Z"
+        },
+        {
+          "status": "delivered",
+          "location": "Customer address",
+          "at": "2026-10-01T23:30:00.000Z"
+        }
+      ]
+    }
+  ],
+  "warehouses": [
+    {
+      "id": 1,
+      "code": "MAD-1",
+      "name": "Madrid Central",
+      "city": "Madrid",
+      "country": "Spain",
+      "capacity": 5000
+    },
+    {
+      "id": 2,
+      "code": "BCN-1",
+      "name": "Barcelona Port",
+      "city": "Barcelona",
+      "country": "Spain",
+      "capacity": 3000
+    },
+    {
+      "id": 3,
+      "code": "LIS-1",
+      "name": "Lisbon North",
+      "city": "Lisbon",
+      "country": "Portugal",
+      "capacity": 2000
+    },
+    {
+      "id": 4,
+      "code": "BER-1",
+      "name": "Berlin East",
+      "city": "Berlin",
+      "country": "Germany",
+      "capacity": 2500
+    }
+  ],
+  "stock": [
+    {
+      "id": 1,
+      "warehouseId": 1,
+      "productId": 5,
+      "productName": "Wireless mouse",
+      "sku": "SKU-104",
+      "quantity": 197
+    },
+    {
+      "id": 2,
+      "warehouseId": 1,
+      "productId": 1,
+      "productName": "Standing desk",
+      "sku": "SKU-100",
+      "quantity": 24
+    },
+    {
+      "id": 3,
+      "warehouseId": 1,
+      "productId": 2,
+      "productName": "Ergonomic chair",
+      "sku": "SKU-101",
+      "quantity": 8
+    },
+    {
+      "id": 4,
+      "warehouseId": 1,
+      "productId": 10,
+      "productName": "Laptop stand",
+      "sku": "SKU-109",
+      "quantity": 350
+    },
+    {
+      "id": 5,
+      "warehouseId": 1,
+      "productId": 13,
+      "productName": "Notebook pack",
+      "sku": "SKU-112",
+      "quantity": 0
+    },
+    {
+      "id": 6,
+      "warehouseId": 1,
+      "productId": 7,
+      "productName": "Noise-cancelling headphones",
+      "sku": "SKU-106",
+      "quantity": 109
+    },
+    {
+      "id": 7,
+      "warehouseId": 1,
+      "productId": 11,
+      "productName": "Cable organiser",
+      "sku": "SKU-110",
+      "quantity": 107
+    },
+    {
+      "id": 8,
+      "warehouseId": 1,
+      "productId": 15,
+      "productName": "Filing cabinet",
+      "sku": "SKU-114",
+      "quantity": 26
+    },
+    {
+      "id": 9,
+      "warehouseId": 2,
+      "productId": 8,
+      "productName": "Webcam 4K",
+      "sku": "SKU-107",
+      "quantity": 172
+    },
+    {
+      "id": 10,
+      "warehouseId": 2,
+      "productId": 7,
+      "productName": "Noise-cancelling headphones",
+      "sku": "SKU-106",
+      "quantity": 44
+    },
+    {
+      "id": 11,
+      "warehouseId": 2,
+      "productId": 12,
+      "productName": "Whiteboard",
+      "sku": "SKU-111",
+      "quantity": 159
+    },
+    {
+      "id": 12,
+      "warehouseId": 2,
+      "productId": 14,
+      "productName": "Monitor arm",
+      "sku": "SKU-113",
+      "quantity": 170
+    },
+    {
+      "id": 13,
+      "warehouseId": 2,
+      "productId": 13,
+      "productName": "Notebook pack",
+      "sku": "SKU-112",
+      "quantity": 7
+    },
+    {
+      "id": 14,
+      "warehouseId": 2,
+      "productId": 2,
+      "productName": "Ergonomic chair",
+      "sku": "SKU-101",
+      "quantity": 209
+    },
+    {
+      "id": 15,
+      "warehouseId": 2,
+      "productId": 4,
+      "productName": "Mechanical keyboard",
+      "sku": "SKU-103",
+      "quantity": 388
+    },
+    {
+      "id": 16,
+      "warehouseId": 2,
+      "productId": 5,
+      "productName": "Wireless mouse",
+      "sku": "SKU-104",
+      "quantity": 60
+    },
+    {
+      "id": 17,
+      "warehouseId": 3,
+      "productId": 3,
+      "productName": "27\" monitor",
+      "sku": "SKU-102",
+      "quantity": 90
+    },
+    {
+      "id": 18,
+      "warehouseId": 3,
+      "productId": 4,
+      "productName": "Mechanical keyboard",
+      "sku": "SKU-103",
+      "quantity": 349
+    },
+    {
+      "id": 19,
+      "warehouseId": 3,
+      "productId": 12,
+      "productName": "Whiteboard",
+      "sku": "SKU-111",
+      "quantity": 286
+    },
+    {
+      "id": 20,
+      "warehouseId": 3,
+      "productId": 2,
+      "productName": "Ergonomic chair",
+      "sku": "SKU-101",
+      "quantity": 96
+    },
+    {
+      "id": 21,
+      "warehouseId": 3,
+      "productId": 1,
+      "productName": "Standing desk",
+      "sku": "SKU-100",
+      "quantity": 229
+    },
+    {
+      "id": 22,
+      "warehouseId": 3,
+      "productId": 11,
+      "productName": "Cable organiser",
+      "sku": "SKU-110",
+      "quantity": 260
+    },
+    {
+      "id": 23,
+      "warehouseId": 3,
+      "productId": 8,
+      "productName": "Webcam 4K",
+      "sku": "SKU-107",
+      "quantity": 97
+    },
+    {
+      "id": 24,
+      "warehouseId": 3,
+      "productId": 9,
+      "productName": "Desk lamp",
+      "sku": "SKU-108",
+      "quantity": 374
+    },
+    {
+      "id": 25,
+      "warehouseId": 4,
+      "productId": 13,
+      "productName": "Notebook pack",
+      "sku": "SKU-112",
+      "quantity": 108
+    },
+    {
+      "id": 26,
+      "warehouseId": 4,
+      "productId": 3,
+      "productName": "27\" monitor",
+      "sku": "SKU-102",
+      "quantity": 0
+    },
+    {
+      "id": 27,
+      "warehouseId": 4,
+      "productId": 7,
+      "productName": "Noise-cancelling headphones",
+      "sku": "SKU-106",
+      "quantity": 138
+    },
+    {
+      "id": 28,
+      "warehouseId": 4,
+      "productId": 11,
+      "productName": "Cable organiser",
+      "sku": "SKU-110",
+      "quantity": 303
+    },
+    {
+      "id": 29,
+      "warehouseId": 4,
+      "productId": 15,
+      "productName": "Filing cabinet",
+      "sku": "SKU-114",
+      "quantity": 155
+    },
+    {
+      "id": 30,
+      "warehouseId": 4,
+      "productId": 2,
+      "productName": "Ergonomic chair",
+      "sku": "SKU-101",
+      "quantity": 10
+    },
+    {
+      "id": 31,
+      "warehouseId": 4,
+      "productId": 12,
+      "productName": "Whiteboard",
+      "sku": "SKU-111",
+      "quantity": 107
+    },
+    {
+      "id": 32,
+      "warehouseId": 4,
+      "productId": 9,
+      "productName": "Desk lamp",
+      "sku": "SKU-108",
+      "quantity": 95
+    }
+  ],
+  "transfers": [],
+  "tickets": [
+    {
+      "id": 1,
+      "subject": "Invoice shows the wrong address",
+      "customerId": 1,
+      "customerName": "Ada Lovelace",
+      "priority": "medium",
+      "status": "open",
+      "assignee": null,
+      "createdAt": "2026-11-10T09:10:00.000Z"
+    },
+    {
+      "id": 2,
+      "subject": "Where is my order?",
+      "customerId": 2,
+      "customerName": "Grace Hopper",
+      "priority": "high",
+      "status": "open",
+      "assignee": "Sofia",
+      "createdAt": "2026-11-11T09:13:00.000Z"
+    },
+    {
+      "id": 3,
+      "subject": "Chair arrived with a broken wheel",
+      "customerId": 3,
+      "customerName": "Alan Turing",
+      "priority": "urgent",
+      "status": "open",
+      "assignee": "Marco",
+      "createdAt": "2026-11-12T09:16:00.000Z"
+    },
+    {
+      "id": 4,
+      "subject": "Can I change the delivery date?",
+      "customerId": 4,
+      "customerName": "Katherine Johnson",
+      "priority": "low",
+      "status": "pending",
+      "assignee": null,
+      "createdAt": "2026-11-13T09:19:00.000Z"
+    },
+    {
+      "id": 5,
+      "subject": "Refund not received yet",
+      "customerId": 5,
+      "customerName": "Linus Torvalds",
+      "priority": "high",
+      "status": "open",
+      "assignee": "Lena",
+      "createdAt": "2026-11-14T09:22:00.000Z"
+    },
+    {
+      "id": 6,
+      "subject": "Need a quote for 50 desks",
+      "customerId": 6,
+      "customerName": "Margaret Hamilton",
+      "priority": "medium",
+      "status": "closed",
+      "assignee": "Sofia",
+      "createdAt": "2026-11-15T09:25:00.000Z"
+    },
+    {
+      "id": 7,
+      "subject": "Login to the portal fails",
+      "customerId": 7,
+      "customerName": "Tim Berners-Lee",
+      "priority": "low",
+      "status": "pending",
+      "assignee": null,
+      "createdAt": "2026-11-16T09:28:00.000Z"
+    },
+    {
+      "id": 8,
+      "subject": "Monitor flickers after update",
+      "customerId": 8,
+      "customerName": "Barbara Liskov",
+      "priority": "medium",
+      "status": "open",
+      "assignee": "Marco",
+      "createdAt": "2026-11-17T09:31:00.000Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "ticketId": 1,
+      "author": "Ada Lovelace",
+      "fromCustomer": true,
+      "body": "Invoice shows the wrong address. Can you help me?",
+      "createdAt": "2026-11-10T09:10:00.000Z"
+    },
+    {
+      "id": 2,
+      "ticketId": 1,
+      "author": "Sofia",
+      "fromCustomer": false,
+      "body": "Thanks for reaching out, we are looking into it.",
+      "createdAt": "2026-11-10T11:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "ticketId": 2,
+      "author": "Grace Hopper",
+      "fromCustomer": true,
+      "body": "Where is my order?. Can you help me?",
+      "createdAt": "2026-11-11T09:13:00.000Z"
+    },
+    {
+      "id": 4,
+      "ticketId": 3,
+      "author": "Alan Turing",
+      "fromCustomer": true,
+      "body": "Chair arrived with a broken wheel. Can you help me?",
+      "createdAt": "2026-11-12T09:16:00.000Z"
+    },
+    {
+      "id": 5,
+      "ticketId": 3,
+      "author": "Sofia",
+      "fromCustomer": false,
+      "body": "Thanks for reaching out, we are looking into it.",
+      "createdAt": "2026-11-12T11:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "ticketId": 4,
+      "author": "Katherine Johnson",
+      "fromCustomer": true,
+      "body": "Can I change the delivery date?. Can you help me?",
+      "createdAt": "2026-11-13T09:19:00.000Z"
+    },
+    {
+      "id": 7,
+      "ticketId": 5,
+      "author": "Linus Torvalds",
+      "fromCustomer": true,
+      "body": "Refund not received yet. Can you help me?",
+      "createdAt": "2026-11-14T09:22:00.000Z"
+    },
+    {
+      "id": 8,
+      "ticketId": 5,
+      "author": "Sofia",
+      "fromCustomer": false,
+      "body": "Thanks for reaching out, we are looking into it.",
+      "createdAt": "2026-11-14T11:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "ticketId": 6,
+      "author": "Margaret Hamilton",
+      "fromCustomer": true,
+      "body": "Need a quote for 50 desks. Can you help me?",
+      "createdAt": "2026-11-15T09:25:00.000Z"
+    },
+    {
+      "id": 10,
+      "ticketId": 7,
+      "author": "Tim Berners-Lee",
+      "fromCustomer": true,
+      "body": "Login to the portal fails. Can you help me?",
+      "createdAt": "2026-11-16T09:28:00.000Z"
+    },
+    {
+      "id": 11,
+      "ticketId": 7,
+      "author": "Sofia",
+      "fromCustomer": false,
+      "body": "Thanks for reaching out, we are looking into it.",
+      "createdAt": "2026-11-16T11:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "ticketId": 8,
+      "author": "Barbara Liskov",
+      "fromCustomer": true,
+      "body": "Monitor flickers after update. Can you help me?",
+      "createdAt": "2026-11-17T09:31:00.000Z"
+    }
+  ]
+}
