@@ -1,15 +1,18 @@
 # twd-backoffice-example
 
-A back office for a small commerce business — orders, customers, invoices, shipments and more —
+A back office for a small commerce business (orders, customers, invoices, shipments and more),
 built the way most teams would build it, and tested with [TWD](https://twd.dev) while it runs.
 
 It is meant to grow into a large app with many features, to show that a plain setup carries a big
 product without inventing anything: no custom architecture, no generators, no clever build config.
 
-**TL;DR: the same 209 integration tests, ported one to one, run in about 1 minute in CI with TWD
-against about 5 with Playwright or Cypress, with the same coverage (97.7 to 97.9 %), no retries
-and no flaky test. Playwright and Cypress needed extra setup to get there; TWD needed none. For a
-few end-to-end flows against a real backend, Playwright and Cypress remain the tools to use.**
+**TL;DR: the same 209 integration tests, ported one to one, reach the same coverage (97.7 to
+97.9 %) with no retries and no flaky test in all three tools. TWD needed nothing beyond its own
+setup; Playwright and Cypress needed extra work to get there. And in CI the suite runs in about 1
+minute with TWD against about 5 with Playwright or Cypress. For a few end-to-end flows against a
+real backend, Playwright and Cypress remain the tools to use.**
+
+![CI test step for the 209 tests, median of 3 runs: TWD 58 s, Cypress 5 min 07 s, Playwright 5 min 31 s](docs/ci-times.svg)
 
 Most of this README is a comparison of TWD with Playwright and Cypress on this app. The app
 itself is described after it.
@@ -52,7 +55,7 @@ The same rules for every tool:
 
 | Tool                  | Runs against     | Browsers      | Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
 | --------------------- | ---------------- | ------------- | ----: | ---------: | ------------: | ------------: | ---------------: |
-| TWD                   | dev server       | 1             |   209 |       51 s |          54 s |    1 min 22 s |           97.9 % |
+| TWD                   | dev server       | 1             |   209 |       51 s |          58 s |    1 min 24 s |           97.9 % |
 | Playwright (template) | dev server       | 5 local, 1 CI |   209 |    1.9 min |    5 min 31 s |    7 min 16 s |          97.7 %¹ |
 | Playwright            | dev server       | 1             |   209 |    4.7 min |               |               |                  |
 | Cypress (defaults)    | dev server       | 1             |   209 | 1 min 45 s |   5 min 07 s⁴ |    5 min 44 s |          97.7 %¹ |
@@ -75,9 +78,10 @@ How the numbers were taken:
 - **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on for every tool (workflows in
   `.github/workflows`). The test step and the whole job are wall-clock times of the job's steps;
   the whole job includes checkout, install (and browser download), `vp check` and the coverage
-  report. All three rows come from the same commit (f757fdf); Cypress's binary cache was cold on
-  that run. A second run (588f60d) gave test steps of 62 s for TWD, 4 min 45 s for Playwright and
-  5 min 20 s for Cypress: runners vary by 10 to 15 % between runs.
+  report. Each CI time is the median of three runs of all three workflows on the
+  same commits (f757fdf, 588f60d, 47c0945). Test steps ranged from 54 to 62 s for TWD, 4 min 45 s
+  to 7 min 28 s for Playwright and 3 min 48 s to 5 min 20 s for Cypress: shared runners vary a lot
+  between runs, the gap between the tools does not.
 - **Production build**: `vp build` + `vp preview`, the way many teams run Playwright. TWD's Vite
   plugin only applies to `vp dev`, so for this row the build starts TWD by hand
   (`src/testing/twd-build.ts`, the manual setup in TWD's docs) when `VITE_TWD_BUILD` is set; a
@@ -189,7 +193,7 @@ instead:
 ### Stack
 
 - [Vite+](https://viteplus.dev) (`vp`) for dev server, build, lint, format and type check
-- React 19, React Router, axios — data is loaded with a 30-line `useRequest` hook, no data library
+- React 19, React Router, axios; data is loaded with a 30-line `useRequest` hook, no data library
 - [shadcn/ui](https://ui.shadcn.com) + Tailwind CSS v4
 - react-hook-form + zod for forms
 - pdf.js and read-excel-file for document previews

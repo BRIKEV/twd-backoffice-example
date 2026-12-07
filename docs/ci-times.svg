@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="CI test step, median of three runs: TWD 58 s, Cypress 5 min 07 s, Playwright 5 min 31 s">
+<rect width="880" height="330" fill="#ffffff" rx="8"/>
+<text x="24" y="38" font-size="20" font-weight="600" fill="#191919">209 integration tests in CI: time of the test step</text>
+<text x="24" y="62" font-size="14" fill="#666666">GitHub Actions ubuntu-latest, coverage on, no retries. Bar: median of 3 runs. Line: fastest to slowest run.</text>
+<line x1="150.0" y1="88" x2="150.0" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="284" font-size="12" fill="#666666" text-anchor="middle">0 min</text>
+<line x1="233.8" y1="88" x2="233.8" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="233.8" y="284" font-size="12" fill="#666666" text-anchor="middle">1 min</text>
+<line x1="317.5" y1="88" x2="317.5" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="317.5" y="284" font-size="12" fill="#666666" text-anchor="middle">2 min</text>
+<line x1="401.2" y1="88" x2="401.2" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="401.2" y="284" font-size="12" fill="#666666" text-anchor="middle">3 min</text>
+<line x1="485.0" y1="88" x2="485.0" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="485.0" y="284" font-size="12" fill="#666666" text-anchor="middle">4 min</text>
+<line x1="568.8" y1="88" x2="568.8" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="568.8" y="284" font-size="12" fill="#666666" text-anchor="middle">5 min</text>
+<line x1="652.5" y1="88" x2="652.5" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="652.5" y="284" font-size="12" fill="#666666" text-anchor="middle">6 min</text>
+<line x1="736.2" y1="88" x2="736.2" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="736.2" y="284" font-size="12" fill="#666666" text-anchor="middle">7 min</text>
+<line x1="820.0" y1="88" x2="820.0" y2="264" stroke="#e6e6e6" stroke-width="1"/>
+<text x="820.0" y="284" font-size="12" fill="#666666" text-anchor="middle">8 min</text>
+<text x="136" y="129.0" font-size="15" font-weight="600" fill="#191919" text-anchor="end">TWD</text>
+<path d="M150,112.0 h77.0 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-77.0 z" fill="#257de0"/>
+<line x1="225.4" y1="124.0" x2="236.5" y2="124.0" stroke="#191919" stroke-width="2"/>
+<line x1="225.4" y1="118.0" x2="225.4" y2="130.0" stroke="#191919" stroke-width="2"/>
+<line x1="236.5" y1="118.0" x2="236.5" y2="130.0" stroke="#191919" stroke-width="2"/>
+<text x="246.5" y="129.0" font-size="14" font-weight="600" fill="#191919">58 s</text>
+<text x="136" y="185.0" font-size="15" font-weight="600" fill="#191919" text-anchor="end">Cypress</text>
+<path d="M150,168.0 h424.5 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-424.5 z" fill="#8fa3b8"/>
+<line x1="468.2" y1="180.0" x2="596.7" y2="180.0" stroke="#191919" stroke-width="2"/>
+<line x1="468.2" y1="174.0" x2="468.2" y2="186.0" stroke="#191919" stroke-width="2"/>
+<line x1="596.7" y1="174.0" x2="596.7" y2="186.0" stroke="#191919" stroke-width="2"/>
+<text x="606.7" y="185.0" font-size="14" font-weight="600" fill="#191919">5 min 07 s</text>
+<text x="136" y="241.0" font-size="15" font-weight="600" fill="#191919" text-anchor="end">Playwright</text>
+<path d="M150,224.0 h458.0 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-458.0 z" fill="#8fa3b8"/>
+<line x1="547.8" y1="236.0" x2="775.3" y2="236.0" stroke="#191919" stroke-width="2"/>
+<line x1="547.8" y1="230.0" x2="547.8" y2="242.0" stroke="#191919" stroke-width="2"/>
+<line x1="775.3" y1="230.0" x2="775.3" y2="242.0" stroke="#191919" stroke-width="2"/>
+<text x="785.3" y="241.0" font-size="14" font-weight="600" fill="#191919">5 min 31 s</text>
+<line x1="150" y1="88" x2="150" y2="264" stroke="#999999" stroke-width="1"/>
+<text x="24" y="314" font-size="12" fill="#666666">Same 209 cases, same coverage (97.7 to 97.9 %). github.com/BRIKEV/twd-backoffice-example</text>
+</svg>
