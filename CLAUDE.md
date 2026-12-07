@@ -39,6 +39,14 @@ on a large, plainly built product. See README.md for structure and commands.
 - Drag and drop (ticket board, dnd-kit): tests drag with `userEvent.pointer` and real coordinates
   from `getBoundingClientRect` (see `dragTo` in `ticket-board.twd.test.ts`), and with the keyboard
   (space, arrows, space). Both need the browser's real layout, which TWD has.
+- Component mocking: wrap the component in `<MockedComponent name>` from `twd-js/ui` (see
+  `document-preview.tsx`) and replace it with `twd.mockComponent(name, …)`; tests that do call
+  `twd.clearComponentMocks()` in `beforeEach`. Tests with JSX are `.twd.test.tsx`.
+- Module mocking: a module tests must replace exports a default object (`spreadsheet.ts`), and
+  tests stub its property with Sinon and call `Sinon.restore()` in `beforeEach`/`afterEach`.
+- The app runs in React StrictMode, so effects run twice in dev: a stubbed loader is called twice
+  (assert with `alwaysCalledWith…`, not `calledOnce…`), and an effect's cleanup must ignore the
+  result of the work it cancelled.
 - Dates are formatted in UTC and money in EUR/en-US so tests are deterministic.
 - `twd-js` and `twd-cli` are pinned exactly (see `minimumReleaseAgeExclude` in pnpm-workspace.yaml).
 

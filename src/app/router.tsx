@@ -6,6 +6,7 @@ import { RequireSession } from '@/features/auth/components/require-session'
 import { LoginPage } from '@/features/auth/pages/login-page'
 import type { Area } from '@/features/auth/permissions'
 import { customersRoutes } from '@/features/customers/routes'
+import { documentsRoutes } from '@/features/documents/routes'
 import { invoicesRoutes } from '@/features/invoices/routes'
 import { ordersRoutes } from '@/features/orders/routes'
 import { paymentsRoutes } from '@/features/payments/routes'
@@ -35,7 +36,12 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <HomeRedirect /> },
           area('sales', [...ordersRoutes, ...customersRoutes]),
-          area('finance', [...invoicesRoutes, ...paymentsRoutes, ...refundsRoutes]),
+          area('finance', [
+            ...invoicesRoutes,
+            ...paymentsRoutes,
+            ...refundsRoutes,
+            ...documentsRoutes,
+          ]),
           area('catalog', [...productsRoutes, ...suppliersRoutes]),
           area('logistics', [...shipmentsRoutes, ...warehousesRoutes]),
           area('support', ticketsRoutes),

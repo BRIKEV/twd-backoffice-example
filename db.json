@@ -2695,5 +2695,115 @@
       "body": "Monitor flickers after update. Can you help me?",
       "createdAt": "2026-11-17T09:31:00.000Z"
     }
+  ],
+  "documents": [
+    {
+      "id": 1,
+      "name": "supply-agreement.pdf",
+      "kind": "pdf",
+      "size": 1491,
+      "url": "/samples/supply-agreement.pdf",
+      "uploadedBy": "Ana Torres",
+      "uploadedAt": "2026-11-02T10:15:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "november-statement.xlsx",
+      "kind": "spreadsheet",
+      "size": 5568,
+      "url": "/samples/november-statement.xlsx",
+      "uploadedBy": "Lena Vogel",
+      "uploadedAt": "2026-12-01T08:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "courier-receipt.png",
+      "kind": "image",
+      "size": 5612,
+      "url": "/samples/courier-receipt.png",
+      "uploadedBy": "Omar Haddad",
+      "uploadedAt": "2026-11-26T16:45:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "warehouse-lease.pdf",
+      "kind": "pdf",
+      "size": 1491,
+      "url": "/samples/supply-agreement.pdf",
+      "uploadedBy": "Ana Torres",
+      "uploadedAt": "2026-09-10T09:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "insurance-policy.pdf",
+      "kind": "pdf",
+      "size": 1491,
+      "url": "/samples/supply-agreement.pdf",
+      "uploadedBy": "Lena Vogel",
+      "uploadedAt": "2026-10-11T09:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "name": "october-statement.xlsx",
+      "kind": "spreadsheet",
+      "size": 5568,
+      "url": "/samples/november-statement.xlsx",
+      "uploadedBy": "Marco Ruiz",
+      "uploadedAt": "2026-11-12T09:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "name": "price-list-2027.xlsx",
+      "kind": "spreadsheet",
+      "size": 5568,
+      "url": "/samples/november-statement.xlsx",
+      "uploadedBy": "Ana Torres",
+      "uploadedAt": "2026-09-13T09:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "name": "delivery-note-1042.png",
+      "kind": "image",
+      "size": 5612,
+      "url": "/samples/courier-receipt.png",
+      "uploadedBy": "Lena Vogel",
+      "uploadedAt": "2026-10-14T09:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "name": "supplier-contract-nordic.pdf",
+      "kind": "pdf",
+      "size": 1491,
+      "url": "/samples/supply-agreement.pdf",
+      "uploadedBy": "Marco Ruiz",
+      "uploadedAt": "2026-11-15T09:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "name": "vat-return-q3.pdf",
+      "kind": "pdf",
+      "size": 1491,
+      "url": "/samples/supply-agreement.pdf",
+      "uploadedBy": "Ana Torres",
+      "uploadedAt": "2026-09-16T09:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "name": "september-statement.xlsx",
+      "kind": "spreadsheet",
+      "size": 5568,
+      "url": "/samples/november-statement.xlsx",
+      "uploadedBy": "Lena Vogel",
+      "uploadedAt": "2026-10-17T09:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "name": "damaged-chair.png",
+      "kind": "image",
+      "size": 5612,
+      "url": "/samples/courier-receipt.png",
+      "uploadedBy": "Marco Ruiz",
+      "uploadedAt": "2026-11-18T09:00:00.000Z"
+    }
   ]
 }

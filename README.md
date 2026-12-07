@@ -12,7 +12,8 @@ product without inventing anything: no custom architecture, no generators, no cl
 - React 19, React Router, axios — data is loaded with a 30-line `useRequest` hook, no data library
 - [shadcn/ui](https://ui.shadcn.com) + Tailwind CSS v4
 - react-hook-form + zod for forms
-- `twd-js` for in-browser tests, `twd-cli` to run them headless in CI, `twd-relay` for AI agents
+- pdf.js and read-excel-file for document previews
+- `twd-js` for in-browser tests (with Sinon for module mocking), `twd-cli` to run them headless in CI, `twd-relay` for AI agents
 - `json-server` with `db.json` as a local API for demos, plus `mock-api/auth.cjs` for sign-in
 
 ## Structure
@@ -86,13 +87,17 @@ JSX call (`});`) unmapped, so whole components dropped out of the report.
 | Finance   | Invoices   | list with outstanding/overdue summary, detail with payments, send, record payment, void                                      | 14      |
 | Finance   | Payments   | list with method and status filters, record a payment against an open invoice                                                | 10      |
 | Finance   | Refunds    | status tabs, request a refund for an order, approve, reject with a note, mark refunded                                       | 15      |
+| Finance   | Documents  | upload with checks, type filter, search; PDF viewer (pdf.js), Excel preview per sheet, images; delete                        | 23      |
 | Catalog   | Products   | category and low-stock filters, create and edit with supplier, archive                                                       | 14      |
 | Catalog   | Suppliers  | list, create and edit, detail with supplied products, deactivate                                                             | 15      |
 | Logistics | Shipments  | carrier and status filters, tracking timeline, in transit / delivered / returned                                             | 15      |
 | Logistics | Warehouses | capacity cards, stock per warehouse, stock transfers between warehouses                                                      | 11      |
 | Support   | Tickets    | inbox with filters, conversation, reply, assign, close and reopen; kanban board with drag and drop (mouse and keyboard)      | 27      |
-|           | **Total**  |                                                                                                                              | **186** |
+|           | **Total**  |                                                                                                                              | **209** |
 
-Planned: documents (PDF, DOCX, MSG, XLSX previews).
+The documents tests show TWD's other two kinds of mocks. The PDF viewer is wrapped in
+`MockedComponent` and swapped with `twd.mockComponent` to drive its callbacks (pages found, file
+broken); the Excel reader is a default-export object stubbed with Sinon. One test of each runs the
+real pdf.js and the real reader on the files in `public/samples`.
 
 The whole suite runs headless with `twd-cli` in about 50 seconds on a laptop, with no retries.

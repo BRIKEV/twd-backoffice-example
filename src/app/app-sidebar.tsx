@@ -2,6 +2,7 @@ import {
   BanknoteIcon,
   BoxesIcon,
   FactoryIcon,
+  FileTextIcon,
   LifeBuoyIcon,
   PackageIcon,
   ReceiptIcon,
@@ -46,6 +47,7 @@ const navigation: { area: Area; items: NavItem[] }[] = [
       { label: 'Invoices', to: '/invoices', icon: ReceiptIcon },
       { label: 'Payments', to: '/payments', icon: BanknoteIcon },
       { label: 'Refunds', to: '/refunds', icon: Undo2Icon },
+      { label: 'Documents', to: '/documents', icon: FileTextIcon },
     ],
   },
   {
