@@ -47,6 +47,12 @@ on a large, plainly built product. See README.md for structure and commands.
 - The app runs in React StrictMode, so effects run twice in dev: a stubbed loader is called twice
   (assert with `alwaysCalledWith…`, not `calledOnce…`), and an effect's cleanup must ignore the
   result of the work it cancelled.
+- Playwright port (`playwright/`, for the comparison in the README): one spec per TWD test file,
+  same cases and names. Fixture data lives in `src/features/*/tests/*.fixtures.ts` (no `twd-js`
+  import) and is shared by both; `*.mocks.ts` (TWD) and `playwright/<f>/*.mocks.ts` (Playwright)
+  only wrap it. A new or changed TWD case gets the same change in its spec. Specs import `test`
+  and `expect` from `playwright/support/test.ts` (coverage fixture), mock with `mockApi` from
+  `playwright/support/api.ts` (the newest route wins), and keep the official template config.
 - Dates are formatted in UTC and money in EUR/en-US so tests are deterministic.
 - `twd-js` and `twd-cli` are pinned exactly (see `minimumReleaseAgeExclude` in pnpm-workspace.yaml).
 

@@ -8,29 +8,73 @@ product without inventing anything: no custom architecture, no generators, no cl
 
 ## Comparison
 
-This repo exists to compare TWD with Playwright and Cypress on the same app. Every tool gets the
-same rules: the API is mocked in the test (no json-server, no real backend), one attempt per test
-with no retries, and the whole suite runs headless in one browser.
+This repo compares TWD with Playwright (Cypress comes next) on the same app, **as integration
+tests**: every screen and case of the app, one test per case, with the API mocked inside the test.
+It is not an end-to-end comparison. End-to-end tests of a few flows against a real backend are
+Playwright's and Cypress's place; covering every case of the app is TWD's, and that is what is
+measured here.
 
-TWD covers the integration tests, each screen with its API mocked; Playwright and Cypress are
-meant for end-to-end tests. Vitest with a fake DOM is left out on purpose: these tests run in a real
-browser.
+The same rules for every tool:
 
-| Tool       | Tests | Files | Local run | CI: test step | CI: whole job | Coverage (lines) | Retries |
-| ---------- | ----: | ----: | --------: | ------------: | ------------: | ---------------: | ------: |
-| TWD        |   209 |    28 |    51.5 s |        52.2 s |    1 min 21 s |           97.9 % |       0 |
-| Playwright |     – |     – |         – |             – |             – |                – |       – |
-| Cypress    |     – |     – |         – |             – |             – |                – |       – |
+- The same 209 cases in 28 files, ported one to one, with the same fixture data
+  (`src/features/*/tests/*.fixtures.ts`).
+- The API is mocked with each tool's own mocking (`twd.mockRequest`, Playwright's `page.route`):
+  no json-server, no backend.
+- No retries: a test passes on its first attempt or it fails. Headless Chromium.
+- Each tool as it is meant to be used. Playwright keeps its official template (`npm init
+  playwright`): parallel workers locally, one worker in CI, and every test isolated in a fresh
+  browser context, as its best practices ask. TWD runs every test in one tab, one after another.
 
-How the TWD numbers were taken (commit `288ec4f`):
+| Tool                  | Runs against     | Workers       | Tests | Local run | CI: test step | CI: whole job | Coverage (lines) |
+| --------------------- | ---------------- | ------------- | ----: | --------: | ------------: | ------------: | ---------------: |
+| TWD                   | dev server       | 1             |   209 |      51 s |          52 s |    1 min 21 s |           97.9 % |
+| Playwright (template) | dev server       | 5 local, 1 CI |   209 |   1.9 min |       pending |       pending |          97.8 %¹ |
+| Playwright            | dev server       | 1             |   209 |   4.7 min |               |               |                  |
+| Playwright            | production build | 5             |   209 |    ~40 s² |               |               |               –³ |
+| Playwright            | production build | 1             |   209 |     110 s |               |               |               –³ |
 
-- **Local run**: median of 3 runs of `twd-cli run` against `vp dev`, without coverage, on an Apple
-  M4 (10 cores) with Node 26. The app is ready in about 1 s and the tests take the rest.
-- **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on. The test step is `twd-cli run`
-  (2.8 s until the app is ready, 49.3 s of tests). The whole job includes checkout, install,
-  `vp check` and the coverage report.
-- **Coverage**: istanbul lines over `src/`, without the shadcn components and the test helpers
-  (see [Coverage](#coverage)).
+1. Needs extra work, see below.
+2. Between 37 and 47 s over four runs.
+3. A production build is not instrumented; covering it would need its own instrumented build.
+
+How the numbers were taken:
+
+- **Local**: an Apple M4 (10 cores), Node 26, nothing else running. TWD is the median of three
+  runs of `twd-cli run` without coverage. Playwright with the template runs on 5 workers (its
+  default: half the cores).
+- **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on for both tools (workflows in
+  `.github/workflows`). The whole job includes checkout, install, `vp check` and the coverage
+  report.
+- **Production build**: `vp build` + `vp preview`, the way many teams run Playwright. TWD can run
+  against a build too; that measurement is still to do.
+
+### What Playwright needed beyond its template
+
+Nothing had to be marked as not portable: all 209 cases run in Playwright. These are the extras the
+port needed:
+
+- **A mock helper** (`playwright/support/api.ts`): `page.route` matches globs or predicates, so a
+  helper gives it TWD's "prefix up to `?`, `&` or `#`" URL matching and records the requests it
+  answered. The newest route wins in Playwright (the first matching rule wins in TWD), so a general
+  mock has to be registered before a specific one.
+- **Its own dev server** without TWD's Vite plugin, so TWD's sidebar and test files cost it
+  nothing (`PLAYWRIGHT=1`, port 5174).
+- **Coverage**: Playwright has no istanbul coverage. The app is served instrumented and an
+  automatic fixture saves `window.__coverage__` after each test (`playwright/support/test.ts`),
+  which every spec imports instead of `@playwright/test`.
+- **No component or module mocking**: the document tests that swap the PDF viewer
+  (`twd.mockComponent`) or stub the spreadsheet reader (Sinon) serve generated PDF and Excel files,
+  or broken ones, through `page.route` instead, and run the real pdf.js and reader.
+- **Drag and drop**: `locator.dragTo` does not move a dnd-kit card; the drags use `page.mouse`
+  step by step. Keyboard moves wait for dnd-kit's screen reader announcement and one macrotask
+  between keys, because Playwright sends keys back to back.
+- **Waiting for requests**: there is no `waitForRequest` by name; tests poll the requests a mock
+  answered (`expect.poll`).
+- **Exact names**: Playwright's `name` matches a substring by default, so a few locators need
+  `exact: true`.
+
+Things that are simpler in Playwright: each test starts on a fresh page, so state never leaks from
+one test to the next (toasts, mocks, a mounted screen), which TWD tests have to take care of.
 
 ## Stack
 
@@ -94,6 +138,13 @@ vp exec twd-js init public --save
 vp run dev:ci      # dev server with coverage instrumentation
 vp run test:ci     # TWD tests headless
 vp run collect:coverage:text
+
+# Playwright (the same suite, for the comparison)
+vp exec playwright install chromium
+vp run test:playwright                 # starts its own dev server on :5174
+vp run test:playwright:coverage        # instrumented, then:
+vp run collect:coverage:playwright
+PW_PREVIEW=1 vp run test:playwright    # against a production build
 ```
 
 ## Coverage

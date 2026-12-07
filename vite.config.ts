@@ -8,6 +8,10 @@ import { defineConfig, lazyPlugins } from 'vite-plus'
 
 import { coverage } from './coverage-plugin.ts'
 
+// Playwright runs against its own dev server (see playwright.config.ts) without TWD's sidebar,
+// mock service worker and test files, so they cost it nothing on each page load.
+const forPlaywright = !!process.env.PLAYWRIGHT
+
 export default defineConfig({
   staged: {
     '*': 'vp check --fix',
@@ -46,17 +50,22 @@ export default defineConfig({
   plugins: lazyPlugins(() => [
     react(),
     tailwindcss(),
-    twd({
-      testFilePattern: '/**/*.twd.test.{ts,tsx}',
-      open: true,
-      // On the left it covers the app's own sidebar drawer.
-      position: 'right',
-      search: true,
-      pace: true,
-    }),
-    twdRemote(),
+    ...(forPlaywright
+      ? []
+      : [
+          twd({
+            testFilePattern: '/**/*.twd.test.{ts,tsx}',
+            open: true,
+            // On the left it covers the app's own sidebar drawer.
+            position: 'right',
+            search: true,
+            pace: true,
+          }),
+          twdRemote(),
+        ]),
     // `vp run dev:ci` sets CI and serves instrumented code; twd-cli collects the coverage.
-    coverage({ enabled: !!process.env.CI }),
+    // PW_COVERAGE does the same for Playwright, whose specs save it (playwright/support/test.ts).
+    coverage({ enabled: (!!process.env.CI && !forPlaywright) || !!process.env.PW_COVERAGE }),
   ]),
   resolve: {
     alias: {

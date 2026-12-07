@@ -14,6 +14,9 @@
     "test:ci": "twd-cli run",
     "collect:coverage:text": "nyc report --reporter=text --temp-dir .nyc_output --extension .ts --extension .tsx",
     "collect:coverage:html": "nyc report --reporter=html --temp-dir .nyc_output --extension .ts --extension .tsx",
+    "test:playwright": "playwright test",
+    "test:playwright:coverage": "rm -rf .nyc-playwright && PW_COVERAGE=1 playwright test",
+    "collect:coverage:playwright": "nyc report --reporter=text --temp-dir .nyc-playwright --extension .ts --extension .tsx",
     "collect:coverage:lcov": "nyc report --reporter=lcov --temp-dir .nyc_output --extension .ts --extension .tsx"
   },
   "dependencies": {
@@ -40,6 +43,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@types/istanbul-lib-instrument": "^1.7.8",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",

@@ -34,4 +34,10 @@ dist-ssr
 # TWD reports and coverage
 .twd/
 .nyc_output
+.nyc-playwright
 coverage
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
