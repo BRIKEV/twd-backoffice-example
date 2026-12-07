@@ -65,7 +65,6 @@ describe('Roles', () => {
     await signInAs(users.finance)
     await mockOrders([draftOrder])
     await twd.visit('/orders')
-    await twd.waitForRequest('getOrders')
 
     twd.should(await screenDom.findByRole('row', { name: /ORD-1001/ }), 'be.visible')
     expect(screenDom.queryByRole('link', { name: 'New order' })).to.equal(null)

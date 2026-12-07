@@ -39,7 +39,8 @@ export const session = {
   /** Asks the server who is signed in: on start, and whenever the session may have changed. */
   refresh: async () => {
     const current = ++generation
-    set({ status: 'loading' })
+    // A signed-in user keeps the app on screen while it checks again.
+    if (state.status !== 'signed-in') set({ status: 'loading' })
     try {
       const user = await authApi.me()
       if (current === generation) set({ status: 'signed-in', user })

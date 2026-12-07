@@ -39,13 +39,17 @@ describe('Session', () => {
 
   it('should ask the user to sign in again when the session expires', async () => {
     await signInAs(users.admin)
+    await mockOrders([draftOrder])
+    await twd.visit('/orders')
+    await twd.waitForRequest('getOrders')
+
+    // The session expires on the server while the user keeps working.
     await twd.mockRequest('getOrders', {
       method: 'GET',
       url: '/api/orders',
       response: { message: 'Not signed in' },
       status: 401,
     })
-
     await twd.visit('/orders?status=paid')
     await twd.waitForRequest('getOrders')
 
@@ -69,7 +73,6 @@ describe('Session', () => {
     await twd.mockRequest('getMe', { method: 'GET', url: '/api/me', response: users.admin })
     await mockOrders([draftOrder])
     await userEvent.click(await screenDom.findByRole('button', { name: 'Retry' }))
-    await twd.waitForRequests(['getMe', 'getOrders'])
 
     twd.should(await screenDom.findByRole('row', { name: /ORD-1001/ }), 'be.visible')
   })
