@@ -14,7 +14,6 @@ itself is described after it.
 - [Comparison](#comparison): what is compared and the rules
   - [Results](#results)
   - [Conclusions](#conclusions)
-  - [Mocking in each port](#mocking-in-each-port)
   - [What Playwright needed beyond its template](#what-playwright-needed-beyond-its-template)
   - [What Cypress needed beyond its defaults](#what-cypress-needed-beyond-its-defaults)
   - [What is simpler in Playwright and Cypress](#what-is-simpler-in-playwright-and-cypress)
@@ -103,14 +102,6 @@ How the numbers were taken:
 In short: to test a large app case by case with its API mocked, TWD reaches the same coverage as
 Playwright and Cypress in a fraction of the time and with less setup. For a few end-to-end flows
 against a real backend, Playwright and Cypress are still the tools to use.
-
-### Mocking in each port
-
-Each port mocks the API with its tool's own API, `page.route` in Playwright and `cy.intercept`
-with its aliases in Cypress (`cy.wait('@getOrders')`). A short wrapper in each
-(`playwright/support/api.ts`, `cypress/support/api.ts`) only keeps the ported mocks brief and their
-URLs the same as in the TWD mocks; it is not something the tools lack. One difference to keep in
-mind when porting: in Playwright and Cypress the newest mock for a URL wins, in TWD the first one.
 
 ### What Playwright needed beyond its template
 
