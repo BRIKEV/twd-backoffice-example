@@ -6,6 +6,32 @@ built the way most teams would build it, and tested with [TWD](https://twd.dev) 
 It is meant to grow into a large app with many features, to show that a plain setup carries a big
 product without inventing anything: no custom architecture, no generators, no clever build config.
 
+## Comparison
+
+This repo exists to compare TWD with Playwright and Cypress on the same app. Every tool gets the
+same rules: the API is mocked in the test (no json-server, no real backend), one attempt per test
+with no retries, and the whole suite runs headless in one browser.
+
+TWD covers the integration tests, each screen with its API mocked; Playwright and Cypress are
+meant for end-to-end tests. Vitest with a fake DOM is left out on purpose: these tests run in a real
+browser.
+
+| Tool       | Tests | Files | Local run | CI: test step | CI: whole job | Coverage (lines) | Retries |
+| ---------- | ----: | ----: | --------: | ------------: | ------------: | ---------------: | ------: |
+| TWD        |   209 |    28 |    51.5 s |        52.2 s |    1 min 21 s |           97.9 % |       0 |
+| Playwright |     – |     – |         – |             – |             – |                – |       – |
+| Cypress    |     – |     – |         – |             – |             – |                – |       – |
+
+How the TWD numbers were taken (commit `288ec4f`):
+
+- **Local run**: median of 3 runs of `twd-cli run` against `vp dev`, without coverage, on an Apple
+  M4 (10 cores) with Node 26. The app is ready in about 1 s and the tests take the rest.
+- **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on. The test step is `twd-cli run`
+  (2.8 s until the app is ready, 49.3 s of tests). The whole job includes checkout, install,
+  `vp check` and the coverage report.
+- **Coverage**: istanbul lines over `src/`, without the shadcn components and the test helpers
+  (see [Coverage](#coverage)).
+
 ## Stack
 
 - [Vite+](https://viteplus.dev) (`vp`) for dev server, build, lint, format and type check
