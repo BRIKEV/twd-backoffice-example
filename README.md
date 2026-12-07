@@ -6,6 +6,11 @@ built the way most teams would build it, and tested with [TWD](https://twd.dev) 
 It is meant to grow into a large app with many features, to show that a plain setup carries a big
 product without inventing anything: no custom architecture, no generators, no clever build config.
 
+**TL;DR: the same 209 integration tests, ported one to one, run in about 1 minute in CI with TWD
+against about 5 with Playwright or Cypress, with the same coverage (97.7 to 97.9 %), no retries
+and no flaky test. Playwright and Cypress needed extra setup to get there; TWD needed none. For a
+few end-to-end flows against a real backend, Playwright and Cypress remain the tools to use.**
+
 Most of this README is a comparison of TWD with Playwright and Cypress on this app. The app
 itself is described after it.
 
