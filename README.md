@@ -6,6 +6,22 @@ built the way most teams would build it, and tested with [TWD](https://twd.dev) 
 It is meant to grow into a large app with many features, to show that a plain setup carries a big
 product without inventing anything: no custom architecture, no generators, no clever build config.
 
+Most of this README is a comparison of TWD with Playwright and Cypress on this app. The app
+itself is described after it.
+
+**Contents**
+
+- [Comparison](#comparison): what is compared and the rules
+  - [Results](#results)
+  - [Conclusions](#conclusions)
+  - [Mocking in each port](#mocking-in-each-port)
+  - [What Playwright needed beyond its template](#what-playwright-needed-beyond-its-template)
+  - [What Cypress needed beyond its defaults](#what-cypress-needed-beyond-its-defaults)
+  - [What is simpler in Playwright and Cypress](#what-is-simpler-in-playwright-and-cypress)
+  - [Install and CI setup](#install-and-ci-setup)
+  - [Beyond coverage](#beyond-coverage)
+- [The app](#the-app): stack, structure, commands, coverage and features
+
 ## Comparison
 
 This repo compares TWD with Playwright and Cypress on the same app, **as integration tests**:
@@ -27,6 +43,8 @@ The same rules for every tool:
   isolation on. TWD runs every test in one tab, one after another.
 - Playwright and Cypress get their own dev server without TWD's Vite plugin, so TWD's sidebar and
   test files cost them nothing; in CI each job downloads only its own browser.
+
+### Results
 
 | Tool                  | Runs against     | Browsers      | Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
 | --------------------- | ---------------- | ------------- | ----: | ---------: | ------------: | ------------: | ---------------: |
@@ -54,11 +72,39 @@ How the numbers were taken:
   `.github/workflows`). The test step and the whole job are wall-clock times of the job's steps;
   the whole job includes checkout, install (and browser download), `vp check` and the coverage
   report. All three rows come from the same commit (f757fdf); Cypress's binary cache was cold on
-  that run.
+  that run. A second run (588f60d) gave test steps of 62 s for TWD, 4 min 45 s for Playwright and
+  5 min 20 s for Cypress: runners vary by 10 to 15 % between runs.
 - **Production build**: `vp build` + `vp preview`, the way many teams run Playwright. TWD's Vite
   plugin only applies to `vp dev`, so for this row the build starts TWD by hand
   (`src/testing/twd-build.ts`, the manual setup in TWD's docs) when `VITE_TWD_BUILD` is set; a
   normal build leaves it out.
+
+### Conclusions
+
+- **All three tools can test every case of this app.** The 209 cases were ported one to one, none
+  had to be left out, and every suite reaches the same coverage (97.7 to 97.9 % of lines) with no
+  retries and no flaky test.
+- **TWD runs the suite about five times faster in CI**: about 1 minute against about 5 for
+  Playwright and Cypress, on one machine and in one browser. Locally it is 51 s against 1 min 45 s
+  for Cypress and 1.9 min for Playwright with five parallel workers.
+- **TWD needed nothing beyond its own setup.** Coverage, role queries, request waiting, component
+  and module mocking and a running app are part of it. Playwright and Cypress reached the same
+  result with extra work, listed below: a coverage fixture or plugin, Testing Library, starting the
+  server, documents served through the network instead of mocked components, and workarounds for
+  drag and drop and Radix selects.
+- **Playwright and Cypress are simpler where isolation matters**: every test starts on a clean
+  page, while TWD tests have to keep state from leaking between them. They also remain the tools
+  for end-to-end tests against a real backend, other browsers, and debugging with traces or
+  recordings.
+- **Limits of this study**: a handful of runs per tool, one app, and a suite first written for TWD
+  and then ported (the ports are in the repo to review). Playwright can shard across several CI
+  machines to cut its time, at the cost of more runner minutes.
+
+In short: to test a large app case by case with its API mocked, TWD reaches the same coverage as
+Playwright and Cypress in a fraction of the time and with less setup. For a few end-to-end flows
+against a real backend, Playwright and Cypress are still the tools to use.
+
+### Mocking in each port
 
 Each port mocks the API with its tool's own API, `page.route` in Playwright and `cy.intercept`
 with its aliases in Cypress (`cy.wait('@getOrders')`). A short wrapper in each
@@ -102,7 +148,9 @@ mind when porting: in Playwright and Cypress the newest mock for a URL wins, in 
   `getBoundingClientRect`. Keyboard moves needed nothing extra: Cypress's command queue leaves
   dnd-kit time between keys, as TWD's `userEvent` does.
 
-Things that are simpler in Playwright and Cypress: each test starts on a clean page, so state never
+### What is simpler in Playwright and Cypress
+
+Each test starts on a clean page, so state never
 leaks from one test to the next (toasts, mocks, a mounted screen), which TWD tests have to take
 care of.
 
@@ -140,7 +188,9 @@ instead:
   viewer and Cypress its paid Test Replay. Recording is not unique to TWD; its review-oriented clips
   are. ([docs](https://twd.dev/recording))
 
-## Stack
+## The app
+
+### Stack
 
 - [Vite+](https://viteplus.dev) (`vp`) for dev server, build, lint, format and type check
 - React 19, React Router, axios — data is loaded with a 30-line `useRequest` hook, no data library
@@ -151,7 +201,7 @@ instead:
 - Playwright and Cypress, with the same suite ported, for the comparison above
 - `json-server` with `db.json` as a local API for demos, plus `mock-api/auth.cjs` for sign-in
 
-## Structure
+### Structure
 
 One folder per feature, nothing shared until two features need it:
 
@@ -189,7 +239,7 @@ Areas and capabilities live in `src/features/auth/permissions.ts`.
 Adding a feature: create `src/features/<name>`, export its routes, add them to `src/app/router.tsx`
 and a link to `src/app/app-sidebar.tsx`.
 
-## Commands
+### Commands
 
 ```bash
 vp install
@@ -220,14 +270,14 @@ vp run collect:coverage:cypress
 VITE_TWD_BUILD=1 vp build --outDir dist-twd && vp preview --outDir dist-twd --port 5177
 ```
 
-## Coverage
+### Coverage
 
 `vp run dev:ci` serves code instrumented by `coverage-plugin.ts`, a small Vite plugin that runs
 istanbul on the TSX as written, before oxc compiles it. `vite-plugin-istanbul` instruments the
 compiled output and maps it back through source maps instead; oxc leaves lines that only close a
 JSX call (`});`) unmapped, so whole components dropped out of the report.
 
-## Features
+### Features
 
 | Area      | Feature    | What it covers                                                                                                               | Tests   |
 | --------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- | ------- |
