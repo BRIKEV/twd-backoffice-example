@@ -36,6 +36,11 @@ dist-ssr
 .twd/
 .nyc_output
 .nyc-playwright
+.nyc-cypress
+coverage-cypress
+cypress/screenshots
+cypress/videos
+cypress/downloads
 coverage
 
 # Playwright

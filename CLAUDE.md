@@ -53,6 +53,14 @@ on a large, plainly built product. See README.md for structure and commands.
   only wrap it. A new or changed TWD case gets the same change in its spec. Specs import `test`
   and `expect` from `playwright/support/test.ts` (coverage fixture), mock with `mockApi` from
   `playwright/support/api.ts` (the newest route wins), and keep the official template config.
+- Cypress port (`cypress/e2e/`, same rules): one `.cy.ts` per TWD test file, mocks in
+  `cypress/e2e/<f>/<f>.mocks.ts` with the same aliases as TWD (`cy.wait('@getOrders')`),
+  `mockApi` from `cypress/support/api.ts` (the newest intercept wins), queries from
+  `@testing-library/cypress` (no `data-cy` in the app). Radix select options need
+  `.click('right')` or a keyboard pick: Cypress's click does not move the pointer and Radix
+  ignores it.
+- Playwright's and Cypress's dev servers run without TWD's plugin (`WITHOUT_TWD=1`). Ports: TWD 5173,
+  Playwright 5174 (5175 build, 5176 coverage), Cypress 5178 (5179 coverage).
 - Dates are formatted in UTC and money in EUR/en-US so tests are deterministic.
 - `twd-js` and `twd-cli` are pinned exactly (see `minimumReleaseAgeExclude` in pnpm-workspace.yaml).
 

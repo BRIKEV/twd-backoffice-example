@@ -1,0 +1,57 @@
+name: Cypress Tests
+
+# The same suite as the TWD workflow, ported to Cypress for the comparison in the README. Cypress
+# caches its binary (its CI guide recommends it) and runs in the Chrome the runner already has.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Only the browser this tool uses: the install skips the other tools' downloads.
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # The install runs below, after the Cypress cache is restored, so cypress's postinstall
+      # (allowed in pnpm-workspace.yaml) finds its binary.
+      - uses: voidzero-dev/setup-vp@v1.21.2
+        with:
+          node-version: '24'
+          cache: true
+          run-install: false
+
+      - name: Cache Cypress binary
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/Cypress
+          key: ${{ runner.os }}-cypress-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-cypress-
+
+      - name: Install dependencies
+        run: vp install
+
+      - name: Check format, lint and types
+        run: vp check
+
+      # With coverage, like the TWD workflow: start-server-and-test starts `vp dev` without TWD's
+      # plugin and with instrumented code, and @cypress/code-coverage saves it after each test.
+      - name: Run Cypress tests
+        run: vp run test:cypress:coverage
+
+      - name: Upload screenshots of failures
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+
+      - name: Display coverage
+        run: vp run collect:coverage:cypress

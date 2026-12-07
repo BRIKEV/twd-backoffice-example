@@ -33,8 +33,8 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: preview
-      ? 'PLAYWRIGHT=1 vp build && vp preview --port 5175 --strictPort'
-      : `PLAYWRIGHT=1 vp dev --port ${port} --strictPort`,
+      ? 'WITHOUT_TWD=1 vp build && vp preview --port 5175 --strictPort'
+      : `WITHOUT_TWD=1 ${withCoverage ? 'INSTRUMENT=1 ' : ''}vp dev --port ${port} --strictPort`,
     url: baseURL,
     reuseExistingServer: true,
   },

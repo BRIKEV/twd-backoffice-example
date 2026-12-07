@@ -9,6 +9,7 @@ peerDependencyRules:
   allowedVersions:
     vite: '*'
 allowBuilds:
+  cypress: true
   puppeteer: true
 minimumReleaseAgeExclude:
   - twd-js@1.15.1

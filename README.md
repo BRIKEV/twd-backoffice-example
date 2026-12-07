@@ -8,31 +8,35 @@ product without inventing anything: no custom architecture, no generators, no cl
 
 ## Comparison
 
-This repo compares TWD with Playwright (Cypress comes next) on the same app, **as integration
-tests**: every screen and case of the app, one test per case, with the API mocked inside the test.
-It is not an end-to-end comparison. End-to-end tests of a few flows against a real backend are
+This repo compares TWD with Playwright and Cypress on the same app, **as integration tests**:
+every screen and case of the app, one test per case, with the API mocked inside the test. It is
+not an end-to-end comparison. End-to-end tests of a few flows against a real backend are
 Playwright's and Cypress's place; covering every case of the app is TWD's, and that is what is
 measured here.
 
 The same rules for every tool:
 
 - The same 209 cases in 28 files, ported one to one, with the same fixture data
-  (`src/features/*/tests/*.fixtures.ts`).
-- The API is mocked with each tool's own mocking (`twd.mockRequest`, Playwright's `page.route`):
-  no json-server, no backend.
-- No retries: a test passes on its first attempt or it fails. Headless Chromium.
-- Each tool as it is meant to be used. Playwright keeps its official template (`npm init
-  playwright`): parallel workers locally, one worker in CI, and every test isolated in a fresh
-  browser context, as its best practices ask. TWD runs every test in one tab, one after another.
+  (`src/features/*/tests/*.fixtures.ts`). No case had to be marked as not portable in either port.
+- The API is mocked with each tool's own mocking (`twd.mockRequest`, Playwright's `page.route`,
+  Cypress's `cy.intercept`): no json-server, no backend.
+- No retries: a test passes on its first attempt or it fails. Headless Chrome.
+- Each tool as it is meant to be used, with its defaults. Playwright keeps its official template
+  (`npm init playwright`): parallel workers locally, one worker in CI, every test isolated in a
+  fresh browser context, as its best practices ask. Cypress keeps its defaults: one browser, test
+  isolation on. TWD runs every test in one tab, one after another.
+- Playwright and Cypress get their own dev server without TWD's Vite plugin, so TWD's sidebar and
+  test files cost them nothing; in CI each job downloads only its own browser.
 
-| Tool                  | Runs against     | Workers       | Tests | Local run | CI: test step | CI: whole job | Coverage (lines) |
-| --------------------- | ---------------- | ------------- | ----: | --------: | ------------: | ------------: | ---------------: |
-| TWD                   | dev server       | 1             |   209 |      51 s |          52 s |    1 min 21 s |           97.9 % |
-| Playwright (template) | dev server       | 5 local, 1 CI |   209 |   1.9 min |       pending |       pending |          97.8 %¹ |
-| Playwright            | dev server       | 1             |   209 |   4.7 min |               |               |                  |
-| TWD                   | production build | 1             |   209 |      44 s |               |               |               –³ |
-| Playwright            | production build | 5             |   209 |    ~40 s² |               |               |               –³ |
-| Playwright            | production build | 1             |   209 |     110 s |               |               |               –³ |
+| Tool                  | Runs against     | Browsers      | Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
+| --------------------- | ---------------- | ------------- | ----: | ---------: | ------------: | ------------: | ---------------: |
+| TWD                   | dev server       | 1             |   209 |       51 s |          54 s |    1 min 27 s |           97.9 % |
+| Playwright (template) | dev server       | 5 local, 1 CI |   209 |    1.9 min |    5 min 29 s |    6 min 57 s |          97.7 %¹ |
+| Playwright            | dev server       | 1             |   209 |    4.7 min |               |               |                  |
+| Cypress (defaults)    | dev server       | 1             |   209 | 1 min 45 s |       pending |       pending |          97.7 %¹ |
+| TWD                   | production build | 1             |   209 |       44 s |               |               |               –³ |
+| Playwright            | production build | 5             |   209 |     ~40 s² |               |               |               –³ |
+| Playwright            | production build | 1             |   209 |      110 s |               |               |               –³ |
 
 1. Needs extra work, see below.
 2. Between 37 and 47 s over four runs.
@@ -40,28 +44,25 @@ The same rules for every tool:
 
 How the numbers were taken:
 
-- **Local**: an Apple M4 (10 cores), Node 26, nothing else running. TWD is the median of three
-  runs of `twd-cli run` without coverage. Playwright with the template runs on 5 workers (its
-  default: half the cores).
-- **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on for both tools (workflows in
-  `.github/workflows`). The whole job includes checkout, install, `vp check` and the coverage
+- **Local**: an Apple M4 (10 cores), Node 26, nothing else running, without coverage. Each time is
+  the one the tool reports, median of three runs (TWD: `twd-cli run`; Playwright: its summary;
+  Cypress: "All specs passed"). Starting the dev server and the tool adds about 1 s to TWD and
+  Playwright and about 20 s to Cypress (`start-server-and-test`, then Cypress itself).
+- **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on for every tool (workflows in
+  `.github/workflows`). The test step and the whole job are wall-clock times of the job's steps;
+  the whole job includes checkout, install (and browser download), `vp check` and the coverage
   report.
 - **Production build**: `vp build` + `vp preview`, the way many teams run Playwright. TWD's Vite
   plugin only applies to `vp dev`, so for this row the build starts TWD by hand
   (`src/testing/twd-build.ts`, the manual setup in TWD's docs) when `VITE_TWD_BUILD` is set; a
-  normal build leaves it out. TWD is the median of three runs.
+  normal build leaves it out.
 
 ### What Playwright needed beyond its template
-
-Nothing had to be marked as not portable: all 209 cases run in Playwright. These are the extras the
-port needed:
 
 - **A mock helper** (`playwright/support/api.ts`): `page.route` matches globs or predicates, so a
   helper gives it TWD's "prefix up to `?`, `&` or `#`" URL matching and records the requests it
   answered. The newest route wins in Playwright (the first matching rule wins in TWD), so a general
   mock has to be registered before a specific one.
-- **Its own dev server** without TWD's Vite plugin, so TWD's sidebar and test files cost it
-  nothing (`PLAYWRIGHT=1`, port 5174).
 - **Coverage**: Playwright has no istanbul coverage. The app is served instrumented and an
   automatic fixture saves `window.__coverage__` after each test (`playwright/support/test.ts`),
   which every spec imports instead of `@playwright/test`.
@@ -75,9 +76,32 @@ port needed:
   answered (`expect.poll`).
 - **Exact names**: Playwright's `name` matches a substring by default, so a few locators need
   `exact: true`.
+- **CI**: Chromium and its system dependencies are installed on every run (63 s), as Playwright's
+  CI guide advises instead of caching.
 
-Things that are simpler in Playwright: each test starts on a fresh page, so state never leaks from
-one test to the next (toasts, mocks, a mounted screen), which TWD tests have to take care of.
+### What Cypress needed beyond its defaults
+
+- **Role queries**: Cypress has no queries by role or label; its own advice is `data-cy`
+  attributes in the app. Instead of changing the app, the specs use `@testing-library/cypress`,
+  the same queries TWD uses.
+- **Starting the app**: Cypress does not start a server; `start-server-and-test` does, as its docs
+  suggest.
+- **A mock helper** (`cypress/support/api.ts`): `cy.intercept` with TWD's prefix URL matching and
+  the same aliases as TWD, so `cy.wait('@getOrders')` reads like `twd.waitForRequest('getOrders')`.
+  The newest intercept wins, as in Playwright.
+- **Coverage**: the official `@cypress/code-coverage` plugin, on the same instrumented dev server.
+- **No component or module mocking**: the document tests serve generated or broken files through
+  `cy.intercept`, as in Playwright.
+- **Radix selects**: Cypress's `click` fires events without moving the pointer, and Radix ignores
+  a click that ends where the list opened. A few options are picked with `.click('right')` or with
+  the keyboard.
+- **Drag and drop**: done with `.trigger()` and pointer events at coordinates from
+  `getBoundingClientRect`. Keyboard moves needed nothing extra: Cypress's command queue leaves
+  dnd-kit time between keys, as TWD's `userEvent` does.
+
+Things that are simpler in Playwright and Cypress: each test starts on a clean page, so state never
+leaks from one test to the next (toasts, mocks, a mounted screen), which TWD tests have to take
+care of.
 
 ## Stack
 
@@ -87,6 +111,7 @@ one test to the next (toasts, mocks, a mounted screen), which TWD tests have to 
 - react-hook-form + zod for forms
 - pdf.js and read-excel-file for document previews
 - `twd-js` for in-browser tests (with Sinon for module mocking), `twd-cli` to run them headless in CI, `twd-relay` for AI agents
+- Playwright and Cypress, with the same suite ported, for the comparison above
 - `json-server` with `db.json` as a local API for demos, plus `mock-api/auth.cjs` for sign-in
 
 ## Structure
@@ -148,6 +173,11 @@ vp run test:playwright                 # starts its own dev server on :5174
 vp run test:playwright:coverage        # instrumented, then:
 vp run collect:coverage:playwright
 PW_PREVIEW=1 vp run test:playwright    # against a production build
+
+# Cypress (the same suite)
+vp run test:cypress                    # starts its own dev server on :5178
+vp run test:cypress:coverage           # instrumented, then:
+vp run collect:coverage:cypress
 
 # TWD against a production build (twd-cli reads the url from twd.config.json: point it at :5177)
 VITE_TWD_BUILD=1 vp build --outDir dist-twd && vp preview --outDir dist-twd --port 5177

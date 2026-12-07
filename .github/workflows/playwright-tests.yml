@@ -13,6 +13,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # Only the browser this tool uses: the install skips the other tools' downloads.
+    env:
+      CYPRESS_INSTALL_BINARY: '0'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
 
     steps:
       - uses: actions/checkout@v5
@@ -28,7 +32,7 @@ jobs:
       - name: Install Chromium
         run: vp exec playwright install --with-deps chromium
 
-      # With coverage, like the TWD workflow: playwright.config.ts starts `PLAYWRIGHT=1 vp dev`
+      # With coverage, like the TWD workflow: playwright.config.ts starts `WITHOUT_TWD=1 vp dev`
       # with instrumented code, without TWD's plugin, and each test saves its coverage.
       - name: Run Playwright tests
         run: vp run test:playwright:coverage
