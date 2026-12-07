@@ -60,12 +60,14 @@ How the numbers were taken:
   (`src/testing/twd-build.ts`, the manual setup in TWD's docs) when `VITE_TWD_BUILD` is set; a
   normal build leaves it out.
 
+Each port mocks the API with its tool's own API, `page.route` in Playwright and `cy.intercept`
+with its aliases in Cypress (`cy.wait('@getOrders')`). A short wrapper in each
+(`playwright/support/api.ts`, `cypress/support/api.ts`) only keeps the ported mocks brief and their
+URLs the same as in the TWD mocks; it is not something the tools lack. One difference to keep in
+mind when porting: in Playwright and Cypress the newest mock for a URL wins, in TWD the first one.
+
 ### What Playwright needed beyond its template
 
-- **A mock helper** (`playwright/support/api.ts`): `page.route` matches globs or predicates, so a
-  helper gives it TWD's "prefix up to `?`, `&` or `#`" URL matching and records the requests it
-  answered. The newest route wins in Playwright (the first matching rule wins in TWD), so a general
-  mock has to be registered before a specific one.
 - **Coverage**: Playwright has no istanbul coverage. The app is served instrumented and an
   automatic fixture saves `window.__coverage__` after each test (`playwright/support/test.ts`),
   which every spec imports instead of `@playwright/test`.
@@ -75,11 +77,12 @@ How the numbers were taken:
 - **Drag and drop**: `locator.dragTo` does not move a dnd-kit card; the drags use `page.mouse`
   step by step. Keyboard moves wait for dnd-kit's screen reader announcement and one macrotask
   between keys, because Playwright sends keys back to back.
-- **Waiting for requests**: there is no `waitForRequest` by name; tests poll the requests a mock
-  answered (`expect.poll`).
+- **Waiting for requests**: there is no `waitForRequest` by name (Cypress has aliases, TWD has
+  `twd.waitForRequest`), so the mock wrapper records the requests it answered and tests poll them
+  (`expect.poll`).
 - **Exact names**: Playwright's `name` matches a substring by default, so a few locators need
   `exact: true`.
-- **CI**: Chromium and its system dependencies are installed on every run (63 s), as Playwright's
+- **CI**: Chromium and its system dependencies are installed on every run (46 to 73 s), as Playwright's
   CI guide advises instead of caching.
 
 ### What Cypress needed beyond its defaults
@@ -89,9 +92,6 @@ How the numbers were taken:
   the same queries TWD uses.
 - **Starting the app**: Cypress does not start a server; `start-server-and-test` does, as its docs
   suggest.
-- **A mock helper** (`cypress/support/api.ts`): `cy.intercept` with TWD's prefix URL matching and
-  the same aliases as TWD, so `cy.wait('@getOrders')` reads like `twd.waitForRequest('getOrders')`.
-  The newest intercept wins, as in Playwright.
 - **Coverage**: the official `@cypress/code-coverage` plugin, on the same instrumented dev server.
 - **No component or module mocking**: the document tests serve generated or broken files through
   `cy.intercept`, as in Playwright.
