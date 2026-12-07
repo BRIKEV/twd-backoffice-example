@@ -30,6 +30,7 @@ The same rules for every tool:
 | TWD                   | dev server       | 1             |   209 |      51 s |          52 s |    1 min 21 s |           97.9 % |
 | Playwright (template) | dev server       | 5 local, 1 CI |   209 |   1.9 min |       pending |       pending |          97.8 %¹ |
 | Playwright            | dev server       | 1             |   209 |   4.7 min |               |               |                  |
+| TWD                   | production build | 1             |   209 |      44 s |               |               |               –³ |
 | Playwright            | production build | 5             |   209 |    ~40 s² |               |               |               –³ |
 | Playwright            | production build | 1             |   209 |     110 s |               |               |               –³ |
 
@@ -45,8 +46,10 @@ How the numbers were taken:
 - **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on for both tools (workflows in
   `.github/workflows`). The whole job includes checkout, install, `vp check` and the coverage
   report.
-- **Production build**: `vp build` + `vp preview`, the way many teams run Playwright. TWD can run
-  against a build too; that measurement is still to do.
+- **Production build**: `vp build` + `vp preview`, the way many teams run Playwright. TWD's Vite
+  plugin only applies to `vp dev`, so for this row the build starts TWD by hand
+  (`src/testing/twd-build.ts`, the manual setup in TWD's docs) when `VITE_TWD_BUILD` is set; a
+  normal build leaves it out. TWD is the median of three runs.
 
 ### What Playwright needed beyond its template
 
@@ -145,6 +148,9 @@ vp run test:playwright                 # starts its own dev server on :5174
 vp run test:playwright:coverage        # instrumented, then:
 vp run collect:coverage:playwright
 PW_PREVIEW=1 vp run test:playwright    # against a production build
+
+# TWD against a production build (twd-cli reads the url from twd.config.json: point it at :5177)
+VITE_TWD_BUILD=1 vp build --outDir dist-twd && vp preview --outDir dist-twd --port 5177
 ```
 
 ## Coverage
