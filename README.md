@@ -30,10 +30,10 @@ The same rules for every tool:
 
 | Tool                  | Runs against     | Browsers      | Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
 | --------------------- | ---------------- | ------------- | ----: | ---------: | ------------: | ------------: | ---------------: |
-| TWD                   | dev server       | 1             |   209 |       51 s |          54 s |    1 min 27 s |           97.9 % |
-| Playwright (template) | dev server       | 5 local, 1 CI |   209 |    1.9 min |    5 min 29 s |    6 min 57 s |          97.7 %¹ |
+| TWD                   | dev server       | 1             |   209 |       51 s |          54 s |    1 min 22 s |           97.9 % |
+| Playwright (template) | dev server       | 5 local, 1 CI |   209 |    1.9 min |    5 min 31 s |    7 min 16 s |          97.7 %¹ |
 | Playwright            | dev server       | 1             |   209 |    4.7 min |               |               |                  |
-| Cypress (defaults)    | dev server       | 1             |   209 | 1 min 45 s |       pending |       pending |          97.7 %¹ |
+| Cypress (defaults)    | dev server       | 1             |   209 | 1 min 45 s |   5 min 07 s⁴ |    5 min 44 s |          97.7 %¹ |
 | TWD                   | production build | 1             |   209 |       44 s |               |               |               –³ |
 | Playwright            | production build | 5             |   209 |     ~40 s² |               |               |               –³ |
 | Playwright            | production build | 1             |   209 |      110 s |               |               |               –³ |
@@ -41,6 +41,8 @@ The same rules for every tool:
 1. Needs extra work, see below.
 2. Between 37 and 47 s over four runs.
 3. A production build is not instrumented; covering it would need its own instrumented build.
+4. Cypress reports 3 min 29 s for the specs themselves; the rest of the step is starting the dev
+   server and Cypress, and the coverage plugin merging coverage after every spec.
 
 How the numbers were taken:
 
@@ -51,7 +53,8 @@ How the numbers were taken:
 - **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on for every tool (workflows in
   `.github/workflows`). The test step and the whole job are wall-clock times of the job's steps;
   the whole job includes checkout, install (and browser download), `vp check` and the coverage
-  report.
+  report. All three rows come from the same commit (f757fdf); Cypress's binary cache was cold on
+  that run.
 - **Production build**: `vp build` + `vp preview`, the way many teams run Playwright. TWD's Vite
   plugin only applies to `vp dev`, so for this row the build starts TWD by hand
   (`src/testing/twd-build.ts`, the manual setup in TWD's docs) when `VITE_TWD_BUILD` is set; a
