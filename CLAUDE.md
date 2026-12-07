@@ -31,6 +31,11 @@ on a large, plainly built product. See README.md for structure and commands.
 - Sonner toasts outlive a test (~4 s vs ~0.3 s per test): use toast texts unique to each test.
 - Radix portals (select options, dialogs) need
   `screenDomGlobal`, not `screenDom`.
+- Every test signs in first: `beforeEach` calls `signInAs(users.admin)` from
+  `src/testing/session.ts` (it mocks `GET /api/me` and refreshes the session). Role tests sign in
+  as another user; `signOut()` mocks `/api/me` as 401.
+- Roles: areas and capabilities in `src/features/auth/permissions.ts`. Routes are wrapped in
+  `RequireArea`; pages and actions check `can(user, capability)`.
 - Dates are formatted in UTC and money in EUR/en-US so tests are deterministic.
 - `twd-js` and `twd-cli` are pinned exactly (see `minimumReleaseAgeExclude` in pnpm-workspace.yaml).
 

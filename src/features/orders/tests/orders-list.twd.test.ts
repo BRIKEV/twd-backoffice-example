@@ -1,6 +1,8 @@
 import { expect, screenDom, screenDomGlobal, twd, userEvent } from 'twd-js'
 import { afterEach, beforeEach, describe, it } from 'twd-js/runner'
 
+import { signInAs, users } from '@/testing/session'
+
 import {
   draftOrder,
   LIST_URL,
@@ -12,8 +14,9 @@ import {
 } from './orders.mocks'
 
 describe('Orders list', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     twd.clearRequestMockRules()
+    await signInAs(users.admin)
   })
 
   afterEach(() => {

@@ -1,6 +1,8 @@
 import { expect, screenDom, screenDomGlobal, twd, userEvent } from 'twd-js'
 import { afterEach, beforeEach, describe, it } from 'twd-js/runner'
 
+import { signInAs, users } from '@/testing/session'
+
 import type { Payment } from '../types'
 import {
   cardPayment,
@@ -59,8 +61,9 @@ const mockMarkPaid = () =>
   })
 
 describe('Payments', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     twd.clearRequestMockRules()
+    await signInAs(users.admin)
   })
 
   afterEach(() => {

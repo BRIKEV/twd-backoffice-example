@@ -14,6 +14,9 @@ import {
 } from 'lucide-react'
 import { NavLink } from 'react-router'
 
+import { areaLabel, canAccess, type Area } from '@/features/auth/permissions'
+import { useUser } from '@/features/auth/session'
+
 import {
   Sidebar,
   SidebarContent,
@@ -28,17 +31,17 @@ import {
 
 type NavItem = { label: string; to: string; icon: LucideIcon }
 
-// One entry per feature. A new feature adds its line here.
-const navigation: { group: string; items: NavItem[] }[] = [
+// One group per area, one entry per feature. A new feature adds its line here.
+const navigation: { area: Area; items: NavItem[] }[] = [
   {
-    group: 'Sales',
+    area: 'sales',
     items: [
       { label: 'Orders', to: '/orders', icon: ShoppingCartIcon },
       { label: 'Customers', to: '/customers', icon: UsersIcon },
     ],
   },
   {
-    group: 'Finance',
+    area: 'finance',
     items: [
       { label: 'Invoices', to: '/invoices', icon: ReceiptIcon },
       { label: 'Payments', to: '/payments', icon: BanknoteIcon },
@@ -46,26 +49,30 @@ const navigation: { group: string; items: NavItem[] }[] = [
     ],
   },
   {
-    group: 'Catalog',
+    area: 'catalog',
     items: [
       { label: 'Products', to: '/products', icon: PackageIcon },
       { label: 'Suppliers', to: '/suppliers', icon: FactoryIcon },
     ],
   },
   {
-    group: 'Logistics',
+    area: 'logistics',
     items: [
       { label: 'Shipments', to: '/shipments', icon: TruckIcon },
       { label: 'Warehouses', to: '/warehouses', icon: WarehouseIcon },
     ],
   },
   {
-    group: 'Support',
+    area: 'support',
     items: [{ label: 'Tickets', to: '/tickets', icon: LifeBuoyIcon }],
   },
 ]
 
 export function AppSidebar() {
+  const user = useUser()
+  // Only the areas the user's role can open.
+  const groups = navigation.filter(({ area }) => canAccess(user, area))
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -76,9 +83,9 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <nav aria-label="Main">
-          {navigation.map(({ group, items }) => (
-            <SidebarGroup key={group}>
-              <SidebarGroupLabel>{group}</SidebarGroupLabel>
+          {groups.map(({ area, items }) => (
+            <SidebarGroup key={area}>
+              <SidebarGroupLabel>{areaLabel[area]}</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {items.map(({ label, to, icon: Icon }) => (

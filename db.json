@@ -1,4 +1,36 @@
 {
+  "users": [
+    {
+      "id": 1,
+      "name": "Ana Torres",
+      "email": "ana@backoffice.dev",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Sofia Marin",
+      "email": "sofia@backoffice.dev",
+      "role": "support"
+    },
+    {
+      "id": 3,
+      "name": "Marco Ruiz",
+      "email": "marco@backoffice.dev",
+      "role": "sales"
+    },
+    {
+      "id": 4,
+      "name": "Lena Vogel",
+      "email": "lena@backoffice.dev",
+      "role": "finance"
+    },
+    {
+      "id": 5,
+      "name": "Omar Haddad",
+      "email": "omar@backoffice.dev",
+      "role": "logistics"
+    }
+  ],
   "customers": [
     {
       "id": 1,

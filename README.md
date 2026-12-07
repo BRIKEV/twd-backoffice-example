@@ -13,7 +13,7 @@ product without inventing anything: no custom architecture, no generators, no cl
 - [shadcn/ui](https://ui.shadcn.com) + Tailwind CSS v4
 - react-hook-form + zod for forms
 - `twd-js` for in-browser tests, `twd-cli` to run them headless in CI, `twd-relay` for AI agents
-- `json-server` with `db.json` as a local API for demos
+- `json-server` with `db.json` as a local API for demos, plus `mock-api/auth.cjs` for sign-in
 
 ## Structure
 
@@ -35,6 +35,20 @@ src/
       routes.tsx        the routes the feature adds
       tests/            TWD tests and their mocks
 ```
+
+Sign-in is a cookie session: `POST /api/login`, `GET /api/me`, `POST /api/logout`. Locally
+`mock-api/auth.cjs` answers them; in tests they are mocked like any other request. Every demo
+account uses the password `demo1234`, and the login page lists them:
+
+| Account     | Role      | Areas              | Can                      |
+| ----------- | --------- | ------------------ | ------------------------ |
+| Ana Torres  | Admin     | all                | everything               |
+| Marco Ruiz  | Sales     | Sales, Catalog     | create and change orders |
+| Lena Vogel  | Finance   | Finance, Sales     | read orders              |
+| Omar Haddad | Logistics | Logistics, Catalog |                          |
+| Sofia Marin | Support   | Support, Sales     | read orders              |
+
+Areas and capabilities live in `src/features/auth/permissions.ts`.
 
 Adding a feature: create `src/features/<name>`, export its routes, add them to `src/app/router.tsx`
 and a link to `src/app/app-sidebar.tsx`.
@@ -66,6 +80,7 @@ JSX call (`});`) unmapped, so whole components dropped out of the report.
 
 | Area      | Feature    | What it covers                                                                                                               | Tests   |
 | --------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- | ------- |
+|           | Auth       | sign in and redirect back, wrong password, demo accounts, sign out, expired session, areas and actions per role              | 17      |
 | Sales     | Orders     | list with search, status filter, pagination; detail with status flow, cancel, delete, notes; create and edit with line items | 30      |
 | Sales     | Customers  | list, create and edit in a dialog, detail with overview and orders tabs, activate/deactivate                                 | 18      |
 | Finance   | Invoices   | list with outstanding/overdue summary, detail with payments, send, record payment, void                                      | 14      |
@@ -76,8 +91,8 @@ JSX call (`});`) unmapped, so whole components dropped out of the report.
 | Logistics | Shipments  | carrier and status filters, tracking timeline, in transit / delivered / returned                                             | 15      |
 | Logistics | Warehouses | capacity cards, stock per warehouse, stock transfers between warehouses                                                      | 11      |
 | Support   | Tickets    | inbox with status, priority and assignee filters, conversation, reply, assign, close and reopen                              | 17      |
-|           | **Total**  |                                                                                                                              | **159** |
+|           | **Total**  |                                                                                                                              | **176** |
 
 Planned: documents (PDF, DOCX, MSG, XLSX previews).
 
-The whole suite runs headless with `twd-cli` in about 40 seconds on a laptop, with no retries.
+The whole suite runs headless with `twd-cli` in about 50 seconds on a laptop, with no retries.

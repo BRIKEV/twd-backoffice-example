@@ -1,6 +1,8 @@
 import { expect, screenDom, screenDomGlobal, twd, userEvent } from 'twd-js'
 import { afterEach, beforeEach, describe, it } from 'twd-js/runner'
 
+import { signInAs, users } from '@/testing/session'
+
 import type { Ticket, TicketMessage } from '../types'
 import {
   closedTicket,
@@ -37,8 +39,9 @@ const mockReply = (ticketId: number, status = 201) =>
   })
 
 describe('Tickets', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     twd.clearRequestMockRules()
+    await signInAs(users.admin)
   })
 
   afterEach(() => {

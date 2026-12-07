@@ -1,6 +1,8 @@
 import { expect, screenDom, screenDomGlobal, twd, userEvent } from 'twd-js'
 import { afterEach, beforeEach, describe, it } from 'twd-js/runner'
 
+import { signInAs, users } from '@/testing/session'
+
 import type { Refund } from '../types'
 import { approvedRefund, mockRefund, rejectedRefund, requestedRefund } from './refunds.mocks'
 
@@ -19,8 +21,9 @@ const mockChange = (refund: Refund, response: Refund, status = 200) =>
   })
 
 describe('Refunds', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     twd.clearRequestMockRules()
+    await signInAs(users.admin)
   })
 
   afterEach(() => {

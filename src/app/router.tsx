@@ -1,5 +1,10 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createBrowserRouter, type RouteObject } from 'react-router'
 
+import { HomeRedirect } from '@/features/auth/components/home-redirect'
+import { RequireArea } from '@/features/auth/components/require-area'
+import { RequireSession } from '@/features/auth/components/require-session'
+import { LoginPage } from '@/features/auth/pages/login-page'
+import type { Area } from '@/features/auth/permissions'
 import { customersRoutes } from '@/features/customers/routes'
 import { invoicesRoutes } from '@/features/invoices/routes'
 import { ordersRoutes } from '@/features/orders/routes'
@@ -14,22 +19,29 @@ import { warehousesRoutes } from '@/features/warehouses/routes'
 import { AppLayout } from './app-layout'
 import { NotFoundPage } from './not-found-page'
 
+/** The routes of one area, open only to the roles that can see it. */
+const area = (name: Area, routes: RouteObject[]): RouteObject => ({
+  element: <RequireArea area={name} />,
+  children: routes,
+})
+
 export const router = createBrowserRouter([
+  { path: '/login', element: <LoginPage /> },
   {
-    element: <AppLayout />,
+    element: <RequireSession />,
     children: [
-      { index: true, element: <Navigate to="/orders" replace /> },
-      ...ordersRoutes,
-      ...customersRoutes,
-      ...invoicesRoutes,
-      ...paymentsRoutes,
-      ...refundsRoutes,
-      ...productsRoutes,
-      ...suppliersRoutes,
-      ...shipmentsRoutes,
-      ...warehousesRoutes,
-      ...ticketsRoutes,
-      { path: '*', element: <NotFoundPage /> },
+      {
+        element: <AppLayout />,
+        children: [
+          { index: true, element: <HomeRedirect /> },
+          area('sales', [...ordersRoutes, ...customersRoutes]),
+          area('finance', [...invoicesRoutes, ...paymentsRoutes, ...refundsRoutes]),
+          area('catalog', [...productsRoutes, ...suppliersRoutes]),
+          area('logistics', [...shipmentsRoutes, ...warehousesRoutes]),
+          area('support', ticketsRoutes),
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
     ],
   },
 ])

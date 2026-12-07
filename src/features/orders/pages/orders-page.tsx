@@ -7,6 +7,8 @@ import { PageHeader } from '@/components/page-header'
 import { QueryError } from '@/components/query-error'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { can } from '@/features/auth/permissions'
+import { useUser } from '@/features/auth/session'
 import { readPage } from '@/lib/list-query'
 import { useRequest } from '@/lib/use-request'
 
@@ -27,6 +29,7 @@ const readFilter = (params: URLSearchParams): OrdersFilter => {
 }
 
 export function OrdersPage() {
+  const user = useUser()
   const [params, setParams] = useSearchParams()
   const filter = readFilter(params)
   const orders = useRequest(
@@ -54,12 +57,14 @@ export function OrdersPage() {
         title="Orders"
         description="Every order placed by your customers."
         actions={
-          <Button asChild>
-            <Link to="/orders/new">
-              <PlusIcon />
-              New order
-            </Link>
-          </Button>
+          can(user, 'orders:write') && (
+            <Button asChild>
+              <Link to="/orders/new">
+                <PlusIcon />
+                New order
+              </Link>
+            </Button>
+          )
         }
       />
       <div className="space-y-4">

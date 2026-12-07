@@ -11,6 +11,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatDate } from '@/lib/format'
+import { can } from '@/features/auth/permissions'
+import { useUser } from '@/features/auth/session'
 import { isNotFound } from '@/lib/http'
 import { useRequest } from '@/lib/use-request'
 
@@ -23,6 +25,7 @@ import type { OrderStatus } from '../types'
 import { useOrderId } from '../use-order-id'
 
 export function OrderDetailPage() {
+  const user = useUser()
   const id = useOrderId()
   const navigate = useNavigate()
   const order = useRequest((signal) => ordersApi.get(id, signal), [id])
@@ -39,7 +42,8 @@ export function OrderDetailPage() {
 
   const current = order.data
   const number = orderNumber(current)
-  const step = nextStep[current.status]
+  const canWrite = can(user, 'orders:write')
+  const step = canWrite ? nextStep[current.status] : undefined
 
   const moveTo = async (status: OrderStatus, done: string) => {
     setIsSaving(true)
@@ -83,7 +87,7 @@ export function OrderDetailPage() {
                 {step.action}
               </Button>
             )}
-            {canEdit(current) && (
+            {canWrite && canEdit(current) && (
               <Button asChild variant="outline">
                 <Link to={`/orders/${id}/edit`}>
                   <PencilIcon />
@@ -91,7 +95,7 @@ export function OrderDetailPage() {
                 </Link>
               </Button>
             )}
-            {canCancel(current) && (
+            {canWrite && canCancel(current) && (
               <ConfirmAction
                 trigger={<Button variant="outline">Cancel order</Button>}
                 title={`Cancel ${number}?`}
@@ -100,7 +104,7 @@ export function OrderDetailPage() {
                 onConfirm={() => moveTo('cancelled', `${number} cancelled`)}
               />
             )}
-            {canEdit(current) && (
+            {can(user, 'orders:delete') && canEdit(current) && (
               <ConfirmAction
                 trigger={<Button variant="destructive">Delete</Button>}
                 title={`Delete ${number}?`}

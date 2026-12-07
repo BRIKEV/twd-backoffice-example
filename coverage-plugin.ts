@@ -1,9 +1,9 @@
 import { createInstrumenter } from 'istanbul-lib-instrument'
 import type { Plugin } from 'vite-plus'
 
-// Our code only: not the tests, their mocks, or the shadcn components we did not write.
+// Our code only: not the tests, their mocks and helpers, or the shadcn components we did not write.
 const instrumented = /\/src\/.+\.tsx?$/
-const excluded = /\.twd\.test\.tsx?$|\.mocks\.ts$|\/src\/components\/ui\//
+const excluded = /\.twd\.test\.tsx?$|\.mocks\.ts$|\/src\/testing\/|\/src\/components\/ui\//
 
 /**
  * Istanbul coverage for the dev server, read by twd-cli from `window.__coverage__`.

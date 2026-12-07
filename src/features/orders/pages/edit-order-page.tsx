@@ -2,6 +2,9 @@ import { Link, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 
 import { PageHeader } from '@/components/page-header'
+import { Forbidden } from '@/features/auth/components/forbidden'
+import { can } from '@/features/auth/permissions'
+import { useUser } from '@/features/auth/session'
 import { QueryError } from '@/components/query-error'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -14,9 +17,12 @@ import type { OrderInput } from '../types'
 import { useOrderId } from '../use-order-id'
 
 export function EditOrderPage() {
+  const user = useUser()
   const id = useOrderId()
   const navigate = useNavigate()
   const order = useRequest((signal) => ordersApi.get(id, signal), [id])
+
+  if (!can(user, 'orders:write')) return <Forbidden />
 
   if (order.error) return <QueryError title="Could not load the order" onRetry={order.reload} />
   if (!order.data) return <Skeleton aria-label="Loading order" className="h-96" />

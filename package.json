@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "api": "json-server --watch db.json --port 3001",
+    "api": "json-server --watch db.json --port 3001 --middlewares mock-api/auth.cjs",
     "serve:dev": "run-p api dev",
     "build": "tsc -b && vp build",
     "preview": "vp preview",
