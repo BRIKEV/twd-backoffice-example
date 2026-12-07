@@ -17,6 +17,9 @@ export const ticketsApi = {
       })}`,
       signal,
     ),
+  /** Every ticket, newest first, for the board: it shows them all at once. */
+  board: async (signal?: AbortSignal) =>
+    (await http.get<Ticket[]>('/tickets?_sort=createdAt&_order=desc', { signal })).data,
   get: async (id: number, signal?: AbortSignal) =>
     (await http.get<Ticket>(`/tickets/${id}`, { signal })).data,
   changeStatus: async (id: number, status: TicketStatus) =>

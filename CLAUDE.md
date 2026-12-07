@@ -36,6 +36,9 @@ on a large, plainly built product. See README.md for structure and commands.
   as another user; `signOut()` mocks `/api/me` as 401.
 - Roles: areas and capabilities in `src/features/auth/permissions.ts`. Routes are wrapped in
   `RequireArea`; pages and actions check `can(user, capability)`.
+- Drag and drop (ticket board, dnd-kit): tests drag with `userEvent.pointer` and real coordinates
+  from `getBoundingClientRect` (see `dragTo` in `ticket-board.twd.test.ts`), and with the keyboard
+  (space, arrows, space). Both need the browser's real layout, which TWD has.
 - Dates are formatted in UTC and money in EUR/en-US so tests are deterministic.
 - `twd-js` and `twd-cli` are pinned exactly (see `minimumReleaseAgeExclude` in pnpm-workspace.yaml).
 

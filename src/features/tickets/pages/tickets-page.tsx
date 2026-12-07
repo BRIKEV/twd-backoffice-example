@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 
 import { EmptyState } from '@/components/empty-state'
 import { ListPagination } from '@/components/list-pagination'
@@ -59,7 +59,15 @@ export function TicketsPage() {
 
   return (
     <>
-      <PageHeader title="Tickets" description="Questions and problems from your customers." />
+      <PageHeader
+        title="Tickets"
+        description="Questions and problems from your customers."
+        actions={
+          <Button variant="outline" asChild>
+            <Link to="/tickets/board">Board view</Link>
+          </Button>
+        }
+      />
       <div className="space-y-4">
         <TicketsToolbar filter={filter} onChange={update} />
         {tickets.isLoading && !tickets.data && (

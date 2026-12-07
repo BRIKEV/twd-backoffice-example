@@ -91,3 +91,6 @@ export const mockUpdateTicket = (ticket: Ticket, changes: Partial<Ticket>, statu
     response: status === 200 ? { ...ticket, ...changes } : { message: 'boom' },
     status,
   })
+
+/** The query the board sends: every ticket, newest first. */
+export const BOARD_URL = '/api/tickets?_sort=createdAt&_order=desc'

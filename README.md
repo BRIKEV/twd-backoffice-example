@@ -90,8 +90,8 @@ JSX call (`});`) unmapped, so whole components dropped out of the report.
 | Catalog   | Suppliers  | list, create and edit, detail with supplied products, deactivate                                                             | 15      |
 | Logistics | Shipments  | carrier and status filters, tracking timeline, in transit / delivered / returned                                             | 15      |
 | Logistics | Warehouses | capacity cards, stock per warehouse, stock transfers between warehouses                                                      | 11      |
-| Support   | Tickets    | inbox with status, priority and assignee filters, conversation, reply, assign, close and reopen                              | 17      |
-|           | **Total**  |                                                                                                                              | **176** |
+| Support   | Tickets    | inbox with filters, conversation, reply, assign, close and reopen; kanban board with drag and drop (mouse and keyboard)      | 27      |
+|           | **Total**  |                                                                                                                              | **186** |
 
 Planned: documents (PDF, DOCX, MSG, XLSX previews).
 
