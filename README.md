@@ -106,6 +106,40 @@ Things that are simpler in Playwright and Cypress: each test starts on a clean p
 leaks from one test to the next (toasts, mocks, a mounted screen), which TWD tests have to take
 care of.
 
+### Install and CI setup
+
+What each tool downloads besides its npm packages, and what that costs in the CI runs above (sizes
+measured on macOS):
+
+| Tool       | Downloads                                                   |   Size | In CI                                                                                |
+| ---------- | ----------------------------------------------------------- | -----: | ------------------------------------------------------------------------------------ |
+| TWD        | Chrome and Chrome headless shell (Puppeteer, for `twd-cli`) | 582 MB | Cached; restoring it takes 2 s                                                       |
+| Playwright | Chromium and Chromium headless shell                        | 583 MB | Installed with its system packages on every run, as its CI guide advises: 46 to 73 s |
+| Cypress    | The Cypress app (it runs the specs in the runner's Chrome)  | 524 MB | Cached; the install step took 13 s with a cold cache and 3 s with a warm one         |
+
+The browsers weigh the same; what differs is the setup around them. TWD and Cypress cache their
+download between runs, Playwright reinstalls it. TWD and Cypress need the app served first:
+the TWD workflow starts the dev server in the background, Cypress uses `start-server-and-test`;
+Playwright's `webServer` option starts it.
+
+### Beyond coverage
+
+Two features of TWD that go past what this comparison measures, and what the other tools have
+instead:
+
+- **Contract testing**: `twd-cli` validates every mock the tests register against the API's
+  OpenAPI 3.0 or 3.1 spec (`contracts` in `twd.config.json`) and puts the result in its run report
+  and as a PR comment, so a mock that no longer matches the API fails the run. Neither Playwright
+  nor Cypress has this; with them, a validator would have to be called from the mock helper. This
+  repo does not use it yet, because it has no OpenAPI spec of its API.
+  ([docs](https://twd.dev/contract-testing-setup))
+- **Recording**: `twd-cli run --record` films each test as a clip at a readable pace without the
+  sidebar, made for reviewing behaviour in a PR (with an action that records when a PR gets a
+  label). It needs ffmpeg 8. Playwright and Cypress record video too, built in and with one line
+  of config (`video: 'on'`, `video: true`), aimed at debugging; Playwright also has its trace
+  viewer and Cypress its paid Test Replay. Recording is not unique to TWD; its review-oriented clips
+  are. ([docs](https://twd.dev/recording))
+
 ## Stack
 
 - [Vite+](https://viteplus.dev) (`vp`) for dev server, build, lint, format and type check
