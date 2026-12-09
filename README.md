@@ -32,6 +32,7 @@ itself is described after it.
   - [What is simpler in the other tools](#what-is-simpler-in-the-other-tools)
   - [Install and CI setup](#install-and-ci-setup)
   - [Beyond coverage](#beyond-coverage)
+  - [Run from each tool's UI](#run-from-each-tools-ui)
 - [The app](#the-app): stack, structure, commands, coverage and features
 
 ## Comparison
@@ -244,6 +245,26 @@ instead:
   viewer and Cypress its paid Test Replay. Recording is not unique to TWD; its review-oriented clips
   are. ([docs](https://twd.dev/recording)) Vitest in jsdom paints nothing, so there is no app to
   watch or record.
+
+### Run from each tool's UI
+
+The numbers above are headless runs. In day to day work many people run the suite from the
+tool's own UI instead, so each one was also recorded running all 209 tests from it, on the same
+laptop, timed from the click to the last test:
+
+| Tool       | UI                        |       Time | Headless, local |
+| ---------- | ------------------------- | ---------: | --------------: |
+| TWD        | sidebar, Run All          | 1 min 03 s |            51 s |
+| Cypress    | `cypress open`, All Specs | 2 min 21 s |      1 min 45 s |
+| Playwright | UI mode (`--ui`)          | 2 min 57 s |         1.9 min |
+
+All 209 passed in each. This is one recorded run per tool, not a median, with the screen
+recorder running, so take the times as indicative. All three were recorded the same day. A first
+set, two nights earlier with the laptop more loaded, gave 1 min 07 s for TWD, 4 min 58 s for
+Cypress and 7 min 31 s for Playwright: TWD barely moved between the two, the others did. TWD's sidebar
+is how TWD always runs, so its time stays close to the headless one; Cypress and Playwright add their runner UI on
+top of the browser. Vitest's UI (`vitest --ui`) lists results but renders no app, so it has no
+row here.
 
 ## The app
 
