@@ -4,7 +4,8 @@
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" },
     { "path": "./tsconfig.playwright.json" },
-    { "path": "./tsconfig.cypress.json" }
+    { "path": "./tsconfig.cypress.json" },
+    { "path": "./tsconfig.vitest.json" }
   ],
   "compilerOptions": {
     "paths": {

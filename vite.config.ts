@@ -9,8 +9,9 @@ import { defineConfig, lazyPlugins } from 'vite-plus'
 import { coverage } from './coverage-plugin.ts'
 
 // Playwright and Cypress run against their own dev server without TWD's sidebar, mock service
-// worker and test files, so they cost them nothing on each page load.
-const withoutTwd = !!process.env.WITHOUT_TWD
+// worker and test files, so they cost them nothing on each page load. Vitest (VITEST is set by
+// `vp test`) leaves them out too, and collects its own coverage.
+const withoutTwd = !!process.env.WITHOUT_TWD || !!process.env.VITEST
 
 export default defineConfig({
   staged: {
@@ -67,6 +68,25 @@ export default defineConfig({
     // INSTRUMENT does the same for the Playwright and Cypress servers, whose tests save it.
     coverage({ enabled: (!!process.env.CI && !withoutTwd) || !!process.env.INSTRUMENT }),
   ]),
+  // The Vitest port of the suite, for the comparison in the README: jsdom, Testing Library and MSW.
+  test: {
+    include: ['vitest/**/*.test.{ts,tsx}'],
+    environment: 'jsdom',
+    setupFiles: ['./vitest/setup.ts'],
+    coverage: {
+      provider: 'istanbul',
+      include: ['src/**/*.{ts,tsx}'],
+      // The same files as coverage-plugin.ts instruments for the other suites.
+      exclude: [
+        'src/**/*.twd.test.{ts,tsx}',
+        'src/**/*.mocks.ts',
+        'src/testing/**',
+        'src/components/ui/**',
+      ],
+      reporter: ['text-summary'],
+      reportsDirectory: 'coverage-vitest',
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

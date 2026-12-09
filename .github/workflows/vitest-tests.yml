@@ -1,0 +1,33 @@
+name: Vitest Tests
+
+# The same suite as the TWD workflow, ported to Vitest for the comparison in the README: jsdom,
+# Testing Library and MSW, no browser. Vitest comes with Vite+, so nothing else is downloaded.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # No browser: the install skips every tool's download.
+    env:
+      CYPRESS_INSTALL_BINARY: '0'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: voidzero-dev/setup-vp@v1.21.2
+        with:
+          node-version: '24'
+          cache: true
+
+      - name: Check format, lint and types
+        run: vp check
+
+      # With coverage, like the other workflows: Vitest's istanbul provider prints its summary.
+      - name: Run Vitest tests
+        run: vp run test:vitest:coverage

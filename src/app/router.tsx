@@ -26,7 +26,8 @@ const area = (name: Area, routes: RouteObject[]): RouteObject => ({
   children: routes,
 })
 
-export const router = createBrowserRouter([
+/** The app's routes, also rendered by the Vitest suite in a memory router. */
+export const routes: RouteObject[] = [
   { path: '/login', element: <LoginPage /> },
   {
     element: <RequireSession />,
@@ -50,4 +51,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
-])
+]
+
+export const router = createBrowserRouter(routes)

@@ -38,6 +38,7 @@ dist-ssr
 .nyc-playwright
 .nyc-cypress
 coverage-cypress
+coverage-vitest
 cypress/screenshots
 cypress/videos
 cypress/downloads

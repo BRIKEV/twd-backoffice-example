@@ -59,6 +59,14 @@ on a large, plainly built product. See README.md for structure and commands.
   `@testing-library/cypress` (no `data-cy` in the app). Radix select options need
   `.click('right')` or a keyboard pick: Cypress's click does not move the pointer and Radix
   ignores it.
+- Vitest port (`vitest/`, same rules): one `.test.tsx` per TWD test file, jsdom +
+  `@testing-library/react` + `user-event` + jest-dom + MSW (`vitest/support/api.ts`, the newest
+  mock wins and returns the requests it answered). `renderApp(url)` renders the app's `routes`
+  (exported from `src/app/router.tsx`) in a memory router; `currentUrl(router)` is the URL.
+  Components and modules are mocked with `vi.mock`/`vi.spyOn`. Sonner toasts start at opacity 0
+  in jsdom: check them with `waitFor(() => expect(getByText(…)).toBeVisible())`. Cases that need
+  real layout (dnd-kit drags) or canvas (pdf.js) are `it.skip` with a `Not portable to jsdom`
+  comment. Config is the `test` block in vite.config.ts; `vp test` runs it.
 - Playwright's and Cypress's dev servers run without TWD's plugin (`WITHOUT_TWD=1`). Ports: TWD 5173,
   Playwright 5174 (5175 build, 5176 coverage), Cypress 5178 (5179 coverage).
 - Dates are formatted in UTC and money in EUR/en-US so tests are deterministic.
