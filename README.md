@@ -8,8 +8,9 @@ product without inventing anything: no custom architecture, no generators, no cl
 
 **TL;DR: the same 209 integration tests, ported one to one to Playwright, Cypress, Vitest and TWD,
 with the API mocked and no retries. TWD is the middle ground: it runs every case in a real browser
-you can watch, like Playwright and Cypress, at the speed of Vitest. In CI it takes about 1 minute,
-Vitest (jsdom, no browser) about 45 s, Cypress and Playwright 4.5 to 5.5 minutes. The three
+you can watch, like Playwright and Cypress, in the time range of Vitest rather than theirs. In CI
+it takes about 1 minute, Vitest (jsdom, no browser) about 45 s, Cypress and Playwright 4.5 to 5.5
+minutes. The three
 browser tools reach the same coverage (97.7 to 97.9 %); Vitest cannot run the 5 cases that need
 real layout or canvas. For a few end-to-end flows against a real backend, Playwright and Cypress
 remain the tools to use.**
@@ -63,7 +64,7 @@ The same rules for every tool:
 
 | Tool                  | Runs in            | Workers       |     Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
 | --------------------- | ------------------ | ------------- | --------: | ---------: | ------------: | ------------: | ---------------: |
-| Vitest (defaults)     | jsdom, no browser  | 1 per core    | 204 / 209 |         –⁵ |          44 s |    1 min 08 s |          94.5 %⁶ |
+| Vitest (defaults)     | jsdom, no browser  | 1 per core    | 204 / 209 |        8 s |          44 s |    1 min 08 s |          94.5 %⁵ |
 | TWD                   | Chrome, dev server | 1             |       209 |       51 s |          57 s |    1 min 29 s |           97.9 % |
 | Cypress (defaults)    | Chrome, dev server | 1             |       209 | 1 min 45 s |   4 min 30 s⁴ |    5 min 02 s |          97.7 %¹ |
 | Playwright (template) | Chrome, dev server | 5 local, 1 CI |       209 |    1.9 min |    5 min 34 s |    7 min 53 s |          97.7 %¹ |
@@ -77,9 +78,7 @@ The same rules for every tool:
 3. A production build is not instrumented; covering it would need its own instrumented build.
 4. Cypress reports less for the specs themselves; the rest of the step is starting the dev server
    and Cypress, and the coverage plugin merging coverage after every spec.
-5. Not measured yet: when the Vitest suite was added, the machine was out of memory and swapping,
-   which made any local time meaningless. It will be added.
-6. Vitest's istanbul provider instruments its own transform of the code and counts 1,406 lines
+5. Vitest's istanbul provider instruments its own transform of the code and counts 1,406 lines
    against the 1,343 of the other tools. The lines it does not reach are the ones the 5 not
    portable cases cover (the PDF viewer with pdf.js, the board's drag and drop) and `main.tsx`,
    which Vitest does not run.
@@ -88,7 +87,7 @@ How the numbers were taken:
 
 - **Local**: an Apple M4 (10 cores), Node 26, nothing else running, without coverage. Each time is
   the one the tool reports, median of three runs (TWD: `twd-cli run`; Playwright: its summary;
-  Cypress: "All specs passed"). Starting the dev server and the tool adds about 1 s to TWD and
+  Cypress: "All specs passed"; Vitest: its "Duration", 7.9 to 11.0 s). Starting the dev server and the tool adds about 1 s to TWD and
   Playwright and about 20 s to Cypress (`start-server-and-test`, then Cypress itself).
 - **CI**: GitHub Actions `ubuntu-latest` (4 cores), Node 24, with coverage on for every tool
   (workflows in `.github/workflows`). The test step and the whole job are wall-clock times of the
@@ -108,7 +107,10 @@ How the numbers were taken:
   fastest, because jsdom paints nothing: no layout, no canvas, nothing to watch. Playwright and
   Cypress run every case in a real browser, and take 4 to 6 times longer, because each test loads
   the whole app again. **TWD is the middle ground**: every case runs in a real browser that you can
-  watch and replay from the sidebar, at the speed of Vitest (57 s against 44 s in CI).
+  watch and replay from the sidebar, in Vitest's time range rather than theirs: 57 s against 44 s in
+  CI. Locally the gap is wider (51 s against 8 s), because Vitest spreads the files over the
+  machine's 10 cores while TWD runs them one after another in one tab; the more cores, the more
+  Vitest gains.
 - **All three browser tools can test every case of this app**, with the same coverage (97.7 to
   97.9 % of lines), no retries and no flaky test. Vitest ran 204 of the 209 cases, every run green;
   the 5 it cannot run need real layout (dnd-kit's drag and drop) or a canvas (pdf.js).
@@ -128,7 +130,7 @@ How the numbers were taken:
 
 In short: to test a large app case by case with its API mocked, Vitest is the fastest but never
 sees a real browser, Playwright and Cypress see one but take minutes, and TWD gets the real,
-visible browser at the speed of Vitest. For a few end-to-end flows against a real backend,
+visible browser in Vitest's time range. For a few end-to-end flows against a real backend,
 Playwright and Cypress are still the tools to use.
 
 ### What Playwright needed beyond its template
