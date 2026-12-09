@@ -6,15 +6,17 @@ built the way most teams would build it, and tested with [TWD](https://twd.dev) 
 It is meant to grow into a large app with many features, to show that a plain setup carries a big
 product without inventing anything: no custom architecture, no generators, no clever build config.
 
-**TL;DR: the same 209 integration tests, ported one to one, reach the same coverage (97.7 to
-97.9 %) with no retries and no flaky test in all three tools. TWD needed nothing beyond its own
-setup; Playwright and Cypress needed extra work to get there. And in CI the suite runs in about 1
-minute with TWD against about 5 with Playwright or Cypress. For a few end-to-end flows against a
-real backend, Playwright and Cypress remain the tools to use.**
+**TL;DR: the same 209 integration tests, ported one to one to Playwright, Cypress, Vitest and TWD,
+with the API mocked and no retries. TWD is the middle ground: it runs every case in a real browser
+you can watch, like Playwright and Cypress, at the speed of Vitest. In CI it takes about 1 minute,
+Vitest (jsdom, no browser) about 45 s, Cypress and Playwright 4.5 to 5.5 minutes. The three
+browser tools reach the same coverage (97.7 to 97.9 %); Vitest cannot run the 5 cases that need
+real layout or canvas. For a few end-to-end flows against a real backend, Playwright and Cypress
+remain the tools to use.**
 
-![CI test step for the 209 tests, median of 3 runs: TWD 58 s, Cypress 5 min 07 s, Playwright 5 min 31 s](docs/ci-times.svg)
+![CI test step for the 209 tests, median of 3 runs: Vitest 44 s, TWD 57 s, Cypress 4 min 30 s, Playwright 5 min 34 s](docs/ci-times.svg)
 
-Most of this README is a comparison of TWD with Playwright and Cypress on this app. The app
+Most of this README is a comparison of TWD with Playwright, Cypress and Vitest on this app. The app
 itself is described after it.
 
 **Contents**
@@ -24,50 +26,63 @@ itself is described after it.
   - [Conclusions](#conclusions)
   - [What Playwright needed beyond its template](#what-playwright-needed-beyond-its-template)
   - [What Cypress needed beyond its defaults](#what-cypress-needed-beyond-its-defaults)
-  - [What is simpler in Playwright and Cypress](#what-is-simpler-in-playwright-and-cypress)
+  - [What Vitest needed beyond its defaults](#what-vitest-needed-beyond-its-defaults)
+  - [What is simpler in the other tools](#what-is-simpler-in-the-other-tools)
   - [Install and CI setup](#install-and-ci-setup)
   - [Beyond coverage](#beyond-coverage)
 - [The app](#the-app): stack, structure, commands, coverage and features
 
 ## Comparison
 
-This repo compares TWD with Playwright and Cypress on the same app, **as integration tests**:
-every screen and case of the app, one test per case, with the API mocked inside the test. It is
-not an end-to-end comparison. End-to-end tests of a few flows against a real backend are
+This repo compares TWD with Playwright, Cypress and Vitest on the same app, **as integration
+tests**: every screen and case of the app, one test per case, with the API mocked inside the test.
+It is not an end-to-end comparison. End-to-end tests of a few flows against a real backend are
 Playwright's and Cypress's place; covering every case of the app is TWD's, and that is what is
-measured here.
+measured here. Vitest with jsdom and Testing Library is how most teams write integration tests
+today, so it is the closest to TWD in scope.
 
 The same rules for every tool:
 
 - The same 209 cases in 28 files, ported one to one, with the same fixture data
-  (`src/features/*/tests/*.fixtures.ts`). No case had to be marked as not portable in either port.
+  (`src/features/*/tests/*.fixtures.ts`). Playwright and Cypress ported every case; Vitest ported
+  204, and the 5 that need a real browser are marked as not portable (see below).
 - The API is mocked with each tool's own mocking (`twd.mockRequest`, Playwright's `page.route`,
-  Cypress's `cy.intercept`): no json-server, no backend.
-- No retries: a test passes on its first attempt or it fails. Headless Chrome.
+  Cypress's `cy.intercept`, MSW for Vitest, as Vitest's docs recommend): no json-server, no
+  backend.
+- No retries: a test passes on its first attempt or it fails. Headless Chrome for the three
+  browser tools; Vitest runs in jsdom, without a browser.
 - Each tool as it is meant to be used, with its defaults. Playwright keeps its official template
   (`npm init playwright`): parallel workers locally, one worker in CI, every test isolated in a
   fresh browser context, as its best practices ask. Cypress keeps its defaults: one browser, test
-  isolation on. TWD runs every test in one tab, one after another.
-- Playwright and Cypress get their own dev server without TWD's Vite plugin, so TWD's sidebar and
-  test files cost them nothing; in CI each job downloads only its own browser.
+  isolation on. Vitest keeps its defaults: test files in parallel across the CPU cores, each test
+  rendering the app afresh. TWD runs every test in one tab, one after another.
+- Playwright, Cypress and Vitest run without TWD's Vite plugin, so TWD's sidebar and test files
+  cost them nothing; in CI each job downloads only its own browser, and Vitest none.
 
 ### Results
 
-| Tool                  | Runs against     | Browsers      | Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
-| --------------------- | ---------------- | ------------- | ----: | ---------: | ------------: | ------------: | ---------------: |
-| TWD                   | dev server       | 1             |   209 |       51 s |          58 s |    1 min 24 s |           97.9 % |
-| Playwright (template) | dev server       | 5 local, 1 CI |   209 |    1.9 min |    5 min 31 s |    7 min 16 s |          97.7 %¹ |
-| Playwright            | dev server       | 1             |   209 |    4.7 min |               |               |                  |
-| Cypress (defaults)    | dev server       | 1             |   209 | 1 min 45 s |   5 min 07 s⁴ |    5 min 44 s |          97.7 %¹ |
-| TWD                   | production build | 1             |   209 |       44 s |               |               |               –³ |
-| Playwright            | production build | 5             |   209 |     ~40 s² |               |               |               –³ |
-| Playwright            | production build | 1             |   209 |      110 s |               |               |               –³ |
+| Tool                  | Runs in            | Workers       |     Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
+| --------------------- | ------------------ | ------------- | --------: | ---------: | ------------: | ------------: | ---------------: |
+| Vitest (defaults)     | jsdom, no browser  | 1 per core    | 204 / 209 |         –⁵ |          44 s |    1 min 08 s |          94.5 %⁶ |
+| TWD                   | Chrome, dev server | 1             |       209 |       51 s |          57 s |    1 min 29 s |           97.9 % |
+| Cypress (defaults)    | Chrome, dev server | 1             |       209 | 1 min 45 s |   4 min 30 s⁴ |    5 min 02 s |          97.7 %¹ |
+| Playwright (template) | Chrome, dev server | 5 local, 1 CI |       209 |    1.9 min |    5 min 34 s |    7 min 53 s |          97.7 %¹ |
+| Playwright            | Chrome, dev server | 1             |       209 |    4.7 min |               |               |                  |
+| TWD                   | Chrome, build      | 1             |       209 |       44 s |               |               |               –³ |
+| Playwright            | Chrome, build      | 5             |       209 |     ~40 s² |               |               |               –³ |
+| Playwright            | Chrome, build      | 1             |       209 |      110 s |               |               |               –³ |
 
 1. Needs extra work, see below.
 2. Between 37 and 47 s over four runs.
 3. A production build is not instrumented; covering it would need its own instrumented build.
-4. Cypress reports 3 min 29 s for the specs themselves; the rest of the step is starting the dev
-   server and Cypress, and the coverage plugin merging coverage after every spec.
+4. Cypress reports less for the specs themselves; the rest of the step is starting the dev server
+   and Cypress, and the coverage plugin merging coverage after every spec.
+5. Not measured yet: when the Vitest suite was added, the machine was out of memory and swapping,
+   which made any local time meaningless. It will be added.
+6. Vitest's istanbul provider instruments its own transform of the code and counts 1,406 lines
+   against the 1,343 of the other tools. The lines it does not reach are the ones the 5 not
+   portable cases cover (the PDF viewer with pdf.js, the board's drag and drop) and `main.tsx`,
+   which Vitest does not run.
 
 How the numbers were taken:
 
@@ -75,13 +90,13 @@ How the numbers were taken:
   the one the tool reports, median of three runs (TWD: `twd-cli run`; Playwright: its summary;
   Cypress: "All specs passed"). Starting the dev server and the tool adds about 1 s to TWD and
   Playwright and about 20 s to Cypress (`start-server-and-test`, then Cypress itself).
-- **CI**: GitHub Actions `ubuntu-latest`, Node 24, with coverage on for every tool (workflows in
-  `.github/workflows`). The test step and the whole job are wall-clock times of the job's steps;
-  the whole job includes checkout, install (and browser download), `vp check` and the coverage
-  report. Each CI time is the median of three runs of all three workflows on the
-  same commits (f757fdf, 588f60d, 47c0945). Test steps ranged from 54 to 62 s for TWD, 4 min 45 s
-  to 7 min 28 s for Playwright and 3 min 48 s to 5 min 20 s for Cypress: shared runners vary a lot
-  between runs, the gap between the tools does not.
+- **CI**: GitHub Actions `ubuntu-latest` (4 cores), Node 24, with coverage on for every tool
+  (workflows in `.github/workflows`). The test step and the whole job are wall-clock times of the
+  job's steps; the whole job includes checkout, install (and browser download), `vp check` and
+  the coverage report. Each CI time is the median of three runs of all four workflows on the same
+  commit (78cc45b). Test steps ranged from 44 to 47 s for Vitest, 54 to 61 s for TWD, 4 min 17 s
+  to 5 min 28 s for Cypress and 5 min 32 s to 7 min 07 s for Playwright. Earlier runs of TWD,
+  Playwright and Cypress on three other commits gave the same picture.
 - **Production build**: `vp build` + `vp preview`, the way many teams run Playwright. TWD's Vite
   plugin only applies to `vp dev`, so for this row the build starts TWD by hand
   (`src/testing/twd-build.ts`, the manual setup in TWD's docs) when `VITE_TWD_BUILD` is set; a
@@ -89,28 +104,32 @@ How the numbers were taken:
 
 ### Conclusions
 
-- **All three tools can test every case of this app.** The 209 cases were ported one to one, none
-  had to be left out, and every suite reaches the same coverage (97.7 to 97.9 % of lines) with no
-  retries and no flaky test.
-- **TWD runs the suite about five times faster in CI**: about 1 minute against about 5 for
-  Playwright and Cypress, on one machine and in one browser. Locally it is 51 s against 1 min 45 s
-  for Cypress and 1.9 min for Playwright with five parallel workers.
+- **The four tools sit on one line, from what they validate to how long they take.** Vitest is the
+  fastest, because jsdom paints nothing: no layout, no canvas, nothing to watch. Playwright and
+  Cypress run every case in a real browser, and take 4 to 6 times longer, because each test loads
+  the whole app again. **TWD is the middle ground**: every case runs in a real browser that you can
+  watch and replay from the sidebar, at the speed of Vitest (57 s against 44 s in CI).
+- **All three browser tools can test every case of this app**, with the same coverage (97.7 to
+  97.9 % of lines), no retries and no flaky test. Vitest ran 204 of the 209 cases, every run green;
+  the 5 it cannot run need real layout (dnd-kit's drag and drop) or a canvas (pdf.js).
 - **TWD needed nothing beyond its own setup.** Coverage, role queries, request waiting, component
-  and module mocking and a running app are part of it. Playwright and Cypress reached the same
-  result with extra work, listed below: a coverage fixture or plugin, Testing Library, starting the
-  server, documents served through the network instead of mocked components, and workarounds for
-  drag and drop and Radix selects.
-- **Playwright and Cypress are simpler where isolation matters**: every test starts on a clean
-  page, while TWD tests have to keep state from leaking between them. They also remain the tools
-  for end-to-end tests against a real backend, other browsers, and debugging with traces or
-  recordings.
-- **Limits of this study**: a handful of runs per tool, one app, and a suite first written for TWD
-  and then ported (the ports are in the repo to review). Playwright can shard across several CI
+  and module mocking and a running app are part of it. The others reached their result with extra
+  work, listed below: a coverage fixture or plugin, Testing Library and a server starter
+  (Cypress), jsdom polyfills and exported routes (Vitest), documents served through the network
+  instead of mocked components (Playwright, Cypress), and workarounds for drag and drop and Radix
+  selects.
+- **The others are simpler where isolation matters**: each test starts on a clean page or a fresh
+  render, while TWD tests have to keep state from leaking between them. Vitest also mocks modules
+  natively and downloads no browser; Playwright and Cypress remain the tools for end-to-end tests
+  against a real backend, other browsers, and debugging with traces or recordings.
+- **Limits of this study**: three CI runs per tool, one app, and a suite first written for TWD and
+  then ported (the ports are in the repo to review). Playwright can shard across several CI
   machines to cut its time, at the cost of more runner minutes.
 
-In short: to test a large app case by case with its API mocked, TWD reaches the same coverage as
-Playwright and Cypress in a fraction of the time and with less setup. For a few end-to-end flows
-against a real backend, Playwright and Cypress are still the tools to use.
+In short: to test a large app case by case with its API mocked, Vitest is the fastest but never
+sees a real browser, Playwright and Cypress see one but take minutes, and TWD gets the real,
+visible browser at the speed of Vitest. For a few end-to-end flows against a real backend,
+Playwright and Cypress are still the tools to use.
 
 ### What Playwright needed beyond its template
 
@@ -148,9 +167,39 @@ against a real backend, Playwright and Cypress are still the tools to use.
   `getBoundingClientRect`. Keyboard moves needed nothing extra: Cypress's command queue leaves
   dnd-kit time between keys, as TWD's `userEvent` does.
 
-### What is simpler in Playwright and Cypress
+### What Vitest needed beyond its defaults
 
-Each test starts on a clean page, so state never
+The Vitest port (`vitest/`) is jsdom, [`@testing-library/react`](https://testing-library.com/docs/react-testing-library/intro),
+`user-event`, `jest-dom` and [MSW](https://mswjs.io). The config is a `test` block in
+`vite.config.ts`: Vite+ ships Vitest, so there was nothing else to install for the runner.
+
+- **Rendering the app**: Vitest renders components, it does not open URLs. `src/app/router.tsx`
+  now exports its `routes`, and a helper renders them in a memory router at the test's URL, with
+  the providers `main.tsx` adds (`vitest/support/render.tsx`). Each test renders once, so a test
+  that needs a second page gets there with clicks instead of another visit.
+- **jsdom polyfills**: `matchMedia` for Sonner and `hasPointerCapture`, `scrollIntoView` and
+  `ResizeObserver` for Radix (`vitest/setup.ts`). With them, Radix selects work with a plain
+  click.
+- **A mock helper** on MSW (`vitest/support/api.ts`), like the other ports: TWD's prefix URL
+  matching, and the requests it answered, for the tests that check a body.
+- **Toasts**: jsdom applies Sonner's CSS, and a toast starts at opacity 0, so toast checks wait
+  with `waitFor` until it is visible.
+- **Uploads**: `userEvent.upload` with `applyAccept: false`, as in TWD.
+- **Component and module mocking is native**: `vi.mock` replaces the PDF viewer and `vi.spyOn`
+  the spreadsheet reader, as TWD does. Neither Playwright nor Cypress could.
+
+Not portable to jsdom, and skipped with the reason in the test:
+
+- **Four drag and drop cases on the ticket board** (three with the mouse, one with the keyboard):
+  jsdom has no layout, so every `getBoundingClientRect` is 0 × 0. dnd-kit never finds a column
+  under the card and drops it outside the board; with the keyboard, every column sits at
+  `left: 0`, so the arrows do not move it. Faking the layout was ruled out.
+- **The PDF rendered with the real pdf.js**: it needs a canvas and a worker, which jsdom lacks.
+  The other PDF cases mock the viewer, as TWD's do, and pass.
+
+### What is simpler in the other tools
+
+Each test starts on a clean page (Playwright, Cypress) or a fresh render (Vitest), so state never
 leaks from one test to the next (toasts, mocks, a mounted screen), which TWD tests have to take
 care of.
 
@@ -164,6 +213,7 @@ measured on macOS):
 | TWD        | Chrome and Chrome headless shell (Puppeteer, for `twd-cli`) | 582 MB | Cached; restoring it takes 2 s                                                       |
 | Playwright | Chromium and Chromium headless shell                        | 583 MB | Installed with its system packages on every run, as its CI guide advises: 46 to 73 s |
 | Cypress    | The Cypress app (it runs the specs in the runner's Chrome)  | 524 MB | Cached; the install step took 13 s with a cold cache and 3 s with a warm one         |
+| Vitest     | Nothing: jsdom is an npm package                            |      – | Nothing to download or cache                                                         |
 
 The browsers weigh the same; what differs is the setup around them. TWD and Cypress cache their
 download between runs, Playwright reinstalls it. TWD and Cypress need the app served first:
@@ -177,8 +227,8 @@ instead:
 
 - **Contract testing**: `twd-cli` validates every mock the tests register against the API's
   OpenAPI 3.0 or 3.1 spec (`contracts` in `twd.config.json`) and puts the result in its run report
-  and as a PR comment, so a mock that no longer matches the API fails the run. Neither Playwright
-  nor Cypress has this; with them, a validator would have to be called from the mock helper. This
+  and as a PR comment, so a mock that no longer matches the API fails the run. None of the other
+  three has this; with them, a validator would have to be called from the mock helper. This
   repo does not use it yet, because it has no OpenAPI spec of its API.
   ([docs](https://twd.dev/contract-testing-setup))
 - **Recording**: `twd-cli run --record` films each test as a clip at a readable pace without the
@@ -186,7 +236,8 @@ instead:
   label). It needs ffmpeg 8. Playwright and Cypress record video too, built in and with one line
   of config (`video: 'on'`, `video: true`), aimed at debugging; Playwright also has its trace
   viewer and Cypress its paid Test Replay. Recording is not unique to TWD; its review-oriented clips
-  are. ([docs](https://twd.dev/recording))
+  are. ([docs](https://twd.dev/recording)) Vitest in jsdom paints nothing, so there is no app to
+  watch or record.
 
 ## The app
 
@@ -265,6 +316,9 @@ PW_PREVIEW=1 vp run test:playwright    # against a production build
 vp run test:cypress                    # starts its own dev server on :5178
 vp run test:cypress:coverage           # instrumented, then:
 vp run collect:coverage:cypress
+
+# Vitest (the same suite, in jsdom)
+vp test                                # or: vp run test:vitest:coverage
 
 # TWD against a production build (twd-cli reads the url from twd.config.json: point it at :5177)
 VITE_TWD_BUILD=1 vp build --outDir dist-twd && vp preview --outDir dist-twd --port 5177
