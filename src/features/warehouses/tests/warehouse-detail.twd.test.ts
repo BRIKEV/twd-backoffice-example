@@ -12,6 +12,7 @@ import {
   mockStock,
   mockWarehouse,
   mockWarehouses,
+  transferOf,
 } from './warehouses.mocks'
 
 import type { StockItem } from '../types'
@@ -42,11 +43,11 @@ const fillQuantity = async (quantity: string) => {
 }
 
 /** The transfer, and taking the units out of `source`, the stock row it leaves from. */
-const mockTransferWrites = async (source: StockItem, quantity: number) => {
+const mockTransferWrites = async (source: StockItem, toWarehouseId: number, quantity: number) => {
   await twd.mockRequest('createTransfer', {
     method: 'POST',
     url: '/api/transfers',
-    response: { id: 1 },
+    response: transferOf(source, toWarehouseId, quantity),
     status: 201,
   })
   await twd.mockRequest('decreaseSource', {
@@ -125,7 +126,7 @@ describe('Warehouses', () => {
       const dialog = await openTransfer()
       twd.should(dialog, 'contain.text', 'Move units from Madrid Central to another warehouse.')
 
-      await mockTransferWrites(madridStock[1]!, 5)
+      await mockTransferWrites(madridStock[1]!, 2, 5)
       await twd.mockRequest('findDestinationStock', {
         method: 'GET',
         url: '/api/stock?warehouseId=2&productId=5',
@@ -178,7 +179,7 @@ describe('Warehouses', () => {
       await openMadrid()
       await openTransfer()
 
-      await mockTransferWrites(madridStock[0]!, 10)
+      await mockTransferWrites(madridStock[0]!, 3, 10)
       await twd.mockRequest('findDestinationStock', {
         method: 'GET',
         url: '/api/stock?warehouseId=3&productId=1',
@@ -187,7 +188,14 @@ describe('Warehouses', () => {
       await twd.mockRequest('createDestination', {
         method: 'POST',
         url: '/api/stock',
-        response: { id: 40 },
+        response: {
+          id: 40,
+          warehouseId: 3,
+          productId: 1,
+          productName: 'Standing desk',
+          sku: 'SKU-101',
+          quantity: 10,
+        },
         status: 201,
       })
       await mockStock([{ ...madridStock[0]!, quantity: 24 }, madridStock[1]!])
@@ -216,7 +224,7 @@ describe('Warehouses', () => {
     it('should not send anything while the transfer is invalid', async () => {
       await openMadrid()
       await openTransfer()
-      await mockTransferWrites(madridStock[0]!, 35)
+      await mockTransferWrites(madridStock[0]!, 2, 35)
 
       await fillQuantity('0')
       await userEvent.click(await screenDomGlobal.findByRole('button', { name: 'Transfer' }))

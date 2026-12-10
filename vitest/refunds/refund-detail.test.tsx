@@ -15,7 +15,7 @@ const openRefund = async (refund: Refund) => {
   return view
 }
 
-const mockChange = (refund: Refund, response: Refund, status = 200) =>
+const mockChange = (refund: Refund, response: Refund | { message: string }, status = 200) =>
   mockApi({ method: 'PATCH', url: `/api/refunds/${refund.id}`, response, status })
 
 describe('Refunds', () => {
@@ -109,7 +109,7 @@ describe('Refunds', () => {
 
     it('should keep the status and tell the user when the change fails', async () => {
       const { user } = await openRefund(approvedRefund)
-      const changes = mockChange(approvedRefund, approvedRefund, 500)
+      const changes = mockChange(approvedRefund, { message: 'boom' }, 500)
 
       await user.click(screen.getByRole('button', { name: 'Mark as refunded' }))
 

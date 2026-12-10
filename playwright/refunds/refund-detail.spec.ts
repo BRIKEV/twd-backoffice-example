@@ -12,8 +12,12 @@ const openRefund = async (page: Page, refund: Refund) => {
   await page.goto(`/refunds/${refund.id}`)
 }
 
-const mockChange = (page: Page, refund: Refund, response: Refund, status = 200) =>
-  mockApi(page, { method: 'PATCH', url: `/api/refunds/${refund.id}`, response, status })
+const mockChange = (
+  page: Page,
+  refund: Refund,
+  response: Refund | { message: string },
+  status = 200,
+) => mockApi(page, { method: 'PATCH', url: `/api/refunds/${refund.id}`, response, status })
 
 test.describe('Refunds', () => {
   test.beforeEach(async ({ page }) => {
@@ -111,7 +115,7 @@ test.describe('Refunds', () => {
 
     test('should keep the status and tell the user when the change fails', async ({ page }) => {
       await openRefund(page, approvedRefund)
-      const calls = await mockChange(page, approvedRefund, approvedRefund, 500)
+      const calls = await mockChange(page, approvedRefund, { message: 'boom' }, 500)
 
       await page.getByRole('button', { name: 'Mark as refunded' }).click()
       await expect.poll(() => calls.length).toBe(1)

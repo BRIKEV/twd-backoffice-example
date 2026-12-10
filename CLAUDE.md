@@ -19,6 +19,10 @@ on a large, plainly built product. See README.md for structure and commands.
 - Shared building blocks live in `src/components` (PageHeader, QueryError, EmptyState, NotFound,
   ListPagination, SearchForm, ConfirmAction) and `src/lib` (http, useRequest, listQuery, format).
 - `retryCount` is 1 in twd.config.json: a test passes on its first attempt or it fails.
+- Contract testing: `contracts/openapi.json` (OpenAPI 3.1) describes the API, and twd-cli checks
+  every TWD mock against it in `error` mode (`contracts` in twd.config.json). A mock answers with
+  what the real API would: a full record, `{ message }` for an error status. A new endpoint, field
+  or status goes into the spec first. The one known warning is `POST /logout` (204 has no body).
 - TWD mock URLs match as a prefix up to `?`, `&`, `#` or the end, and the first matching rule wins:
   `/api/stock` also answers `/api/stock?warehouseId=1`. Register the more specific mock first, or
   use a more specific URL.

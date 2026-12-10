@@ -1,1 +1,8 @@
-{ "url": "http://localhost:5173", "coverage": true, "retryCount": 1 }
+{
+  "url": "http://localhost:5173",
+  "coverage": true,
+  "retryCount": 1,
+  "contracts": [
+    { "source": "./contracts/openapi.json", "baseUrl": "/api", "mode": "error", "strict": true }
+  ]
+}

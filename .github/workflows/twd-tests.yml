@@ -47,6 +47,9 @@ jobs:
       - name: Install mock service worker
         run: vp exec twd-js init public --save
 
+      - name: Start CPU count
+        run: .github/scripts/cpu-seconds.sh start
+
       - name: Start dev server
         run: |
           nohup vp run dev:ci > vite.log 2>&1 &
@@ -56,6 +59,10 @@ jobs:
 
       - name: Run TWD tests
         run: vp exec twd-cli run
+
+      - name: CPU seconds
+        if: always()
+        run: .github/scripts/cpu-seconds.sh stop "TWD dev server start and test step"
 
       - name: TWD job summary
         if: always()

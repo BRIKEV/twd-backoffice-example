@@ -34,10 +34,17 @@ jobs:
       - name: Install Chromium
         run: vp exec playwright install --with-deps chromium
 
+      - name: Start CPU count
+        run: .github/scripts/cpu-seconds.sh start
+
       # With coverage, like the TWD workflow: playwright.config.ts starts `WITHOUT_TWD=1 vp dev`
       # with instrumented code, without TWD's plugin, and each test saves its coverage.
       - name: Run Playwright tests
         run: vp run test:playwright:coverage
+
+      - name: CPU seconds
+        if: always()
+        run: .github/scripts/cpu-seconds.sh stop "Playwright test step"
 
       - name: Upload Playwright report
         if: always()

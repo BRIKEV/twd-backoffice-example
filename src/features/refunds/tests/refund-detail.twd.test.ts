@@ -12,7 +12,7 @@ const openRefund = async (refund: Refund) => {
   await twd.waitForRequest('getRefund')
 }
 
-const mockChange = (refund: Refund, response: Refund, status = 200) =>
+const mockChange = (refund: Refund, response: Refund | { message: string }, status = 200) =>
   twd.mockRequest('changeRefund', {
     method: 'PATCH',
     url: `/api/refunds/${refund.id}`,
@@ -126,7 +126,7 @@ describe('Refunds', () => {
 
     it('should keep the status and tell the user when the change fails', async () => {
       await openRefund(approvedRefund)
-      await mockChange(approvedRefund, approvedRefund, 500)
+      await mockChange(approvedRefund, { message: 'boom' }, 500)
 
       await userEvent.click(await screenDom.findByRole('button', { name: 'Mark as refunded' }))
       await twd.waitForRequest('changeRefund')

@@ -14,6 +14,7 @@ import {
   mockStock,
   mockWarehouse,
   mockWarehouses,
+  transferOf,
 } from './warehouses.mocks'
 
 const openMadrid = async (page: Page) => {
@@ -37,11 +38,16 @@ const choose = async (page: Page, field: string, option: string) => {
 }
 
 /** The transfer, and taking the units out of `source`, the stock row it leaves from. */
-const mockTransferWrites = async (page: Page, source: StockItem, quantity: number) => ({
+const mockTransferWrites = async (
+  page: Page,
+  source: StockItem,
+  toWarehouseId: number,
+  quantity: number,
+) => ({
   transfer: await mockApi(page, {
     method: 'POST',
     url: '/api/transfers',
-    response: { id: 1 },
+    response: transferOf(source, toWarehouseId, quantity),
     status: 201,
   }),
   source: await mockApi(page, {
@@ -108,7 +114,7 @@ test.describe('Warehouses', () => {
       const dialog = await openTransfer(page)
       await expect(dialog).toContainText('Move units from Madrid Central to another warehouse.')
 
-      const writes = await mockTransferWrites(page, madridStock[1]!, 5)
+      const writes = await mockTransferWrites(page, madridStock[1]!, 2, 5)
       const findDestination = await mockApi(page, {
         method: 'GET',
         url: '/api/stock?warehouseId=2&productId=5',
@@ -159,7 +165,7 @@ test.describe('Warehouses', () => {
       await openMadrid(page)
       const dialog = await openTransfer(page)
 
-      const writes = await mockTransferWrites(page, madridStock[0]!, 10)
+      const writes = await mockTransferWrites(page, madridStock[0]!, 3, 10)
       const findDestination = await mockApi(page, {
         method: 'GET',
         url: '/api/stock?warehouseId=3&productId=1',
@@ -168,7 +174,14 @@ test.describe('Warehouses', () => {
       const createDestination = await mockApi(page, {
         method: 'POST',
         url: '/api/stock',
-        response: { id: 40 },
+        response: {
+          id: 40,
+          warehouseId: 3,
+          productId: 1,
+          productName: 'Standing desk',
+          sku: 'SKU-101',
+          quantity: 10,
+        },
         status: 201,
       })
       const stock = await mockStock(page, [{ ...madridStock[0]!, quantity: 24 }, madridStock[1]!])
@@ -197,7 +210,7 @@ test.describe('Warehouses', () => {
     test('should not send anything while the transfer is invalid', async ({ page }) => {
       await openMadrid(page)
       const dialog = await openTransfer(page)
-      const writes = await mockTransferWrites(page, madridStock[0]!, 35)
+      const writes = await mockTransferWrites(page, madridStock[0]!, 2, 35)
 
       await dialog.getByLabel('Quantity').fill('0')
       await dialog.getByRole('button', { name: 'Transfer', exact: true }).click()

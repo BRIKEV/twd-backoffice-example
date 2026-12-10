@@ -9,7 +9,7 @@ const openRefund = (refund: Refund) => {
   cy.wait('@getRefund')
 }
 
-const mockChange = (refund: Refund, response: Refund, status = 200) =>
+const mockChange = (refund: Refund, response: Refund | { message: string }, status = 200) =>
   mockApi('changeRefund', {
     method: 'PATCH',
     url: `/api/refunds/${refund.id}`,
@@ -98,7 +98,7 @@ describe('Refunds', () => {
 
     it('should keep the status and tell the user when the change fails', () => {
       openRefund(approvedRefund)
-      mockChange(approvedRefund, approvedRefund, 500)
+      mockChange(approvedRefund, { message: 'boom' }, 500)
 
       cy.findByRole('button', { name: 'Mark as refunded' }).click()
       cy.wait('@changeRefund')

@@ -1,4 +1,4 @@
-import type { StockItem, Warehouse } from '../types'
+import type { StockItem, Transfer, Warehouse } from '../types'
 
 export const madrid: Warehouse = {
   id: 1,
@@ -54,3 +54,18 @@ export const barcelonaStock: StockItem[] = [row(20, 2, 5, 'Wireless mouse', 300)
 export const allStock = [...madridStock, ...barcelonaStock]
 
 export const STOCK_URL = '/api/stock?warehouseId=1&_sort=productName&_order=asc'
+
+/** The transfer the API answers with after moving `quantity` units of `source` to a warehouse. */
+export const transferOf = (
+  source: StockItem,
+  toWarehouseId: number,
+  quantity: number,
+): Transfer => ({
+  id: 1,
+  productId: source.productId,
+  productName: source.productName,
+  fromWarehouseId: source.warehouseId,
+  toWarehouseId,
+  quantity,
+  createdAt: '2026-12-01T10:00:00.000Z',
+})

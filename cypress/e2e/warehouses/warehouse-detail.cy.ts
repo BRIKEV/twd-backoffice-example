@@ -10,6 +10,7 @@ import {
   mockStock,
   mockWarehouse,
   mockWarehouses,
+  transferOf,
 } from './warehouses.mocks'
 
 const openMadrid = () => {
@@ -42,11 +43,11 @@ const choose = (field: string, option: string) => {
 const fillQuantity = (quantity: string) => cy.findByLabelText('Quantity').clear().type(quantity)
 
 /** The transfer, and taking the units out of `source`, the stock row it leaves from. */
-const mockTransferWrites = (source: StockItem, quantity: number) => {
+const mockTransferWrites = (source: StockItem, toWarehouseId: number, quantity: number) => {
   mockApi('createTransfer', {
     method: 'POST',
     url: '/api/transfers',
-    response: { id: 1 },
+    response: transferOf(source, toWarehouseId, quantity),
     status: 201,
   })
   mockApi('decreaseSource', {
@@ -111,7 +112,7 @@ describe('Warehouses', () => {
       openMadrid()
       openTransfer().should('contain.text', 'Move units from Madrid Central to another warehouse.')
 
-      mockTransferWrites(madridStock[1]!, 5)
+      mockTransferWrites(madridStock[1]!, 2, 5)
       mockApi('findDestinationStock', {
         method: 'GET',
         url: '/api/stock?warehouseId=2&productId=5',
@@ -160,7 +161,7 @@ describe('Warehouses', () => {
       openMadrid()
       openTransfer()
 
-      mockTransferWrites(madridStock[0]!, 10)
+      mockTransferWrites(madridStock[0]!, 3, 10)
       mockApi('findDestinationStock', {
         method: 'GET',
         url: '/api/stock?warehouseId=3&productId=1',
@@ -169,7 +170,14 @@ describe('Warehouses', () => {
       mockApi('createDestination', {
         method: 'POST',
         url: '/api/stock',
-        response: { id: 40 },
+        response: {
+          id: 40,
+          warehouseId: 3,
+          productId: 1,
+          productName: 'Standing desk',
+          sku: 'SKU-101',
+          quantity: 10,
+        },
         status: 201,
       })
       mockStock([{ ...madridStock[0]!, quantity: 24 }, madridStock[1]!])
@@ -196,7 +204,7 @@ describe('Warehouses', () => {
     it('should not send anything while the transfer is invalid', () => {
       openMadrid()
       openTransfer()
-      mockTransferWrites(madridStock[0]!, 35)
+      mockTransferWrites(madridStock[0]!, 2, 35)
 
       fillQuantity('0')
       cy.findByRole('button', { name: 'Transfer' }).click()

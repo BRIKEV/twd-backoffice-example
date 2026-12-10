@@ -43,10 +43,17 @@ jobs:
       - name: Check format, lint and types
         run: vp check
 
+      - name: Start CPU count
+        run: .github/scripts/cpu-seconds.sh start
+
       # With coverage, like the TWD workflow: start-server-and-test starts `vp dev` without TWD's
       # plugin and with instrumented code, and @cypress/code-coverage saves it after each test.
       - name: Run Cypress tests
         run: vp run test:cypress:coverage
+
+      - name: CPU seconds
+        if: always()
+        run: .github/scripts/cpu-seconds.sh stop "Cypress test step"
 
       - name: Upload screenshots of failures
         if: failure()

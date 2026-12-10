@@ -277,7 +277,11 @@ instead:
   OpenAPI 3.0 or 3.1 spec (`contracts` in `twd.config.json`) and puts the result in its run report
   and as a PR comment, so a mock that no longer matches the API fails the run. None of the other
   three has this; with them, a validator would have to be called from the mock helper. This
-  repo does not use it yet, because it has no OpenAPI spec of its API.
+  repo uses it in `error` mode with `contracts/openapi.json`: the 669 mocks the suite registers
+  are checked on every run. Turning it on caught three mocks that did not match the API (a
+  failed refund answering with a refund instead of an error, and two writes answering with a
+  bare `{ id }`); they are fixed in every port. Renaming one field of `Order` in the spec makes
+  136 mocks fail and the run exit 1, while all 209 tests still pass.
   ([docs](https://twd.dev/contract-testing-setup))
 - **Recording**: `twd-cli run --record` films each test as a clip at a readable pace without the
   sidebar, made for reviewing behaviour in a PR (with an action that records when a PR gets a

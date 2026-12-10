@@ -30,6 +30,13 @@ jobs:
       - name: Check format, lint and types
         run: vp check
 
+      - name: Start CPU count
+        run: .github/scripts/cpu-seconds.sh start
+
       # With coverage, like the other workflows: Vitest's istanbul provider prints its summary.
       - name: Run Vitest tests
         run: vp run test:vitest:coverage
+
+      - name: CPU seconds
+        if: always()
+        run: .github/scripts/cpu-seconds.sh stop "Vitest test step"

@@ -16,6 +16,7 @@ import {
   mockStock,
   mockWarehouse,
   mockWarehouses,
+  transferOf,
 } from './warehouses.mocks'
 
 const openMadrid = async () => {
@@ -49,11 +50,11 @@ const fillQuantity = async (user: UserEvent, quantity: string) => {
 }
 
 /** The transfer, and taking the units out of `source`, the stock row it leaves from. */
-const mockTransferWrites = (source: StockItem, quantity: number) => ({
+const mockTransferWrites = (source: StockItem, toWarehouseId: number, quantity: number) => ({
   transfer: mockApi({
     method: 'POST',
     url: '/api/transfers',
-    response: { id: 1 },
+    response: transferOf(source, toWarehouseId, quantity),
     status: 201,
   }),
   source: mockApi({
@@ -117,7 +118,7 @@ describe('Warehouses', () => {
       const dialog = await openTransfer(user)
       expect(dialog).toHaveTextContent('Move units from Madrid Central to another warehouse.')
 
-      const writes = mockTransferWrites(madridStock[1]!, 5)
+      const writes = mockTransferWrites(madridStock[1]!, 2, 5)
       const findDestination = mockApi({
         method: 'GET',
         url: '/api/stock?warehouseId=2&productId=5',
@@ -161,7 +162,7 @@ describe('Warehouses', () => {
       const { user } = await openMadrid()
       await openTransfer(user)
 
-      const writes = mockTransferWrites(madridStock[0]!, 10)
+      const writes = mockTransferWrites(madridStock[0]!, 3, 10)
       const findDestination = mockApi({
         method: 'GET',
         url: '/api/stock?warehouseId=3&productId=1',
@@ -170,7 +171,14 @@ describe('Warehouses', () => {
       const createDestination = mockApi({
         method: 'POST',
         url: '/api/stock',
-        response: { id: 40 },
+        response: {
+          id: 40,
+          warehouseId: 3,
+          productId: 1,
+          productName: 'Standing desk',
+          sku: 'SKU-101',
+          quantity: 10,
+        },
         status: 201,
       })
       const stock = mockStock([{ ...madridStock[0]!, quantity: 24 }, madridStock[1]!])
@@ -199,7 +207,7 @@ describe('Warehouses', () => {
     it('should not send anything while the transfer is invalid', async () => {
       const { user } = await openMadrid()
       await openTransfer(user)
-      const writes = mockTransferWrites(madridStock[0]!, 35)
+      const writes = mockTransferWrites(madridStock[0]!, 2, 35)
 
       await fillQuantity(user, '0')
       await user.click(screen.getByRole('button', { name: 'Transfer' }))
