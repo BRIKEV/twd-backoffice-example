@@ -114,6 +114,41 @@ How the numbers were taken:
   (`src/testing/twd-build.ts`, the manual setup in TWD's docs) when `VITE_TWD_BUILD` is set; a
   normal build leaves it out.
 
+#### CPU seconds in CI
+
+Wall clock depends on how many workers a tool uses; CPU seconds do not. Each workflow reads
+`/proc/stat` before and after its test step (`.github/scripts/cpu-seconds.sh`) and writes the busy
+CPU of the whole runner to the job summary: dev server, browser, workers and coverage all count.
+For TWD the count starts before the dev server, which the others start inside their test step.
+One run so far ([d454b76](https://github.com/BRIKEV/twd-backoffice-example/actions)), 4 cores,
+coverage on:
+
+| Tool                  |     Tests | CPU seconds | Wall clock | CPU per test | Cores busy on average |
+| --------------------- | --------: | ----------: | ---------: | -----------: | --------------------: |
+| Vitest                | 204 / 209 |          95 |       28 s |       0.47 s |                   3.4 |
+| TWD                   |       209 |         124 |       69 s |       0.59 s |                   1.8 |
+| Cypress               |       209 |         660 |      308 s |        3.2 s |                   2.1 |
+| Playwright (1 worker) |       209 |       1,007 |      419 s |        4.8 s |                   2.4 |
+
+Playwright with one worker already keeps about 2.4 of the 4 cores busy (browser, dev server,
+coverage), so more workers on this runner would gain less than the worker count suggests.
+
+#### One test from the command line
+
+The loop a developer repeats all day: one test, the dev server already running. Local, median of
+5 runs after a warm-up:
+
+| Tool       | Command                               | Median |
+| ---------- | ------------------------------------- | -----: |
+| TWD        | `twd-cli run --test "<suite > test>"` |  1.8 s |
+| Vitest     | `vp test run <file> -t "<test>"`      |  2.0 s |
+| Playwright | `playwright test <file> -g "<test>"`  |  2.4 s |
+| Cypress    | `cypress run --spec <file>`, `.only`  |  5.7 s |
+
+From the CLI they are close: twd-cli also starts a headless Chrome. Cypress has no filter by test
+name, so the test was marked `.only`. Re-running a test from TWD's sidebar, in the tab already
+open, was not timed.
+
 ### Conclusions
 
 ![Where each tool sits: TWD runs in a real browser in about a minute, like Vitest's time, while Cypress and Playwright take minutes; Vitest runs in jsdom](docs/where-each-tool-sits.svg)
@@ -170,7 +205,11 @@ How the numbers were taken:
 - **Limits of this study**: 8 CI runs of TWD, Playwright and Cypress and 4 of Vitest, one app, a
   suite first written for TWD and then ported (the ports are in the repo to review), and a repo
   maintained by TWD's team. Not measured: Playwright with one worker per CI core, sharded runs,
-  the cost of coverage alone, and TWD in random order. Playwright can shard across several CI
+  the cost of coverage alone, and TWD in random order. The mocks sit at different layers: TWD's in
+  a service worker and Playwright's and Cypress's in the browser's network handling, all after the
+  app's own fetch; MSW in jsdom answers inside the Node process, so a CORS or service worker bug
+  cannot fail a Vitest test. Here every call is same-origin through the dev proxy, so CORS is not
+  exercised by any of the four. Playwright can shard across several CI
   machines to cut its time, at the cost of more runner minutes.
 
 In short: to test a large app case by case with its API mocked, Vitest is the fastest but never
