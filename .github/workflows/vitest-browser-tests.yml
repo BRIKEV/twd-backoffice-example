@@ -1,0 +1,46 @@
+name: Vitest Browser Mode Tests
+
+# The same suite as the TWD workflow, ported to Vitest Browser Mode for the comparison in the
+# README: Testing Library and MSW in Chromium, driven by Playwright. Chromium is installed with its
+# system dependencies on every run, as in the Playwright workflow.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Only the browser this tool uses: the install skips the other tools' downloads.
+    env:
+      CYPRESS_INSTALL_BINARY: '0'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: voidzero-dev/setup-vp@v1.21.2
+        with:
+          node-version: '24'
+          cache: true
+
+      - name: Check format, lint and types
+        run: vp check
+
+      - name: Install Chromium
+        run: vp exec playwright install --with-deps chromium
+
+      - name: Start CPU count
+        run: .github/scripts/cpu-seconds.sh start
+
+      # With coverage, like the other workflows: Vitest's istanbul provider prints its summary.
+      - name: Run Vitest Browser Mode tests
+        run: vp run test:vitest-browser:coverage
+
+      - name: CPU seconds
+        if: always()
+        run: .github/scripts/cpu-seconds.sh stop "Vitest Browser Mode test step"

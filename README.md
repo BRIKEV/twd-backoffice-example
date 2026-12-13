@@ -6,8 +6,8 @@ built the way most teams would build it, and tested with [TWD](https://twd.dev) 
 It is meant to grow into a large app with many features, to show that a plain setup carries a big
 product without inventing anything: no custom architecture, no generators, no clever build config.
 
-**TL;DR**: the same 209 integration tests, ported one to one to Playwright, Cypress, Vitest and
-TWD, with the API mocked and no retries.
+**TL;DR**: the same 209 integration tests, ported one to one to Playwright, Cypress, Vitest
+(jsdom and Browser Mode) and TWD, with the API mocked and no retries.
 
 - **CI, with coverage**: Vitest (jsdom, no browser) 44 s, TWD 57 s, Cypress 4 min 49 s,
   Playwright 6 min 11 s. Every run green.
@@ -16,7 +16,9 @@ TWD, with the API mocked and no retries.
 - **Production build**: Playwright with 5 workers takes about 40 s, TWD 44 s.
 - **The trade-off**: TWD runs every test in one tab, one after another. No fresh context per test,
   no parallel workers.
-- **Coverage**: 97.7 to 97.9 % for the three browser tools. Vitest cannot run the 5 cases that
+- **Vitest Browser Mode**: all 209 in a real Chromium in 10 s on the laptop, the fastest of the
+  browser suites there, with 97.5 % coverage. CI numbers are pending.
+- **Coverage**: 97.5 to 97.9 % for the browser suites. Vitest in jsdom cannot run the 5 cases that
   need real layout or canvas.
 
 For a few end-to-end flows against a real backend, Playwright and Cypress remain the tools to use.
@@ -36,6 +38,7 @@ itself is described after it.
   - [What Playwright needed beyond its template](#what-playwright-needed-beyond-its-template)
   - [What Cypress needed beyond its defaults](#what-cypress-needed-beyond-its-defaults)
   - [What Vitest needed beyond its defaults](#what-vitest-needed-beyond-its-defaults)
+  - [What Vitest Browser Mode needed beyond the jsdom port](#what-vitest-browser-mode-needed-beyond-the-jsdom-port)
   - [What is simpler in the other tools](#what-is-simpler-in-the-other-tools)
   - [Install and CI setup](#install-and-ci-setup)
   - [Beyond coverage](#beyond-coverage)
@@ -49,7 +52,8 @@ tests**: every screen and case of the app, one test per case, with the API mocke
 It is not an end-to-end comparison. End-to-end tests of a few flows against a real backend are
 Playwright's and Cypress's place; covering every case of the app is TWD's, and that is what is
 measured here. Vitest with jsdom and Testing Library is how most teams write integration tests
-today, so it is the closest to TWD in scope.
+today, so it is the closest to TWD in scope. Vitest Browser Mode runs the same kind of tests in a
+real browser, so it is the closest to TWD in how it works.
 
 This repo is maintained by the team behind TWD, and the suite was written for TWD first and then
 ported. Read the results with that in mind; the ports are all here to review.
@@ -57,33 +61,38 @@ ported. Read the results with that in mind; the ports are all here to review.
 The same rules for every tool:
 
 - The same 209 cases in 28 files, ported one to one, with the same fixture data
-  (`src/features/*/tests/*.fixtures.ts`). Playwright and Cypress ported every case; Vitest ported
-  204, and the 5 that need a real browser are marked as not portable (see below).
+  (`src/features/*/tests/*.fixtures.ts`). Playwright, Cypress and Vitest Browser Mode ported every
+  case; Vitest in jsdom ported 204, and the 5 that need a real browser are marked as not portable
+  (see below).
 - The API is mocked with each tool's own mocking (`twd.mockRequest`, Playwright's `page.route`,
-  Cypress's `cy.intercept`, MSW for Vitest, as Vitest's docs recommend): no json-server, no
-  backend.
+  Cypress's `cy.intercept`, MSW for both Vitest ports, as Vitest's docs recommend): no
+  json-server, no backend.
 - No retries: a test passes on its first attempt or it fails. Headless Chrome for the three
   browser tools; Vitest runs in jsdom, without a browser.
 - Each tool as it is meant to be used, with its defaults. Playwright keeps its official template
   (`npm init playwright`): parallel workers locally, one worker in CI, every test isolated in a
   fresh browser context, as its best practices ask. Cypress keeps its defaults: one browser, test
   isolation on. Vitest keeps its defaults: test files in parallel across the CPU cores, each test
-  rendering the app afresh. TWD runs every test in one tab, one after another.
+  rendering the app afresh. Vitest Browser Mode keeps them too (one page per test file, files in
+  parallel, Chromium through its Playwright provider) except the viewport, set to Playwright's
+  1280 × 720 because its default is a 414 × 896 phone. TWD runs every test in one tab, one after
+  another.
 - Playwright, Cypress and Vitest run without TWD's Vite plugin, so TWD's sidebar and test files
   cost them nothing; in CI each job downloads only its own browser, and Vitest none.
 
 ### Results
 
-| Tool                  | Runs in            | Workers       |     Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
-| --------------------- | ------------------ | ------------- | --------: | ---------: | ------------: | ------------: | ---------------: |
-| Vitest (defaults)     | jsdom, no browser  | 1 per core    | 204 / 209 |        8 s |          44 s |    1 min 07 s |          94.5 %⁵ |
-| TWD                   | Chrome, dev server | 1             |       209 |       51 s |          57 s |    1 min 24 s |           97.9 % |
-| Cypress (defaults)    | Chrome, dev server | 1             |       209 | 1 min 45 s |   4 min 49 s⁴ |    5 min 23 s |          97.7 %¹ |
-| Playwright (template) | Chrome, dev server | 5 local, 1 CI |       209 |    1.9 min |    6 min 11 s |    7 min 51 s |          97.7 %¹ |
-| Playwright            | Chrome, dev server | 1             |       209 |    4.7 min |               |               |                  |
-| TWD                   | Chrome, build      | 1             |       209 |       44 s |               |               |               –³ |
-| Playwright            | Chrome, build      | 5             |       209 |     ~40 s² |               |               |               –³ |
-| Playwright            | Chrome, build      | 1             |       209 |      110 s |               |               |               –³ |
+| Tool                  | Runs in            | Workers                      |     Tests |  Local run | CI: test step | CI: whole job | Coverage (lines) |
+| --------------------- | ------------------ | ---------------------------- | --------: | ---------: | ------------: | ------------: | ---------------: |
+| Vitest (defaults)     | jsdom, no browser  | 1 per core                   | 204 / 209 |        8 s |          44 s |    1 min 07 s |          94.5 %⁵ |
+| TWD                   | Chrome, dev server | 1                            |       209 |       51 s |          57 s |    1 min 24 s |           97.9 % |
+| Cypress (defaults)    | Chrome, dev server | 1                            |       209 | 1 min 45 s |   4 min 49 s⁴ |    5 min 23 s |          97.7 %¹ |
+| Playwright (template) | Chrome, dev server | 5 local, 1 CI                |       209 |    1.9 min |    6 min 11 s |    7 min 51 s |          97.7 %¹ |
+| Vitest Browser Mode   | Chromium, Vite     | 1 page per file, in parallel |       209 |       10 s |      pending⁶ |      pending⁶ |          97.5 %⁵ |
+| Playwright            | Chrome, dev server | 1                            |       209 |    4.7 min |               |               |                  |
+| TWD                   | Chrome, build      | 1                            |       209 |       44 s |               |               |               –³ |
+| Playwright            | Chrome, build      | 5                            |       209 |     ~40 s² |               |               |               –³ |
+| Playwright            | Chrome, build      | 1                            |       209 |      110 s |               |               |               –³ |
 
 1. Needs extra work, see below.
 2. Between 37 and 47 s over four runs.
@@ -91,9 +100,11 @@ The same rules for every tool:
 4. Cypress reports less for the specs themselves; the rest of the step is starting the dev server
    and Cypress, and the coverage plugin merging coverage after every spec.
 5. Vitest's istanbul provider instruments its own transform of the code and counts 1,406 lines
-   against the 1,343 of the other tools. The lines it does not reach are the ones the 5 not
+   (1,408 in Browser Mode) against the 1,343 of the other tools. The lines it does not reach are the ones the 5 not
    portable cases cover (the PDF viewer with pdf.js, the board's drag and drop) and `main.tsx`,
    which Vitest does not run.
+6. Added after the other suites; its CI runs start with the merge of this port. The local time
+   is the median of three runs, without Low Power Mode (9.8 to 10.1 s).
 
 How the numbers were taken:
 
@@ -135,32 +146,38 @@ coverage), so more workers on this runner would gain less than the worker count 
 
 #### One test from the command line
 
-The loop a developer repeats all day: one test, the dev server already running. Local, median of
-5 runs after a warm-up:
+The loop a developer repeats all day: one test, the dev server already running. Local, without
+Low Power Mode, median of 5 runs after a warm-up:
 
-| Tool       | Command                               | Median |
-| ---------- | ------------------------------------- | -----: |
-| TWD        | `twd-cli run --test "<suite > test>"` |  1.8 s |
-| Vitest     | `vp test run <file> -t "<test>"`      |  2.0 s |
-| Playwright | `playwright test <file> -g "<test>"`  |  2.4 s |
-| Cypress    | `cypress run --spec <file>`, `.only`  |  5.7 s |
+| Tool                | Command                                            | Median |
+| ------------------- | -------------------------------------------------- | -----: |
+| Vitest (jsdom)      | `vp test run --project jsdom <file> -t "<test>"`   |  1.0 s |
+| TWD                 | `twd-cli run --test "<suite > test>"`              |  1.1 s |
+| Playwright          | `playwright test <file> -g "<test>"`               |  1.3 s |
+| Vitest Browser Mode | `vp test run --project browser <file> -t "<test>"` |  1.8 s |
+| Cypress             | `cypress run --spec <file>`, `.only`               |  3.1 s |
 
-From the CLI they are close: twd-cli also starts a headless Chrome. Cypress has no filter by test
-name, so the test was marked `.only`. Re-running a test from TWD's sidebar, in the tab already
-open, was not timed.
+From the CLI they are close: twd-cli and Playwright start a headless browser, Vitest Browser Mode
+a browser and its own Vite server. Cypress has no filter by test name, so the test was marked
+`.only`. The loops most people use day to day were not timed: re-running from TWD's sidebar in the
+tab already open, and Vitest's watch mode.
 
 ### Conclusions
 
 ![Where each tool sits: TWD runs in a real browser in about a minute, like Vitest's time, while Cypress and Playwright take minutes; Vitest runs in jsdom](docs/where-each-tool-sits.svg)
 
-- **The four tools sit on one line, from what they validate to how long they
-  take.** Vitest is the fastest, because jsdom paints nothing: no layout, no canvas, nothing to
-  watch. Playwright and Cypress run every case in a real browser, and in CI take 5 to 6 times
-  longer, in part because each test loads the whole app again. TWD sits between them: every case runs in
-  a real browser that you can watch and replay from the sidebar, in Vitest's time range rather
-  than theirs: 57 s against 44 s in CI. Locally the gap to Vitest is wider (51 s against 8 s),
-  because Vitest spreads the files over the machine's 10 cores while TWD runs them one after
-  another in one tab; the more cores, the more Vitest gains.
+- **Vitest in jsdom is the fastest, because jsdom paints nothing**: no layout, no canvas, nothing
+  to watch. Playwright and Cypress run every case in a real browser, and in CI take 5 to 6 times
+  longer, in part because each test loads the whole app again. TWD runs every case in a real
+  browser that you can watch and replay from the sidebar, in Vitest's time range rather than
+  theirs: 57 s against 44 s in CI. Locally the gap to Vitest is wider (51 s against 8 s), because
+  Vitest spreads the files over the machine's 10 cores while TWD runs them one after another in one
+  tab; the more cores, the more Vitest gains.
+- **Vitest Browser Mode is the fastest of the browser suites on the laptop**: all 209 in a real
+  Chromium in 10 s, against TWD's 51 s, with 97.5 % coverage and the 5 cases jsdom could not run.
+  Like jsdom, it renders the app afresh for each test without reloading the page and spreads the
+  files over the cores; unlike jsdom, it lays out and paints. What it does not give is the app in
+  your own dev server and tab while you work, which is where TWD runs. Its CI numbers are pending.
 - **The CI gap is larger than the local one.** On the laptop, without coverage, Cypress takes about
   2 times TWD's time and Playwright with its 5 workers about 2.2 times. In CI every tool runs with
   coverage on a 4-core runner; Playwright and Cypress save or merge coverage after every test or
@@ -284,6 +301,29 @@ Not portable to jsdom, and skipped with the reason in the test:
 - **The PDF rendered with the real pdf.js**: it needs a canvas and a worker, which jsdom lacks.
   The other PDF cases mock the viewer, as TWD's do, and pass.
 
+### What Vitest Browser Mode needed beyond the jsdom port
+
+The Browser Mode port (`vitest-browser/`) started as a copy of the jsdom one: the same Testing
+Library queries, `user-event` and MSW helper, run in Chromium through Vitest's Playwright provider
+(the `browser` project in `vite.config.ts`). All 209 cases pass, the 5 jsdom could not run
+included, with no change to them: dnd-kit's drags and keyboard moves and pdf.js work as in TWD.
+
+- **MSW in the browser**: `msw/browser`'s worker instead of `msw/node`'s server, served by MSW's
+  Vite plugin in `worker-only` mode. The sample PDF and Excel files load from Vitest's dev server
+  instead of being served by MSW.
+- **The app's CSS**: `renderApp` imports `src/index.css`, as `main.tsx` does. jsdom did not need
+  it; in a browser, without it the board's columns stack and the keyboard moves go nowhere.
+- **No jsdom polyfills**, and a desktop viewport: Vitest's default is a phone, which hides the
+  app's sidebar.
+- **Waiting for visibility**: Testing Library's `findBy` waits until an element exists, not until
+  it is visible. Dialogs and toasts animate in a real browser, so about 240 checks became
+  `waitFor(() => expect(…).toBeVisible())`, and the async timeout went from 1 to 5 seconds, as
+  Playwright's `expect`. Browser Mode's own `expect.element` does this in one call; the port kept
+  Testing Library to stay close to the jsdom one.
+- **Radix selects in forms**: `user-event`'s simulated click opens them and closes them in the same
+  gesture, as Cypress's did. Those selects use Browser Mode's own `userEvent`, which sends real
+  input through Playwright.
+
 ### What is simpler in the other tools
 
 Each test starts on a clean page (Playwright, Cypress) or a fresh render (Vitest), so state never
@@ -295,12 +335,13 @@ care of.
 What each tool downloads besides its npm packages, and what that costs in the CI runs above (sizes
 measured on macOS):
 
-| Tool       | Downloads                                                   |   Size | In CI                                                                                |
-| ---------- | ----------------------------------------------------------- | -----: | ------------------------------------------------------------------------------------ |
-| TWD        | Chrome and Chrome headless shell (Puppeteer, for `twd-cli`) | 582 MB | Cached; restoring it takes 2 s                                                       |
-| Playwright | Chromium and Chromium headless shell                        | 583 MB | Installed with its system packages on every run, as its CI guide advises: 46 to 73 s |
-| Cypress    | The Cypress app (it runs the specs in the runner's Chrome)  | 524 MB | Cached; the install step took 13 s with a cold cache and 3 s with a warm one         |
-| Vitest     | Nothing: jsdom is an npm package                            |      – | Nothing to download or cache                                                         |
+| Tool                | Downloads                                                   |   Size | In CI                                                                                |
+| ------------------- | ----------------------------------------------------------- | -----: | ------------------------------------------------------------------------------------ |
+| TWD                 | Chrome and Chrome headless shell (Puppeteer, for `twd-cli`) | 582 MB | Cached; restoring it takes 2 s                                                       |
+| Playwright          | Chromium and Chromium headless shell                        | 583 MB | Installed with its system packages on every run, as its CI guide advises: 46 to 73 s |
+| Cypress             | The Cypress app (it runs the specs in the runner's Chrome)  | 524 MB | Cached; the install step took 13 s with a cold cache and 3 s with a warm one         |
+| Vitest              | Nothing: jsdom is an npm package                            |      – | Nothing to download or cache                                                         |
+| Vitest Browser Mode | Chromium (Playwright, through Vitest's provider)            | 583 MB | Installed with its system packages on every run, as in the Playwright workflow       |
 
 The browsers weigh the same; what differs is the setup around them. TWD and Cypress cache their
 download between runs, Playwright reinstalls it. TWD and Cypress need the app served first:

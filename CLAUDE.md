@@ -71,6 +71,12 @@ on a large, plainly built product. See README.md for structure and commands.
   in jsdom: check them with `waitFor(() => expect(getByText(…)).toBeVisible())`. Cases that need
   real layout (dnd-kit drags) or canvas (pdf.js) are `it.skip` with a `Not portable to jsdom`
   comment. Config is the `test` block in vite.config.ts; `vp test` runs it.
+- Vitest Browser Mode port (`vitest-browser/`, same rules): a copy of the jsdom port run in
+  Chromium through Vitest's Playwright provider, the `browser` project in vite.config.ts (`jsdom`
+  is the other); `vp run test:vitest-browser`. MSW runs as a service worker (`msw/browser`,
+  served by `msw/vite` in `worker-only` mode); `renderApp` loads `src/index.css`. Visibility
+  checks use `waitFor(() => expect(…).toBeVisible())`, since dialogs and toasts animate; Radix
+  selects in forms are clicked with Browser Mode's `userEvent` (`vite-plus/test/browser/context`).
 - Playwright's and Cypress's dev servers run without TWD's plugin (`WITHOUT_TWD=1`). Ports: TWD 5173,
   Playwright 5174 (5175 build, 5176 coverage), Cypress 5178 (5179 coverage).
 - Dates are formatted in UTC and money in EUR/en-US so tests are deterministic.
