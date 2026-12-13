@@ -17,7 +17,8 @@ product without inventing anything: no custom architecture, no generators, no cl
 - **The trade-off**: TWD runs every test in one tab, one after another. No fresh context per test,
   no parallel workers.
 - **Vitest Browser Mode**: all 209 in a real Chromium in 10 s on the laptop, the fastest of the
-  browser suites there, with 97.5 % coverage. CI numbers are pending.
+  browser suites there, with 97.5 % coverage. In its first green CI run the test step took 50 s,
+  next to TWD's 52 s in the same run.
 - **Coverage**: 97.5 to 97.9 % for the browser suites. Vitest in jsdom cannot run the 5 cases that
   need real layout or canvas.
 
@@ -103,7 +104,9 @@ The same rules for every tool:
    (1,408 in Browser Mode) against the 1,343 of the other tools. The lines it does not reach are the ones the 5 not
    portable cases cover (the PDF viewer with pdf.js, the board's drag and drop) and `main.tsx`,
    which Vitest does not run.
-6. Added after the other suites; its CI runs start with the merge of this port. The local time
+6. Added after the other suites: one green CI run so far (PR #1, de97967), not a median. In that
+   run the other suites took 38 s (Vitest), 52 s (TWD), 4 min 43 s (Playwright) and 5 min 24 s
+   (Cypress). The whole job includes installing Chromium with its system packages. The local time
    is the median of three runs, without Low Power Mode (9.8 to 10.1 s).
 
 How the numbers were taken:
@@ -140,6 +143,11 @@ coverage on:
 | TWD                   |       209 |         124 |       69 s |       0.59 s |                   1.8 |
 | Cypress               |       209 |         660 |      308 s |        3.2 s |                   2.1 |
 | Playwright (1 worker) |       209 |       1,007 |      419 s |        4.8 s |                   2.4 |
+| Vitest Browser Mode⁷  |       209 |         168 |       50 s |       0.80 s |                   3.4 |
+
+7. From its first green run (PR #1). In that same run TWD used 66 CPU seconds, Vitest 128,
+   Playwright 642 and Cypress 728: the numbers move between runners, so read them as a range
+   until there are medians.
 
 Playwright with one worker already keeps about 2.4 of the 4 cores busy (browser, dev server,
 coverage), so more workers on this runner would gain less than the worker count suggests.
@@ -176,8 +184,10 @@ tab already open, and Vitest's watch mode.
 - **Vitest Browser Mode is the fastest of the browser suites on the laptop**: all 209 in a real
   Chromium in 10 s, against TWD's 51 s, with 97.5 % coverage and the 5 cases jsdom could not run.
   Like jsdom, it renders the app afresh for each test without reloading the page and spreads the
-  files over the cores; unlike jsdom, it lays out and paints. What it does not give is the app in
-  your own dev server and tab while you work, which is where TWD runs. Its CI numbers are pending.
+  files over the cores; unlike jsdom, it lays out and paints. In CI, on 4 cores, its first green
+  run took 50 s against 52 s for TWD in the same run: the gap closes when there are fewer cores to
+  spread over. What it does not give is the app in your own dev server and tab while you work,
+  which is where TWD runs.
 - **The CI gap is larger than the local one.** On the laptop, without coverage, Cypress takes about
   2 times TWD's time and Playwright with its 5 workers about 2.2 times. In CI every tool runs with
   coverage on a 4-core runner; Playwright and Cypress save or merge coverage after every test or
