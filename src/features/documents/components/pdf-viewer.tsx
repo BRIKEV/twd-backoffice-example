@@ -49,14 +49,19 @@ export function PdfViewer({ url, onLoad, onError }: PdfViewerProps) {
     let cancelled = false
     const target = canvas.current
     let render: ReturnType<pdfjs.PDFPageProxy['render']> | undefined
-    void pdf.getPage(page).then((current) => {
-      if (cancelled) return
-      const viewport = current.getViewport({ scale: 1.25 })
-      target.width = viewport.width
-      target.height = viewport.height
-      render = current.render({ canvas: target, viewport })
-      render.promise.catch(() => {})
-    })
+    // Unmounting destroys the document, which rejects a page request still on its way ("Transport
+    // destroyed"): like a cancelled render, that is not an error to report.
+    pdf.getPage(page).then(
+      (current) => {
+        if (cancelled) return
+        const viewport = current.getViewport({ scale: 1.25 })
+        target.width = viewport.width
+        target.height = viewport.height
+        render = current.render({ canvas: target, viewport })
+        render.promise.catch(() => {})
+      },
+      () => {},
+    )
     return () => {
       cancelled = true
       render?.cancel()

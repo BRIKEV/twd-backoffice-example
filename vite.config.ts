@@ -4,7 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { twd } from 'twd-js/vite-plugin'
 import { twdRemote } from 'twd-relay/vite'
+import { msw } from 'msw/vite'
 import { defineConfig, lazyPlugins } from 'vite-plus'
+import { playwright } from 'vite-plus/test/browser-playwright'
 
 import { coverage } from './coverage-plugin.ts'
 
@@ -68,11 +70,38 @@ export default defineConfig({
     // INSTRUMENT does the same for the Playwright and Cypress servers, whose tests save it.
     coverage({ enabled: (!!process.env.CI && !withoutTwd) || !!process.env.INSTRUMENT }),
   ]),
-  // The Vitest port of the suite, for the comparison in the README: jsdom, Testing Library and MSW.
+  // The two Vitest ports of the suite, for the comparison in the README, both with Testing Library
+  // and MSW: `jsdom` (vitest/) and Browser Mode in Chromium through Playwright (vitest-browser/).
   test: {
-    include: ['vitest/**/*.test.{ts,tsx}'],
-    environment: 'jsdom',
-    setupFiles: ['./vitest/setup.ts'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'jsdom',
+          include: ['vitest/**/*.test.{ts,tsx}'],
+          environment: 'jsdom',
+          setupFiles: ['./vitest/setup.ts'],
+        },
+      },
+      {
+        extends: true,
+        // Serves MSW's service worker script to the browser; the app itself does not use it.
+        plugins: [msw({ mode: 'worker-only' })],
+        test: {
+          name: 'browser',
+          include: ['vitest-browser/**/*.test.{ts,tsx}'],
+          setupFiles: ['./vitest-browser/setup.ts'],
+          browser: {
+            enabled: true,
+            provider: playwright(),
+            headless: true,
+            // Desktop, as Playwright's default: Vitest's is a 414 x 896 phone, which hides the sidebar.
+            viewport: { width: 1280, height: 720 },
+            instances: [{ browser: 'chromium' }],
+          },
+        },
+      },
+    ],
     coverage: {
       provider: 'istanbul',
       include: ['src/**/*.{ts,tsx}'],
