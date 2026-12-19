@@ -13,4 +13,4 @@ allowBuilds:
   puppeteer: true
 minimumReleaseAgeExclude:
   - twd-js@1.15.1
-  - twd-cli@1.14.0
+  - twd-cli@1.15.0
