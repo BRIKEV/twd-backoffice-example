@@ -75,5 +75,15 @@ jobs:
           name: twd-report
           path: .twd/report
 
+      # What the dev server saw during the run: a proxy error for each request
+      # no mock answered, and the browser's console warnings. It tells a test
+      # that failed from one whose mock never reached the service worker.
+      - name: Upload dev server log
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: vite-log
+          path: vite.log
+
       - name: Display coverage
         run: vp run collect:coverage:text
