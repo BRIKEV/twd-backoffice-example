@@ -337,14 +337,14 @@ importers:
         specifier: 1.15.0
         version: 1.15.0(@types/json-schema@7.0.15)(yauzl@3.4.0)
       twd-js:
-        specifier: 1.15.1
-        version: 1.15.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.17.0
+        version: 1.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       twd-lint:
         specifier: ^1.0.1
         version: 1.0.1(jiti@2.7.0)(supports-color@8.1.1)
       twd-relay:
         specifier: ^1.4.0
-        version: 1.4.0(@voidzero-dev/vite-plus-core@1.2.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2))(twd-js@1.15.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 1.4.0(@voidzero-dev/vite-plus-core@1.2.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2))(twd-js@1.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       typescript:
         specifier: ~7.0.2
         version: 7.0.2
@@ -5674,8 +5674,8 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  twd-js@1.15.1:
-    resolution: {integrity: sha512-aqTwtH1ABgAT692d5big57fs8qx4wdR/fm3SM3d5Jrskge06/e0dHce97j9BzqIw84Gu69OFrLKnwmy0atgf9Q==}
+  twd-js@1.17.0:
+    resolution: {integrity: sha512-seKQvlcM12L5aaxQYXpXEj9uwNj08KtXZlvf3OQjavkX7vbau0FBYZR9eeAizOeVc84i/96cP6Ur3vehbJao0w==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -11422,7 +11422,7 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  twd-js@1.15.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  twd-js@1.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.14(@testing-library/dom@10.4.2)
@@ -11441,9 +11441,9 @@ snapshots:
       - jiti
       - supports-color
 
-  twd-relay@1.4.0(@voidzero-dev/vite-plus-core@1.2.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2))(twd-js@1.15.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
+  twd-relay@1.4.0(@voidzero-dev/vite-plus-core@1.2.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2))(twd-js@1.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
     dependencies:
-      twd-js: 1.15.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      twd-js: 1.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ws: 8.23.1
     optionalDependencies:
       vite: '@voidzero-dev/vite-plus-core@1.2.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)'

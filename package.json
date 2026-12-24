@@ -78,7 +78,7 @@
     "sinon": "^22.1.0",
     "start-server-and-test": "3.0.13",
     "twd-cli": "1.15.0",
-    "twd-js": "1.15.1",
+    "twd-js": "1.17.0",
     "twd-lint": "^1.0.1",
     "twd-relay": "^1.4.0",
     "typescript": "~7.0.2",
