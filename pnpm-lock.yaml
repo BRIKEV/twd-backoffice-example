@@ -342,9 +342,6 @@ importers:
       twd-lint:
         specifier: ^1.0.1
         version: 1.0.1(jiti@2.7.0)(supports-color@8.1.1)
-      twd-relay:
-        specifier: ^1.4.0
-        version: 1.4.0(@voidzero-dev/vite-plus-core@1.2.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2))(twd-js@1.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       typescript:
         specifier: ~7.0.2
         version: 7.0.2
@@ -5686,17 +5683,6 @@ packages:
     resolution: {integrity: sha512-X2ZSHSa3JjwxOdSlG4JNSBD84QzFd6D8WpijIg3Tg+zEvCO0ixb504a4OlnK+6sLftHIy4DS3YQWKq/Yx25hAw==}
     engines: {node: '>=20'}
     hasBin: true
-
-  twd-relay@1.4.0:
-    resolution: {integrity: sha512-rvc1sNXUpwD1ntzwz6pmy61YP5HLfaX6btU9+LfQNq7T2uDHGTl/Ihr1p0xrs0h+1RhL5lijvdTYV5x96FJ8dg==}
-    engines: {node: '>=18'}
-    hasBin: true
-    peerDependencies:
-      twd-js: '>=1.4.0'
-      vite: '*'
-    peerDependenciesMeta:
-      vite:
-        optional: true
 
   tweetnacl@0.14.5:
     resolution: {integrity: sha512-KXXFFdAbFXY4geFIwoyNK+f5Z1b7swfXABfL7HXCmoIWMKU3dmS26672A4EeQtDzLKy7SXmfBu51JolvEKwtGA==}
@@ -11440,16 +11426,6 @@ snapshots:
     transitivePeerDependencies:
       - jiti
       - supports-color
-
-  twd-relay@1.4.0(@voidzero-dev/vite-plus-core@1.2.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2))(twd-js@1.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
-    dependencies:
-      twd-js: 1.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      ws: 8.23.1
-    optionalDependencies:
-      vite: '@voidzero-dev/vite-plus-core@1.2.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(typescript@7.0.2)'
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
 
   tweetnacl@0.14.5: {}
 

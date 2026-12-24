@@ -3,7 +3,6 @@ import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { twd } from 'twd-js/vite-plugin'
-import { twdRemote } from 'twd-relay/vite'
 import { msw } from 'msw/vite'
 import { defineConfig, lazyPlugins } from 'vite-plus'
 import { playwright } from 'vite-plus/test/browser-playwright'
@@ -64,7 +63,6 @@ export default defineConfig({
             search: true,
             pace: true,
           }),
-          twdRemote(),
         ]),
     // `vp run dev:ci` sets CI and serves instrumented code; twd-cli collects the coverage.
     // INSTRUMENT does the same for the Playwright and Cypress servers, whose tests save it.

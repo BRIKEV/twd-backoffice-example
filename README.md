@@ -413,7 +413,7 @@ row here.
 - [shadcn/ui](https://ui.shadcn.com) + Tailwind CSS v4
 - react-hook-form + zod for forms
 - pdf.js and read-excel-file for document previews
-- `twd-js` for in-browser tests (with Sinon for module mocking), `twd-cli` to run them headless in CI, `twd-relay` for AI agents
+- `twd-js` for in-browser tests (with Sinon for module mocking), `twd-cli` to run them headless in CI
 - Playwright and Cypress, with the same suite ported, for the comparison above
 - `json-server` with `db.json` as a local API for demos, plus `mock-api/auth.cjs` for sign-in
 
