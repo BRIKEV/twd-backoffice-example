@@ -1,5 +1,6 @@
 {
   "url": "http://localhost:5173",
+  "webServer": { "command": "vp run dev:ci" },
   "coverage": true,
   "retryCount": 1,
   "contracts": [
