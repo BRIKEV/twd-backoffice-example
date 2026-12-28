@@ -12,5 +12,5 @@ allowBuilds:
   cypress: true
   puppeteer: true
 minimumReleaseAgeExclude:
-  - twd-js@1.17.0
-  - twd-cli@1.16.0
+  - twd-js@1.19.0
+  - twd-cli@1.17.0

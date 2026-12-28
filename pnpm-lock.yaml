@@ -337,8 +337,8 @@ importers:
         specifier: 1.17.0
         version: 1.17.0(@types/json-schema@7.0.15)(yauzl@3.4.0)
       twd-js:
-        specifier: 1.18.0
-        version: 1.18.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.19.0
+        version: 1.19.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       twd-lint:
         specifier: ^1.0.1
         version: 1.0.1(jiti@2.7.0)(supports-color@8.1.1)
@@ -5671,8 +5671,8 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  twd-js@1.18.0:
-    resolution: {integrity: sha512-g1ivrJ9pY3u/hBDmLjK3h/k/X+HDBlBxnk6fIIjDE3AqWKTQSt1dpIwkMIeOHUr7WXvSnbUk2ph3oXlMUUVq9Q==}
+  twd-js@1.19.0:
+    resolution: {integrity: sha512-+J2paqVp+hMBesGVD2FWvZJUrDv89dmWxpiDE7PCy4IZpnBsDAohmwt8Kos9Hlg5U5I8pn5WoOjZIH6CA6G14w==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -11408,7 +11408,7 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  twd-js@1.18.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  twd-js@1.19.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.14(@testing-library/dom@10.4.2)

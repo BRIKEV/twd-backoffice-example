@@ -465,7 +465,6 @@ vp check           # format, lint (incl. twd-lint), type check
 vp build
 
 # CI flow
-vp exec twd-js init public --save
 vp run dev:ci      # dev server with coverage instrumentation
 vp run test:ci     # TWD tests headless
 vp run collect:coverage:text
@@ -486,7 +485,9 @@ vp run collect:coverage:cypress
 vp test                                # or: vp run test:vitest:coverage
 
 # TWD against a production build (twd-cli reads the url from twd.config.json: point it at :5177)
-VITE_TWD_BUILD=1 vp build --outDir dist-twd && vp preview --outDir dist-twd --port 5177
+VITE_TWD_BUILD=1 vp build --outDir dist-twd
+vp exec twd-js init dist-twd           # the plugin serves the mock worker only in vp dev
+vp preview --outDir dist-twd --port 5177
 ```
 
 ### Coverage
